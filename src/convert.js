@@ -6,7 +6,9 @@ import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 window.THREE = THREE; window.GLTFExporter = GLTFExporter;
 
-const inject = (id) => { const s = document.createElement('script'); s.textContent = document.getElementById(id).textContent; document.body.appendChild(s); };
+// the bridge's own drawing loop runs only while it is converting: its hidden canvas is not looked at
+let working = 1; window.__convDraws = () => working > 0;
+const inject = (id) => { const s = document.createElement('script'); s.textContent = document.getElementById(id).textContent.replace('const loop = () => { this.frame(); this._raf', 'const loop = () => { if (window.__convDraws()) this.frame(); this._raf'); document.body.appendChild(s); };
 let body = null;
 const ready = (async () => {
   // the bridge's SAI assigns window.X3D; X_ITE owns that name on this page, so keep X_ITE's and put it back
@@ -14,13 +16,13 @@ const ready = (async () => {
   inject('bridge-src'); inject('bg-src');
   window.X3D = xite;
   body = new Body(document.getElementById('conv'), { tone: 'none', fontBase: '' });
-  await body.init(); X3DSAI.setBody(body);
+  await body.init(); X3DSAI.setBody(body); working = 0;
 })();
 
 const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><X3D profile="Interactive" version="4.0"><Scene><Viewpoint/></Scene></X3D>';
 // the hidden world is only for converting: empty it afterwards, or three.js goes on drawing the scene beside the two engines
 async function convert(xml) {
-  try { return await build(xml); } finally { try { await X3DSAI.B.replaceWorld(await X3DSAI.B.createX3DFromString(EMPTY)); } catch (e) { console.warn('converter: could not empty its world', e); } }
+  working++; try { return await build(xml); } finally { try { await X3DSAI.B.replaceWorld(await X3DSAI.B.createX3DFromString(EMPTY)); } catch (e) { console.warn('converter: could not empty its world', e); } working--; }
 }
 async function build(xml) {
   await ready;

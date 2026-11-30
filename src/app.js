@@ -54,10 +54,13 @@ function adoptXiteCss() {
   const mo = new MutationObserver(show); mo.observe(sr, { subtree: true, attributes: true, attributeFilter: ['style'], childList: true });
   show(); setTimeout(() => mo.disconnect(), 15000);
 }
-const XB = X3D.getBrowser('#xite');
+// what is drawn now (src/gobbler.js decides); a load or a grade always runs all three engines
+const Power = window.Power = { on: { x: true, g: true, w: true }, busy: 0, resumed: 0, changed() {} };
+const hold = async (f) => { Power.busy++; Power.changed(); try { return await f(); } finally { Power.busy--; Power.changed(); } };
+const XB = window.XB = X3D.getBrowser('#xite');
 adoptXiteCss();
 try { XB.setBrowserOption('Notifications', false); XB.setBrowserOption('Timings', false); } catch (e) { /* older X_ITE */ }
-const engine = new BABYLON.Engine($('bab'), true, { preserveDrawingBuffer: true, stencil: true });
+const engine = window.engine = new BABYLON.Engine($('bab'), true, { preserveDrawingBuffer: true, stencil: true });
 BABYLON.SceneLoader.OnPluginActivatedObservable.add((p) => { if (p.name === 'gltf') p.animationStartMode = BABYLON.GLTFLoaderAnimationStartMode.NONE; });
 addEventListener('resize', () => engine.resize());
 // x3d.wgpu: the third engine (src/wgpu.js)
@@ -95,7 +98,7 @@ function x3dColour(sc) {
   for (const m of scene.materials) m.maxSimultaneousLights = Math.max(4, scene.lights.length);
 }
 let scene = null;
-engine.runRenderLoop(() => { if (scene && scene.activeCamera && !scene.isDisposed) scene.render(); });
+engine.runRenderLoop(() => { if (Power.on.g && scene && scene.activeCamera && !scene.isDisposed) scene.render(); });
 $('xeng').textContent = 'X_ITE ' + XB.version;
 $('geng').textContent = 'Babylon.js ' + BABYLON.Engine.Version;
 
@@ -201,7 +204,8 @@ let cur = null, chans = [], loadedAt = 0, loadToken = 0;
 const lastForward = { x: -9, g: -9 };
 const chanKey = (ts, ch) => ts + ':' + ch.target + '.' + ch.field + (ch.eq !== undefined && ch.eq !== null ? '#' + ch.eq : '');
 
-async function load(sc, opts = {}) {
+const load = (sc, opts) => hold(() => loadNow(sc, opts));
+async function loadNow(sc, opts = {}) {
   const token = ++loadToken;
   cur = sc;
   const compat = hasVis(sc) && $('compat').checked;
@@ -310,7 +314,8 @@ function renderRows(compat) {
 }
 function tick() {
   requestAnimationFrame(tick);
-  Wgpu.frame();
+  if (Power.on.w) Wgpu.frame();
+  if (!Power.on.x || !Power.on.g || !Power.on.w || now() - Power.resumed < 0.4) return;   // the referee needs all three
   if (!scene || !chans.length || !XB.currentScene) return;
   frame++;
   const t = now(), settled = t - loadedAt > SETTLE;
@@ -386,7 +391,8 @@ function verdicts() {
   });
 }
 // play a loaded scene the way the judge does: settle, click each target once, record for long enough to see a cycle
-async function exercise(sc) {
+const exercise = (sc) => hold(() => exerciseNow(sc));
+async function exerciseNow(sc) {
   await sleep(0.8);
   const targets = [...new Set(sc.clocks.filter((c) => c.trigger.startsWith('select')).map((c) => c.trigger.split(':')[1]))];
   for (const t of targets) { clickBabylon(t); await sleep(0.15); }

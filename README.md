@@ -49,3 +49,8 @@ A separate page and a separate artifact; the first edition stays as `releases/di
 - Colour: "Match X3D colour" shows Babylon's output unencoded under X3D's lights. Why it is needed: the bridge writes X3D's display-value colours into glTF's linear fields, and loses light directions (three keeps them in a target, GLTFExporter writes the node's rotation).
 - `tools/webgpu3.py`: three showpieces (InstancedShapes, ParticleSystem).
 - `node tools/serve.mjs 8892`.
+
+### Saving, power, Gobbler (artifact 2, v5 to v8)
+- Every Director prompt is saved before it is asked, then updated (written, graded, failed with the error and the raw reply): browser + artifact database `runs/<viewer id>/items/<exp id>`. Rules: each viewer (Contributor up) writes only their own; owner and editors read all. Claude reads them with ArtifactData (`list` `runs`, then `runs/<id>/items`).
+- `src/gobbler.js`: which engines draw (tab, solo button, off-screen), and the Gobbler tab. A load or grade always wakes all three.
+- `tools/gobbler7.py`: builds `gobbler/` (published beside the page) from x3d.demo's gobbler-gyroscope-webgpu v6 with checked edits. Republish `gobbler/*` when it changes.

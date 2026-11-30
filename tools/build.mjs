@@ -18,7 +18,7 @@ const xiteCss = rd(join(LOOM, 'x3d.threejs', 'bridge', 'node_modules', 'x_ite', 
 
 const wasm = readFileSync(join(HERE, 'wgpu', 'x3d_web_bg.wasm')), glue = rd(join(HERE, 'wgpu', 'x3d_web.js'));   // x3d.wgpu, built by its web/build.sh recipe
 const SEED_FILES = existsSync(join(HERE, 'seeds')) ? readdirSync(join(HERE, 'seeds')).filter((f) => f.endsWith('.json')).sort() : [];
-const inputs = [...SEED_FILES.map((f) => rd(join(HERE, 'seeds', f))), wasm, glue, bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'wgpu.js', 'repeat.js', 'bake.js', 'director.js'].map((f) => rd(join(SRC, f))),
+const inputs = [...SEED_FILES.map((f) => rd(join(HERE, 'seeds', f))), wasm, glue, bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'wgpu.js', 'repeat.js', 'bake.js', 'director.js', 'gobbler.js'].map((f) => rd(join(SRC, f))),
   rd(join(B, 'behaviour.json')), existsSync(join(B, 'behaviour-judge.json')) ? rd(join(B, 'behaviour-judge.json')) : '',
   ...(existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')).sort().map((f) => rd(join(HERE, 'large', f))) : []),
   ...readdirSync(join(HERE, 'cases')).sort().map((f) => rd(join(HERE, 'cases', f))), ...readdirSync(join(B, 'gltf')).sort().map((f) => rd(join(B, 'gltf', f)))];
@@ -67,6 +67,7 @@ fill('/*@@APP@@*/', noClose(rd(join(SRC, 'app.js'))));
 fill('/*@@REPEAT@@*/', noClose(rd(join(SRC, 'repeat.js'))));
 fill('/*@@BAKE@@*/', noClose(rd(join(SRC, 'bake.js'))));
 fill('/*@@DIRECTOR@@*/', noClose(rd(join(SRC, 'director.js'))));
+fill('/*@@GOBBLER@@*/', noClose(rd(join(SRC, 'gobbler.js'))));
 writeFileSync(out, html); writeFileSync(join(HERE, 'cache', 'build.sha'), key);
 const mb = (statSync(out).size / 1048576).toFixed(2);
 console.log(`dist/director.html: ${mb} MiB (artifact limit 16 MiB), ${scenes.length} scenes, judge runs: ${mainRun ? 'main' : 'none'}${compatRun ? ' + compat' : ''}`);

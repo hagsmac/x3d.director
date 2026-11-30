@@ -21,6 +21,7 @@
   <div class="tabs" id="tabs">
     <button class="tab on" data-tab="suite">Suite · <span id="suiteCount">55</span> scenes</button>
     <button class="tab" data-tab="large">Large · <span id="largeCount">0</span></button>
+    <button class="tab" data-tab="gobbler">Gobbler v7</button>
     <button class="tab" data-tab="director">Director <span class="badge" id="aiBadge">…</span></button>
     <button class="tab" data-tab="gallery">Gallery · <span id="galCount">0</span></button>
   </div>
@@ -36,6 +37,12 @@
 
   <div class="panel" id="panel-large"><div class="rec" id="largeNote"></div><div class="tiles" id="largeTiles"></div></div>
 
+  <div class="panel" id="panel-gobbler">
+    <div class="gobbar"><span class="rec" id="gobStat"></span><span class="rec" id="powerNote2"></span><button class="btn" id="gobClean">Panels</button><button class="btn" id="gobFull">Full screen</button></div>
+    <div id="gobHost"><canvas id="swarm-canvas"></canvas><div id="gobNote"></div></div>
+    <div class="gobinfo" id="gobInfo"></div>
+  </div>
+
   <div class="panel" id="panel-director">
     <div class="director">
       <div class="chat" id="chat"></div>
@@ -47,12 +54,14 @@
           <button class="btn" id="surprise">Surprise me</button>
         </div>
       </div>
+      <div class="rec" id="saveState"></div>
       <div class="dscore"><span id="points">0</span> points · <span id="finds">no finds yet</span> · <button class="link" id="newTake">new take</button> · <button class="link" id="saveExp">post my score</button></div>
     </div>
   </div>
 
   <div class="panel" id="panel-gallery"><div class="gallery" id="gallery"></div></div>
 
+  <div class="views" role="group" aria-label="Which engines to draw"><button class="chip on" data-solo="">All three</button><button class="chip" data-solo="x">X_ITE only</button><button class="chip" data-solo="g">Babylon only</button><button class="chip" data-solo="w">x3d.wgpu only</button><span class="rec" id="powerNote"></span></div>
   <div class="stage">
     <section class="pane x">
       <header><span class="std">X3D 4.0</span><span class="file" id="xfile"></span><span class="eng" id="xeng">X_ITE</span></header>
@@ -77,7 +86,7 @@
   </div>
 
   <div class="ref">
-    <h2>Live referee · the rules of x3d.export's behaviour judge</h2>
+    <div class="rec" id="refPaused" hidden>Paused: the referee needs all three engines. It wakes them by itself when a grade is asked for.</div><h2>Live referee · the rules of x3d.export's behaviour judge</h2>
     <div class="reftable"><table>
       <thead><tr><th>Channel</th><th>Babylon against X_ITE: live p95, last 3 s, same clock fraction</th><th>Babylon</th><th>x3d.wgpu against X_ITE</th><th>Recorded by the judge (headless)</th></tr></thead>
       <tbody id="rows"></tbody>
@@ -108,5 +117,6 @@
 <script>/*@@REPEAT@@*/</script>
 <script>/*@@BAKE@@*/</script>
 <script>/*@@DIRECTOR@@*/</script>
+<script>/*@@GOBBLER@@*/</script>
 </body>
 </html>

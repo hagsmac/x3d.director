@@ -163,16 +163,21 @@ User (${intent}): ${userText}`;
   async function direct(text, intent, opts = {}) {
     if (busy || largeBusy) return; busy = true; turn++; lastAsk = { text, intent };
     history.push({ role: 'user', text }); bubble('user', text);
+    let rec = null, raw = null;
     const wait = bubble('director', el('i', null, AI.mode === 'scripted' ? 'picking a scripted scene…' : 'the Director is writing X3D…'));
     try {
-      let reply = null, problem = null, rec = null;
+      let reply = null, problem = null;
       // the same request again replays the saved scene and spends no Claude usage; "new take" and the two surprise buttons ask afresh
       const hit = AI.mode !== 'scripted' && !opts.fresh ? await findSaved(text, intent) : null;
       if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: window.Macro.expand(hit.src) }; rec = hit; }
+      else {   // saved before anything can go wrong: the prompt is kept even when the reply is refused, cut off or breaks the bridge
+        rec = { id: 'exp:' + Date.now().toString(36) + ':' + (text.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24).replace(/^-|-$/g, '') || 'prompt'), title: text.slice(0, 48), by: (await Store.get('me')) || 'anon', prompt: text, intent,
+          say: '', expect: '', src: null, verdict: [], grade: 'WAIT', status: 'asked', mode: AI.mode, ai: AI.label, at: new Date().toISOString() };
+        await keep(rec);
+      }
       for (let attempt = 0; !hit && attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
         if (AI.mode === 'scripted') reply = scripted(text, intent);
         else {
-          let raw;
           try { raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply in the same format.)' : ''), intent), (k) => { wait.textContent = 'the Director is writing X3D… (part ' + (k + 1) + ')'; }); }
           catch (e) {
             if (!e || !GONE.has(e.code)) throw e && SAY[e.code] ? new Error(SAY[e.code]) : e;
@@ -185,8 +190,7 @@ User (${intent}): ${userText}`;
       }
       if (!reply) throw new Error('the Director\'s scene was rejected: ' + problem);
       const asked = AI.mode;
-      if (!rec) rec = { id: 'exp:' + Date.now().toString(36) + ':' + reply.title, title: reply.title, by: (await Store.get('me')) || 'anon', prompt: text, intent, say: reply.say, expect: reply.expect,
-        src: reply.src || reply.x3d, verdict: [], grade: 'WAIT', mode: asked, ai: AI.label, at: new Date().toISOString() };
+      if (!hit) Object.assign(rec, { title: reply.title, say: reply.say, expect: reply.expect, src: reply.src || reply.x3d, mode: asked, ai: AI.label, status: 'written' });
       if (!hit) await keep(rec);   // before the conversion, so a scene that breaks the bridge is kept too
       history.push({ role: 'director', text: reply.say + ' Expect: ' + reply.expect });
       put(wait, el('div', null, reply.say), el('div', { class: 'expect' }, 'expects: ' + reply.expect), el('div', { class: 'meta' }, 'converting to glTF in this page…'));
@@ -203,7 +207,7 @@ User (${intent}): ${userText}`;
       lastResult = v;
       mapped.textContent = mapped.textContent.replace(' · playing all three…', '');
       const full = experimentX3D(sc, v, rec.ai), small = full.length < 60000 && sc.gltf.length < 40000;   // a big scene keeps its short source; the page makes the rest again
-      Object.assign(rec, small ? { x3d: full, gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence } : { x3d: null, gltf: null, clocks: null }, { verdict: v, grade: worst(v.map((x) => x.grade)) });
+      Object.assign(rec, small ? { x3d: full, gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence } : { x3d: null, gltf: null, clocks: null }, { verdict: v, grade: worst(v.map((x) => x.grade)), status: 'graded', unmapped: unmapped.slice(0, 60), convergence: conv.convergence, lost: (conv.lost || []).slice(0, 20), wgpu: window.Wgpu.v ? window.Stage.wgpuVerdicts().filter((x) => x.grade !== 'AGREE').slice(0, 60) : null });
       const kept = await keep(rec);
       mapped.textContent += (hit ? ' · replayed from this browser, no Claude usage (“new take” asks again)' : '') + (kept ? ' · saved' : ' · NOT SAVED: this browser\'s storage is full or blocked');
       const pts = hit ? 0 : score(v, sc, reply, { unmapped, convergence: conv.convergence });
@@ -214,6 +218,7 @@ User (${intent}): ${userText}`;
         pts ? el('div', { class: 'pts' }, '+' + pts + ' points') : null);
     } catch (e) {
       put(wait, el('span', { class: 'errtxt' }, String(e.message || e)));
+      if (rec && rec.status !== 'graded') { Object.assign(rec, { status: 'failed', error: String(e.message || e).slice(0, 600), raw: rec.src ? null : raw && raw.slice(0, 120000) }); await keep(rec); }
       history.push({ role: 'referee', text: 'error: ' + String(e.message || e) });
     } finally { busy = false; renderScore(); }
   }
@@ -253,22 +258,61 @@ User (${intent}): ${userText}`;
       .map(([n, c]) => `<meta name="${esc(n)}" content="${esc(c)}"/>`).join('');
     return /<head>/.test(sc.x3d) ? sc.x3d.replace('<head>', '<head>' + meta) : sc.x3d.replace(/(<X3D[^>]*>)/, '$1<head>' + meta + '</head>');
   }
+  // the artifact's own database: what is saved here outlives this browser and every new version of the page. Each person writes
+  // only under their own id; the artifact's owner and editors can read all of it. Writes go one at a time.
+  const Cloud = { db: null, uid: null, kept: new Map(), chain: Promise.resolve(), error: '', done: new Set(),
+    async start() {
+      try {
+        this.db = window.claude && window.claude.use ? await window.claude.use('db') : null; const user = this.db && await window.claude.use('user');
+        this.uid = user ? await user.id() : null; if (!this.db || !this.uid) { this.db = null; return this.show(); }
+        const q = await this.db.collection('runs/' + this.uid + '/items').limit(1000).get();
+                q.docs.forEach((d) => { const r = d.data(); if (r && r.id) { this.kept.set(r.id, r); this.done.add(r.id + ':' + r.status + ':' + (r.verdict || []).length); } });
+        // may this viewer save? found out now, not after a prompt
+        await this.db.doc('runs/' + this.uid).set({ me: (await Store.get('me')) || '', count: q.docs.length, at: new Date().toISOString() });
+      } catch (e) { this.error = e.code === 'invalid_argument' ? 'your access to this artifact does not let you save' : String(e.code || e.message || e); if (e.code === 'invalid_argument') this.db = null; }
+      this.show(); renderGallery();
+      for (const r of await local()) if (!this.kept.has(r.id)) await this.save(r);   // what this browser kept before the database existed
+      this.show();
+    },
+    body(r) {
+      const b = JSON.parse(JSON.stringify(Object.assign({}, r, { gltf: null, clocks: null, ledger: null, select: null, x3d: r.src ? null : r.x3d || null, seed: undefined })));
+      const size = () => new Blob([JSON.stringify(b)]).size, cut = [() => { b.verdict = (b.verdict || []).filter((x) => x.grade !== 'AGREE').slice(0, 40); b.verdictCut = true; }, () => { b.raw = null; }, () => { b.x3d = null; }, () => { b.srcCut = (b.src || '').length; b.src = (b.src || '').slice(0, 180000); }];
+      while (size() > 240000 && cut.length) cut.shift()(); return b;
+    },
+    save(r) {
+      if (!this.db || r.seed) return Promise.resolve(false);
+      const b = this.body(r), key = b.id + ':' + b.status + ':' + (b.verdict || []).length; if (this.done.has(key)) return Promise.resolve(true);
+      const go = async () => {
+        for (let t = 0; t < 2; t++) try { await this.db.doc('runs/' + this.uid + '/items/' + b.id.replace(/[^\w.:-]/g, '_').slice(0, 180)).set(b); this.kept.set(b.id, b); this.done.add(key); this.error = '';
+          await this.db.doc('runs/' + this.uid).set({ me: (await Store.get('me')) || '', count: this.kept.size, at: new Date().toISOString() }).catch(() => {}); this.show(); return true; }
+        catch (e) { this.error = String(e.code || e.message || e); if (e.code !== 'unavailable' && e.code !== 'resource_exhausted') break; await new Promise((z) => setTimeout(z, 800 + Math.random() * 900)); }
+        this.show(); return false;
+      };
+      return (this.chain = this.chain.then(go, go));
+    },
+    show() { $('saveState').textContent = this.db ? 'Every prompt you send, the scene and its grades are saved in this artifact\'s database (' + this.kept.size + ' so far), which its owner and editors can read, and in this browser.' + (this.error ? ' Last database save FAILED (' + this.error + '); it is still in this browser.' : '')
+      : 'Every prompt is saved in this browser only: the artifact\'s database is not available here' + (this.error ? ' (' + this.error + ')' : '') + '.'; },
+  };
   // one record per Director turn, saved as it happens. When storage is full the glTF is left out: the page makes it again from the X3D
   async function keep(rec) {
     const ok = (await Store.set(rec.id, rec, false)) || (await Store.set(rec.id, Object.assign({}, rec, { gltf: null }), false));
-    renderGallery(); return ok;
+    const cloud = await Cloud.save(rec);
+    renderGallery(); return ok || cloud;
   }
   const SEEDS = window.Stage.data.seeds || [];
-  const fullX3D = (r) => r.x3d || window.Macro.expand(r.src);
+  const fullX3D = (r) => r.x3d || (r.src ? window.Macro.expand(r.src) : '');
+  async function local() { const a = []; for (const k of await Store.list('exp:', false)) { const r = await Store.get(k, false); if (r) a.push(r); } return a; }
   async function saved() {
     const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse();
     const items = []; for (const k of keys) { const r = (await Store.get(k, false)) || (await Store.get(k, true)); if (r) items.push(r); }
     // scenes exported earlier and built into the page: every viewer has them, whatever their browser kept
+    { const here = new Set(items.map((r) => r.id)); for (const r of Cloud.kept.values()) if (!here.has(r.id)) items.push(r); }
     const have = new Set(items.map((r) => r.id)); for (const r of SEEDS) if (!have.has(r.id)) items.push(Object.assign({ seed: true }, r));
-    return items;
+    return items.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
   }
-  async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && r.prompt === text && r.intent === intent) || null; }
+  async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && !r.srcCut && r.prompt === text && r.intent === intent) || null; }
   async function open(r) {
+    if (!r.src && !r.x3d) { bubble('referee', el('b', null, r.prompt || r.title), el('div', { class: 'errtxt' }, 'No scene was made: ' + (r.error || r.status || 'stopped before a reply'))); document.querySelector('[data-tab=director]').click(); return; }
     let x = r; const x3d = r.src ? window.Macro.expand(r.src) : r.x3d;
     if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(x3d); }
     return window.Stage.load({ id: r.title, title: r.title, x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
@@ -281,9 +325,9 @@ User (${intent}): ${userText}`;
       if (!r || typeof r.id !== 'string' || !/^exp:[\w:.-]+$/.test(r.id) || typeof (r.src || r.x3d) !== 'string') { bad++; continue; }
       if (await Store.get(r.id, false)) { had++; continue; }
       let problem; try { problem = check(r.src ? window.Macro.expand(r.src) : r.x3d); } catch (e) { problem = String(e); }
-      const str = (v, n) => String(v ?? '').slice(0, n), c = { id: r.id, title: str(r.title, 60), by: str(r.by, 40), prompt: str(r.prompt, 4000), intent: str(r.intent, 20), say: str(r.say, 2000), expect: str(r.expect, 2000), src: r.src || null, x3d: r.src ? null : r.x3d,
+      const str = (v, n) => String(v ?? '').slice(0, n), c = { status: str(r.status, 20), error: str(r.error, 600), id: r.id, title: str(r.title, 60), by: str(r.by, 40), prompt: str(r.prompt, 4000), intent: str(r.intent, 20), say: str(r.say, 2000), expect: str(r.expect, 2000), src: r.src || null, x3d: r.src ? null : r.x3d,
         verdict: Array.isArray(r.verdict) ? r.verdict : [], grade: ['AGREE', 'NEAR', 'FAR'].includes(r.grade) ? r.grade : 'WAIT', mode: str(r.mode, 20), ai: str(r.ai, 60), at: str(r.at, 30) };
-      if (problem || !(await Store.set(c.id, c, false))) bad++; else added++;
+      if (problem || !((await Store.set(c.id, c, false)) | (await Cloud.save(c)))) bad++; else added++;
     }
     renderGallery(); return added + ' added, ' + had + ' already here' + (bad ? ', ' + bad + ' could not be added' : '') + '.';
   }
@@ -314,7 +358,7 @@ User (${intent}): ${userText}`;
       el('div', { class: 'board' }, el('h3', null, 'Break the Bridge · leaderboard'), boards.length ? boards.slice(0, 10).map((b, i) => el('div', null, (i + 1) + '. ', el('b', null, b.who), ' ', b.points + ' points, ' + b.finds + ' finds')) : el('div', { class: 'rec' }, 'No scores saved yet.')),
       items.length ? el('div', { class: 'board' }, items.filter((r) => !r.seed).length + ' saved ' + (Store.kind === 'artifact' ? 'scenes' : 'in this browser only') + (items.some((r) => r.seed) ? ', ' + items.filter((r) => r.seed).length + ' built into the page' : '') + ' · ', el('button', { class: 'link', onclick: copyAll }, 'copy all (X3D, glTF, prompts, grades)'), ' · ', el('button', { class: 'link', onclick: importBox }, 'import')) : el('div', { class: 'board' }, el('button', { class: 'link', onclick: importBox }, 'import an export from another browser')),
       items.length ? items.map((r) => el('button', { class: 'tile', title: r.prompt || '', onclick: () => open(r).catch((e) => bubble('referee', 'Could not open ' + r.title + ': ' + String(e.message || e).slice(0, 160))) },
-        el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels'),
+        el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, r.status === 'failed' ? gradeTag('FAR', 'failed') : gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels', Cloud.kept.has(r.id) ? ' · saved' : ''),
         el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(fullX3D(r)); e.target.textContent = 'copied'; } }, 'copy X3D')))
         : el('div', { class: 'rec' }, 'No experiments saved yet. Direct a scene: every one is saved here.'));
   }
@@ -357,6 +401,6 @@ User (${intent}): ${userText}`;
     bubble('director', el('b', null, 'Director · ' + AI.label), el('div', null, AI.mode === 'scripted'
       ? 'No AI is connected here, so a scripted Director answers with a fixed set of scenes (try “pendulum”, “traffic light”, “orbit”, or Break the bridge). Inside claude.ai, Claude takes over.'
       : 'Describe a behaviour and I will write it in X3D; the page converts it to glTF live and the referee grades both engines. Or ask me to break the bridge.'));
-    renderScore(); renderGallery(); renderLarge();
+    renderScore(); renderGallery(); renderLarge(); Cloud.start();
   })();
 })();
