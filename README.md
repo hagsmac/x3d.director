@@ -13,6 +13,7 @@ python3 tools/cases55.py        # cases/: x3d.export's 16 behaviour cases + 39 m
 node tools/roundtrip55.mjs      # build/gltf, build/behaviour.json   (cache/roundtrip)
 node tools/judge55.mjs          # build/behaviour-judge.json          (cache/judge, one fresh browser per scene)
 python3 tools/large8.py         # large/: eight scenes of 100 to 550 shapes, converted in the page when opened
+python3 tools/colossal6.py      # large/: six scenes of 3,700 to 11,700 pieces, in the <Repeat>/<Bake> shorthand
 node tools/build.mjs            # dist/director.html                  (cache/build.sha)
 node tools/serve.mjs            # http://localhost:8891 under a CSP modelled on claude.ai artifacts
 ```

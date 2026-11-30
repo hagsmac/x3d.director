@@ -17,7 +17,12 @@ const ready = (async () => {
   await body.init(); X3DSAI.setBody(body);
 })();
 
+const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><X3D profile="Interactive" version="4.0"><Scene><Viewpoint/></Scene></X3D>';
+// the hidden world is only for converting: empty it afterwards, or three.js goes on drawing the scene beside the two engines
 async function convert(xml) {
+  try { return await build(xml); } finally { try { await X3DSAI.B.replaceWorld(await X3DSAI.B.createX3DFromString(EMPTY)); } catch (e) { console.warn('converter: could not empty its world', e); } }
+}
+async function build(xml) {
   await ready;
   const sc = await X3DSAI.B.createX3DFromString(xml); await X3DSAI.B.replaceWorld(sc);
   for (let i = 0; i < 3; i++) await X3DSAI.B.nextFrame();

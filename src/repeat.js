@@ -4,7 +4,7 @@
 // {expr} works inside a Repeat only: numbers, the loop variables, pi, + - * / % ^, parentheses, commas, and the functions below.
 // The expressions are parsed here; nothing is ever evaluated as script.
 (() => {
-  const MAX_CHARS = 2000000, MAX_COUNT = 2000;
+  const MAX_CHARS = 8000000, MAX_COUNT = 5000;
   const F = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor, round: Math.round, exp: Math.exp, min: Math.min, max: Math.max, atan2: Math.atan2,
     mod: (a, b) => ((a % b) + b) % b, step: (edge, x) => (x >= edge ? 1 : 0), rand: (k) => { const s = Math.sin(k * 12.9898) * 43758.5453; return s - Math.floor(s); } };
   const num = (v) => { if (!Number.isFinite(v)) throw new Error('a Repeat expression is not a number'); return String(Math.round(v * 1e5) / 1e5); };

@@ -65,7 +65,9 @@ engine.runRenderLoop(() => { if (scene && scene.activeCamera && !scene.isDispose
 $('xeng').textContent = 'X_ITE ' + XB.version;
 $('geng').textContent = 'Babylon.js ' + BABYLON.Engine.Version;
 
-const byName = (n) => scene && (scene.getTransformNodeByName(n) || scene.getMeshByName(n));
+const memo = (get) => { let of = null, m = null; return (k, owner) => { if (of !== owner) { of = owner; m = new Map(); } if (!m.has(k)) { const v = get(k); if (!v) return v; m.set(k, v); } return m.get(k); }; };
+const findG = memo((n) => scene.getTransformNodeByName(n) || scene.getMeshByName(n)), byName = (n) => scene && findG(n, scene);
+const findX = memo((n) => XB.currentScene.getNamedNode(n)), nodeX = (n) => findX(n, XB.currentScene);
 function warn(id, text) { const e = $(id); e.textContent = text || ''; e.classList.toggle('on', !!text); }
 const flash = (id, text) => { const e = $(id); e.textContent = text; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 1800); };
 
@@ -96,7 +98,7 @@ function clickBabylon(name) {
 const quatAA = (x, y, z, a) => { const n = Math.hypot(x, y, z) || 1, s = Math.sin(a / 2); return [x / n * s, y / n * s, z / n * s, Math.cos(a / 2)]; };
 const BASE = { Material: 'diffuseColor', PhysicalMaterial: 'baseColor', UnlitMaterial: 'emissiveColor' };
 function readX(ch) {
-  const n = XB.currentScene.getNamedNode(ch.def);
+  const n = nodeX(ch.def);
   if (ch.kind === 'vis') return [ch.eq !== undefined && ch.eq !== null ? +(n.whichChoice === ch.eq && ch.childVisible) : +n.visible];
   if (ch.kind === 'mat') {
     if (ch.field === 'emissiveFactor') { const c = n.emissiveColor; return [c.r, c.g, c.b]; }
@@ -108,7 +110,7 @@ function readX(ch) {
 function readG(ch) {
   if (ch.kind === 'vis') { const x = byName(ch.target); if (!x) return null; const ms = (x.getTotalVertices ? [x] : []).concat(x.getChildMeshes()); return [+ms.some((m) => m.isVisible && m.isEnabled())]; }
   if (ch.kind === 'mat') {
-    const s = byName(ch.shape), m = s && [s, ...s.getChildMeshes()].find((x) => x.material), mat = m && m.material; if (!mat) return null;
+    const s = byName(ch.shape), m = s && (s.material ? s : s.getChildMeshes().find((x) => x.material)), mat = m && m.material; if (!mat) return null;
     if (ch.field === 'emissiveFactor') { const c = mat.emissiveColor; return [c.r, c.g, c.b]; }
     const c = mat.albedoColor || mat.diffuseColor; return [c.r, c.g, c.b, mat.alpha];
   }
@@ -129,8 +131,11 @@ const limits = (ch) => isAngle(ch) ? [AGD, NED] : [AG, NE];
 const gradeOf = (ch, v) => { const [ag, ne] = limits(ch); return v <= ag ? 'AGREE' : v <= ne ? 'NEAR' : 'FAR'; };
 const fmtV = (ch, v) => (isAngle(ch) ? v.toFixed(2) : v < 0.01 ? v.toFixed(4) : v.toFixed(3)) + ' ' + unit(ch);
 
-function fracX(ch) { const t = XB.currentScene.getNamedNode(ch.ts); return t.isActive ? t.fraction_changed : null; }
-function fracG(ch) {
+let frame = 0; const fracs = { x: new Map(), g: new Map() };
+const once = (side, ch, f) => { const c = fracs[side].get(ch.ts); if (c && c[0] === frame) return c[1]; const v = f(ch); fracs[side].set(ch.ts, [frame, v]); return v; };
+const fracX = (ch) => once('x', ch, fracXNow), fracG = (ch) => once('g', ch, fracGNow);
+function fracXNow(ch) { const t = nodeX(ch.ts); return t.isActive ? t.fraction_changed : null; }
+function fracGNow(ch) {
   const g = scene && scene.animationGroups.find((x) => x.name === ch.ts); if (!g || !g.isPlaying) return null;
   const ta = g.targetedAnimations[0], ra = ta && ta.animation.runtimeAnimations && ta.animation.runtimeAnimations[0]; if (!ra) return null;
   const t = ra.currentFrame / ta.animation.framePerSecond;
@@ -169,6 +174,7 @@ async function load(sc, opts = {}) {
   $('compatToggle').classList.toggle('on', hasVis(sc));
   $('xfile').textContent = sc.id + '.x3d';
   $('gfile').textContent = sc.id + (compat ? '-compat' : '') + '.gltf';
+  fracs.x.clear(); fracs.g.clear();
   chans = [];
   for (const c of sc.clocks) for (const ch of c.chans) {
     const kv = ch.keyValue || [];
@@ -217,6 +223,12 @@ async function load(sc, opts = {}) {
       if (clickBabylon(target)) flash('gflash', 'click from X_ITE → pick on ' + target + ' → event/onSelect');
     });
   }
+  // X_ITE's clocks run while Babylon is still loading, which a large scene makes plain to see. Line Babylon's looping clocks up with
+  // X_ITE once, for looks: loops are compared on phase, so this changes no grade. The 55-scene suite is left exactly as it is.
+  if (!sc.judge) { await sleep(0.2); if (token !== loadToken) return false;
+    for (const c of sc.clocks) if (c.loop && c.trigger === 'load') {
+      const g = scene.animationGroups.find((x) => x.name === c.ts), f = fracXNow(c); if (g && g.isPlaying && f !== null) g.goToFrame(g.from + f * (g.to - g.from));
+    } }
   loadedAt = now();
   renderHood(sc, gltf);
   renderRows(compat);
@@ -248,6 +260,7 @@ function renderRows(compat) {
 function tick() {
   requestAnimationFrame(tick);
   if (!scene || !chans.length || !XB.currentScene) return;
+  frame++;
   const t = now(), settled = t - loadedAt > SETTLE;
   chans.forEach((ch, i) => { try { step(ch, i, t, settled); } catch (e) { if (!ch.reported) { ch.reported = true; console.error('referee', ch.key, e); } } });
 }

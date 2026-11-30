@@ -82,10 +82,11 @@ Reply with exactly two things and nothing else: first one JSON object on one lin
 Scale: there is no shape limit. Unless the user asks for something small, or you are breaking the bridge, build a rich scene: 60 to 300 shapes, many clocks, several nested mechanisms, 20 to 200 animated channels. If the user asks for large, go to several hundred shapes (3000 at most). Compose it: a setting, a main subject, secondary motion, small details.
 Use <Repeat> to write large scenes briefly. The page expands it to plain X3D before checking: <Repeat var="i" count="24">...</Repeat>, nestable with different vars. Inside it, {expr} in any attribute is a number: the vars, pi, + - * / % ^, sin cos tan sqrt abs floor round exp min max atan2 mod(a,b) step(edge,x) rand(seed), and {hsv(h,s,v)} gives "r g b" with h in 0..1. Put {i} in every DEF inside a Repeat so names stay unique, and put the interpolators and ROUTEs of repeated nodes in a Repeat too. Example, a ring of 24 that rises in a travelling wave:
 <Repeat var="i" count="24"><Transform DEF="P{i}" translation="{4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)}"><Shape><Appearance><Material diffuseColor="{hsv(i/24,0.7,1)}"/></Appearance><Box size="0.4 1 0.4"/></Shape></Transform><PositionInterpolator DEF="PI{i}" key="0 {0.1+0.6*i/24} {0.3+0.6*i/24} 1" keyValue="{4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 1.4 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)}"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="PI{i}" toField="set_fraction"/><ROUTE fromNode="PI{i}" fromField="value_changed" toNode="P{i}" toField="translation"/></Repeat>
+Use <Bake>...</Bake> for anything that does not move by itself: the page merges the shapes in it into one coloured mesh, so thousands of pieces cost almost nothing. Inside a Bake: only Transform, Group, Shape, Material, Box, Cylinder, Cone, Sphere and Repeat; no DEF on Transforms, nothing animated, no Bake in a Bake. A Bake inside an animated Transform moves as one body, so bake the static body of every moving part too. A Material with a DEF inside a Bake keeps its own mesh and its colour can be animated. With Bake, a large scene should hold 1000 to 6000 pieces, 50 to 400 animated Transforms, and layers of detail near and far. Plain shapes outside Bake: at most 500.
 
 Rules for x3d (the page rejects anything else):
 - One Scene with one Viewpoint that frames the whole scene (position, orientation, fieldOfView), <DirectionalLight direction="-0.3 -0.6 -1"/>, and a Background skyColor if you like. Prefer emissive and diffuse colours: there is no environment map, so metals look black.
-- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, Extrusion, IndexedFaceSet, ElevationGrid, Coordinate, Background, PointLight, SpotLight, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE, Repeat. Boxes are cheapest; spheres are the heaviest, so keep them under 150.
+- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, Extrusion, IndexedFaceSet, ElevationGrid, Coordinate, Background, PointLight, SpotLight, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE, Repeat, Bake. Boxes are cheapest; spheres are the heaviest, so keep them under 150.
 - What the bridge maps: TimeSensor.fraction_changed -> interpolator set_fraction; PositionInterpolator -> Transform translation or scale; OrientationInterpolator -> Transform rotation; ColorInterpolator -> Material diffuseColor/emissiveColor, PhysicalMaterial baseColor, UnlitMaterial emissiveColor; ScalarInterpolator -> transparency; IntegerSequencer -> Switch whichChoice; BooleanSequencer -> Transform visible; TouchSensor.touchTime -> TimeSensor startTime. A TouchSensor sits inside a DEF'd Transform. A looping clock: loop="true"; a clicked looping clock also needs startTime="1e30".
 - Every TimeSensor, interpolator, ROUTE end and animated node has a DEF. Keys run from 0 to 1 and increase. Rotation keys are less than 180 degrees apart: a full turn needs at least 4 steps. To rotate about a pivot, nest Transforms; do not use center. One clock per animated field.
 - You may USE a Material or a geometry, but never USE a Transform that is animated. No Text, ImageTexture, Script, Inline, Sound, PROTO, or any url.
@@ -102,16 +103,17 @@ User (${intent}): ${userText}`;
     if (cut > a && a >= 0) { try { j = JSON.parse(text.slice(a, text.lastIndexOf('}', cut) + 1)); const m = text.slice(cut).match(/(<\?xml[^>]*\?>\s*)?<X3D[\s>][\s\S]*<\/X3D>/); x3d = m && m[0]; } catch (e) { j = null; } }
     if (!j || !x3d) { const b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('no JSON object in the reply'); j = JSON.parse(text.slice(a, b + 1)); x3d = j.x3d; }   // the older form, all in one JSON object
     if (typeof x3d !== 'string' || !/<X3D[\s>]/.test(x3d) || !/<Scene[\s>]/.test(x3d)) throw new Error('the reply has no X3D scene');
-    return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), src: x3d, x3d: window.Repeat.expand(x3d) };
+    return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), src: x3d, x3d: window.Macro.expand(x3d) };
   }
   const ALLOWED = new Set(['X3D', 'head', 'meta', 'component', 'Scene', 'Viewpoint', 'DirectionalLight', 'NavigationInfo', 'Background', 'WorldInfo', 'Transform', 'Group', 'Switch', 'Shape', 'Appearance', 'Material', 'PhysicalMaterial', 'UnlitMaterial',
-    'Box', 'Sphere', 'Cone', 'Cylinder', 'Extrusion', 'IndexedFaceSet', 'ElevationGrid', 'Coordinate', 'PointLight', 'SpotLight', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
+    'Box', 'Sphere', 'Cone', 'Cylinder', 'Extrusion', 'IndexedFaceSet', 'ElevationGrid', 'Coordinate', 'Color', 'PointLight', 'SpotLight', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
   function check(x3d) {
-    if (x3d.length > 2000000) return 'longer than 2,000,000 characters after <Repeat>';
+    if (x3d.length > 24000000) return 'longer than 24,000,000 characters after <Repeat> and <Bake>';
     const shapes = (x3d.match(/<Shape\b/g) || []).length; if (shapes > 3000) return shapes + ' shapes; 3000 is the most this page plays';
-    const defs = [...x3d.matchAll(/\bDEF\s*=\s*["']([^"']*)/g)].map((m) => m[1]), dup = defs.find((x, i) => defs.indexOf(x) !== i); if (dup) return 'DEF "' + dup + '" is used twice';
+    const tags = x3d.length > 400000 ? x3d.replace(/(point|coordIndex|colorIndex|color)="[^"]{200,}"/g, '') : x3d;   // baked numbers hold no names
+    const seen = new Set(), dup = [...tags.matchAll(/\bDEF\s*=\s*["']([^"']*)/g)].map((m) => m[1]).find((x) => seen.has(x) || !seen.add(x)); if (dup) return 'DEF "' + dup + '" is used twice';
     if (/\burl\s*=|<script|javascript:|ecmascript:/i.test(x3d)) return 'it contains a url or a script';
-    const bad = [...new Set([...x3d.matchAll(/<([A-Za-z][\w:]*)/g)].map((m) => m[1]).filter((n) => !ALLOWED.has(n)))];
+    const bad = [...new Set([...tags.matchAll(/<([A-Za-z][\w:]*)/g)].map((m) => m[1]).filter((n) => !ALLOWED.has(n)))];
     if (bad.length) return 'nodes outside the allowed set: ' + bad.join(', ');
     const doc = new DOMParser().parseFromString(x3d, 'application/xml'); if (doc.querySelector('parsererror')) return 'not well-formed XML';
     return null;
@@ -165,7 +167,7 @@ User (${intent}): ${userText}`;
       let reply = null, problem = null, rec = null;
       // the same request again replays the saved scene and spends no Claude usage; "new take" and the two surprise buttons ask afresh
       const hit = AI.mode !== 'scripted' && !opts.fresh ? await findSaved(text, intent) : null;
-      if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: window.Repeat.expand(hit.src) }; rec = hit; }
+      if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: window.Macro.expand(hit.src) }; rec = hit; }
       for (let attempt = 0; !hit && attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
         if (AI.mode === 'scripted') reply = scripted(text, intent);
         else {
@@ -255,7 +257,7 @@ User (${intent}): ${userText}`;
     const ok = (await Store.set(rec.id, rec, false)) || (await Store.set(rec.id, Object.assign({}, rec, { gltf: null }), false));
     renderGallery(); return ok;
   }
-  const fullX3D = (r) => r.x3d || window.Repeat.expand(r.src);
+  const fullX3D = (r) => r.x3d || window.Macro.expand(r.src);
   async function saved() {
     const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse();
     const items = []; for (const k of keys) { const r = (await Store.get(k, false)) || (await Store.get(k, true)); if (r) items.push(r); }
@@ -263,7 +265,7 @@ User (${intent}): ${userText}`;
   }
   async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && r.prompt === text && r.intent === intent) || null; }
   async function open(r) {
-    let x = r; const x3d = r.src ? window.Repeat.expand(r.src) : r.x3d;
+    let x = r; const x3d = r.src ? window.Macro.expand(r.src) : r.x3d;
     if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(x3d); }
     return window.Stage.load({ id: r.title, title: r.title, x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
   }
@@ -295,21 +297,21 @@ User (${intent}): ${userText}`;
   }
 
   // ---------- the large scenes: X3D in the page, converted to glTF when opened ----------------------------------------
-  const LARGE = window.Stage.data.large || []; let largeBusy = false, largeOn = null;
+  const LARGE = [...(window.Stage.data.large || [])].sort((a, b) => b.shapes - a.shapes); let largeBusy = false, largeOn = null;
   const largeKey = (L) => 'large:' + window.Stage.data.toolchain.slice(0, 12) + ':' + L.sha.slice(0, 16);
   async function renderLarge(note) {
     $('largeCount').textContent = LARGE.length;
     const got = []; for (const L of LARGE) got.push(await Store.get(largeKey(L)));
     put($('largeNote'), note || 'Each opens by converting to glTF in this page (a few seconds), then plays and is graded.');
     put($('largeTiles'), LARGE.map((L, i) => el('button', { class: 'tile' + (largeOn === L.id ? ' on' : ''), title: L.desc, onclick: () => openLarge(L) },
-      el('div', { class: 'tt' }, L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes + ' shapes · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
+      el('div', { class: 'tt' }, L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes.toLocaleString('en') + ' pieces · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
       el('div', { class: 'tg' }, el('span', { class: 'dot ' + (got[i] ? got[i].grade : 'WAIT') }), got[i] ? got[i].agree + ' of ' + got[i].n + ' channels AGREE' : 'not graded here yet'))));
   }
   async function openLarge(L) {
     if (largeBusy || busy) return; largeBusy = true; largeOn = L.id;
     try {
       renderLarge('Converting ' + L.id + '…'); await window.Converter.ready;
-      const c = await window.Converter.convert(L.x3d), sc = Object.assign({ id: L.id, title: L.id, desc: L.desc, family: 'large', x3d: L.x3d, judge: null }, c);
+      const x3d = window.Macro.expand(L.x3d), c = await window.Converter.convert(x3d), sc = Object.assign({ id: L.id, title: L.id, desc: L.desc, family: 'large', x3d, judge: null }, c);
       renderLarge('Playing ' + L.id + '; grading…'); await window.Stage.load(sc);
       const v = await window.Stage.exercise(sc), agree = v.filter((x) => x.grade === 'AGREE').length, mapped = c.ledger.filter((l) => l.mapped).length;
       await Store.set(largeKey(L), { grade: worst(v.map((x) => x.grade)), agree, n: v.length });
