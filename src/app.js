@@ -247,7 +247,9 @@ async function load(sc, opts = {}) {
     cam.attachControl($('bab'), true); scene.activeCamera = cam;
     warn('gwarn', 'No camera in this glTF: showing a fallback orbit camera (drag to orbit)');
   }
-  const wgClicked = new Map();
+  // the TouchSensors that start a clock, by their ROUTEs (the clicked node itself may have no DEF)
+  const wgClicked = new Map(), starts = [...sc.x3d.matchAll(/<ROUTE\b[^>]*>/g)].map((m) => Object.fromEntries([...m[0].matchAll(/(\w+)=["']([^"']*)/g)].map((a) => [a[1], a[2]]))).filter((r) => /touchTime/.test(r.fromField) && /startTime/.test(r.toField));
+  const sensorsOf = (ts) => starts.filter((r) => r.toNode === ts).map((r) => r.fromNode);
   // click forwarding both ways (see the published demo): Babylon -> touchTime into X3D, X3D -> a pick on Babylon's node
   for (const g of scene.animationGroups) g.onAnimationGroupPlayObservable.add(() => {
     const c = sc.clocks.find((x) => x.ts === g.name); if (!c || !c.trigger.startsWith('select')) return;
@@ -258,7 +260,7 @@ async function load(sc, opts = {}) {
   for (const c of sc.clocks) if (c.trigger.startsWith('select')) {
     const target = c.trigger.split(':')[1];
     XB.currentScene.getNamedNode(c.ts).addFieldCallback('director', 'isActive', (val) => {
-      if (val && now() - (wgClicked.get(target) ?? -9) > 0.4) { wgClicked.set(target, now()); Wgpu.click(target); }   // every sensor of that target, once
+      if (val) for (const s of sensorsOf(c.ts).length ? sensorsOf(c.ts) : [target]) if (now() - (wgClicked.get(s) ?? -9) > 0.4) { wgClicked.set(s, now()); Wgpu.click(s); }   // each sensor once
       if (!val || now() - lastForward.x < 0.5) return;
       const g = scene.animationGroups.find((x) => x.name === c.ts); if (g && g.isPlaying) return;
       lastForward.g = now();

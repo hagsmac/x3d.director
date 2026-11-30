@@ -51,7 +51,7 @@ export class Viewer {
         }
     }
     /**
-     * A click on the geometry of the node `DEF`ed `def`, at the last frame's time.
+     * A click on the TouchSensor `DEF`ed `def`, or on the geometry of the node of that name, at the last frame's time.
      * Returns how many TouchSensors it reached.
      * @param {string} def
      * @returns {number}
