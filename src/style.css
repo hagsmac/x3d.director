@@ -37,6 +37,7 @@ td code, .hint code, .note code { color:#cfd6e6; font-size:12.5px; }
 .AGREE { background:rgba(79,214,156,.15); color:var(--ok); } .NEAR { background:rgba(242,193,78,.15); color:var(--near); }
 .FAR { background:rgba(255,107,107,.15); color:var(--far); } .WAIT, .HOLD { background:#1a1f2c; color:var(--mute); }
 .rec { color:var(--mute); font-size:12.5px; } .note { margin-top:8px; }
+.reftable { max-height:420px; overflow:auto; }
 .hood { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
 .hood .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-width:0; }
 pre { margin:0; white-space:pre-wrap; word-break:break-word; font:12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color:#cfd6e6; max-height:280px; overflow:auto; }

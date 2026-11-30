@@ -221,7 +221,7 @@ async function load(sc, opts = {}) {
   renderHood(sc, gltf);
   renderRows(compat);
   const clicks = [...new Set(sc.clocks.filter((c) => c.trigger.startsWith('select')).map((c) => c.trigger.split(':')[1]))];
-  if (clicks.length) put($('hint'), el('b', null, 'Click '), clicks.map((n, i) => [i ? ' or ' : '', el('code', null, n)]), ' in either view: the click goes to both engines.');
+  if (clicks.length) put($('hint'), el('b', null, 'Click '), clicks.slice(0, 4).map((n, i) => [i ? ' or ' : '', el('code', null, n)]), clicks.length > 4 ? ' or any of ' + (clicks.length - 4) + ' more' : '', ' in either view: the click goes to both engines.');
   else put($('hint'), 'Runs by itself from load.', hasVis(sc) && !compat ? [' ', el('b', null, 'Watch the right view: '), 'Babylon 9.32 animates visibility only on a node\'s own meshes (FM 626); tick the workaround.'] : null);
   if (!opts.quiet) document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('on', t.dataset.id === sc.id));
   return true;
@@ -241,7 +241,7 @@ function renderRows(compat) {
       el('td', null, el('code', null, ch.key)),
       el('td', null, el('div', { style: 'display:flex;align-items:center;gap:10px' }, meter, el('span', { id: 'v' + i, class: 'rec' }, '…'))),
       el('td', null, el('span', { class: 'grade WAIT', id: 'g' + i }, 'WAIT')),
-      el('td', { class: 'rec' }, rec ? [gradeTag(rec.grade), ' p95 ', rec.p95, ' ', rec.unit === 'deg' ? '°' : rec.unit] : cur.judge ? '(not recorded)' : 'live only: the Director wrote this'));
+      el('td', { class: 'rec' }, rec ? [gradeTag(rec.grade), ' p95 ', rec.p95, ' ', rec.unit === 'deg' ? '°' : rec.unit] : cur.judge ? '(not recorded)' : 'live only'));
   });
   put($('rows'), rows.length ? rows : el('tr', null, el('td', { colspan: 4, class: 'rec' }, 'No mapped channel to grade in this scene.')));
 }
@@ -271,6 +271,8 @@ function step(ch, i, t, settled) {
   if (e === null) return;
   ch.errs.push([t, e]); ch.all.push(e);
   while (ch.errs.length && ch.errs[0][0] < t - WINDOW) ch.errs.shift();
+  if (chans.length > 24 && ch.shown && t - ch.shown < 0.4) return;   // many channels: keep every sample, refresh the row less often
+  ch.shown = t;
   const s = ch.errs.map((x) => x[1]).sort((p, q) => p - q), p95 = s[Math.min(s.length - 1, Math.floor(0.95 * (s.length - 1)))];
   const value = ch.kind === 'vis' ? ch.errs.reduce((m, x) => m + x[1], 0) / ch.errs.length : p95;
   const g = gradeOf(ch, value), [, ne] = limits(ch), full = ne * 1.5;
@@ -311,6 +313,7 @@ async function exercise(sc) {
 function renderHood(sc, gltfText) {
   const keep = /<(TimeSensor|TouchSensor|PositionInterpolator|OrientationInterpolator|ColorInterpolator|ScalarInterpolator|IntegerSequencer|BooleanSequencer|ROUTE)\b/;
   const lines = sc.x3d.split(/\n|(?=<ROUTE)|(?=<TimeSensor)|(?=<\w+Interpolator)|(?=<\w+Sequencer)/).map((l) => l.trim()).filter((l) => keep.test(l)).map((l) => l.length > 150 ? l.slice(0, 147) + '…' : l);
+  const more = lines.length - 120; if (more > 0) lines.splice(120, more, '… and ' + more + ' more lines');
   put($('x3dsrc'), lines.length ? lines.map((l, i) => [i ? '\n' : '', l.startsWith('<ROUTE') ? el('span', { class: 'k' }, l) : l]) : el('span', { class: 'm' }, '(no ROUTEs)'));
   const g = JSON.parse(gltfText), ext = g.extensions && g.extensions.KHR_interactivity, out = [el('span', { class: 'm' }, '// extensionsUsed: ' + (g.extensionsUsed || []).join(', '))];
   const nodeName = (i) => (g.nodes[i] && g.nodes[i].name) || '#' + i;
@@ -320,7 +323,7 @@ function renderHood(sc, gltfText) {
     if (op === 'animation/start') { const a = n.values.animation.value[0], ai = +String(a).split('/').pop(); d = a + ' ("' + ((g.animations || [])[ai] || {}).name + '")'; }
     out.push('\n', el('span', { class: 'g' }, i + '  ' + op), '  ' + d + (n.flows && n.flows.out ? '  → node ' + n.flows.out.node : ''));
   });
-  for (const a of g.animations || []) out.push('\n', el('span', { class: 'm' }, 'animation "' + a.name + '": ' + a.channels.map((c) => c.target.path === 'pointer'
+  for (const a of g.animations || []) out.push('\n', el('span', { class: 'm' }, 'animation "' + a.name + '": ' + (a.channels.length > 24 ? a.channels.length + ' channels, such as ' : '') + a.channels.slice(0, 24).map((c) => c.target.path === 'pointer'
     ? c.target.extensions.KHR_animation_pointer.pointer : nodeName(c.target.node) + '.' + c.target.path).join(', ')));
   const led = sc.ledger || [];
   out.push('\n', el('span', { class: 'm' }, '// ROUTEs mapped: ' + led.filter((l) => l.mapped).length + ' of ' + led.length));

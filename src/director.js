@@ -27,11 +27,17 @@
       if (r.ok) { const j = await r.json(); AI.mode = 'host'; AI.label = 'Claude ' + (j.model || '') + ' · host key' + (j.user ? ' · ' + j.user : ''); return; }
     } catch (e) { /* no host proxy: offline */ }
   }
-  async function complete(prompt) {
+  async function complete(prompt, onPart) {
     if (AI.mode === 'claude') {
-      const r = await AI.sample(prompt, { cache: false, model: 'claude-haiku-5-5', modelTier: 'quick' });   // a repeat must give a new scene
-      if (r.truncated) throw new Error('the reply was cut short; ask for a smaller scene');
-      return r.text;
+      // a big scene can outgrow one reply: hand back what was written and ask for the rest, up to three times
+      const turns = [{ role: 'user', content: prompt }]; let text = '';
+      for (let part = 0; part < 4; part++) {
+        const r = await AI.sample(turns, { cache: false, model: 'claude-haiku-5-5', modelTier: 'quick' });   // a repeat must give a new scene
+        text += r.text; if (!r.truncated) return text;
+        if (onPart) onPart(part + 1);
+        turns.splice(1, 2, { role: 'assistant', content: text }, { role: 'user', content: 'Your reply was cut off. Continue from exactly the next character. No preamble, no repetition, no new code fence.' });
+      }
+      throw new Error('the scene outgrew four replies; ask for a smaller one, or for more <Repeat>');
     }
     if (AI.mode === 'host') {
       const r = await fetch('api/director', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) });
@@ -56,19 +62,33 @@
     'Babylon 9.32 animates KHR_node_visibility only on a node\'s own meshes, so a Switch or a Transform.visible over child shapes does not change in Babylon (x3d.export FM 626; the page has a workaround toggle). Already known: worth little.',
     ...finds.slice(-8).map((f) => 'Already found this session: ' + f.sig + ' in "' + f.title + '".'),
   ].join('\n- ');
+  // many channels: the worst eight, then counts
+  function terse(v) {
+    const one = (x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : ''); if (v.length <= 12) return v.map(one).join('; ');
+    const rank = { FAR: 0, NEAR: 1, WAIT: 2, AGREE: 3 }, w = [...v].sort((a, b) => rank[a.grade] - rank[b.grade]).slice(0, 8), c = (g) => v.filter((x) => x.grade === g).length;
+    return v.length + ' channels: ' + c('AGREE') + ' AGREE, ' + c('NEAR') + ' NEAR, ' + c('FAR') + ' FAR, ' + c('WAIT') + ' WAIT; such as ' + w.map(one).join('; ');
+  }
   function brief(userText, intent) {
-    const last = lastResult ? `\nThe referee's verdict on your last scene "${lastScene.title}": ${lastResult.map((v) => v.key + ' ' + v.grade + (v.text ? ' (' + v.text + ')' : '')).join('; ') || 'nothing graded'}${lastScene.unmapped.length ? '; ROUTEs the bridge did not map: ' + lastScene.unmapped.join('; ') : ''}.` : '';
+    const last = lastResult ? `\nThe referee's verdict on your last scene "${lastScene.title}": ${terse(lastResult) || 'nothing graded'}${lastScene.unmapped.length ? '; ROUTEs the bridge did not map: ' + lastScene.unmapped.join('; ') : ''}.` : '';
     const convo = history.slice(-8).map((h) => (h.role === 'user' ? 'User: ' : h.role === 'referee' ? 'Referee: ' : 'Director: ') + h.text).join('\n');
     return `You are the Director inside a live demo for an X3D expert. The page takes the X3D 4.0 scene you write, converts it to glTF 2.0 + KHR_interactivity with x3d.export (in the browser), plays the X3D in X_ITE 16.6 and the glTF in Babylon.js 9.32 side by side, and a referee grades every animated channel: AGREE (within 2 % of the motion, 2 degrees, 0.02 colour), NEAR (within 8 %), FAR. Your claims are measured, so be precise and honest about what you expect.
 
-Reply with ONLY one JSON object, no prose around it:
-{"say": "one or two sentences to the user", "title": "short-kebab-name", "expect": "what should move, and for a break attempt your hypothesis of where the engines will disagree", "x3d": "<?xml version=\\"1.0\\" encoding=\\"UTF-8\\"?><X3D profile=\\"Interactive\\" version=\\"4.0\\"><Scene>...</Scene></X3D>"}
+Reply with exactly two things and nothing else: first one JSON object on one line, then the X3D in one code fence:
+{"say": "one or two sentences to the user", "title": "short-kebab-name", "expect": "what should move, and for a break attempt your hypothesis of where the engines will disagree"}
+\`\`\`xml
+<?xml version="1.0" encoding="UTF-8"?><X3D profile="Interactive" version="4.0"><Scene>...</Scene></X3D>
+\`\`\`
+
+Scale: there is no shape limit. Unless the user asks for something small, or you are breaking the bridge, build a rich scene: 60 to 300 shapes, many clocks, several nested mechanisms, 20 to 200 animated channels. If the user asks for large, go to several hundred shapes (3000 at most). Compose it: a setting, a main subject, secondary motion, small details.
+Use <Repeat> to write large scenes briefly. The page expands it to plain X3D before checking: <Repeat var="i" count="24">...</Repeat>, nestable with different vars. Inside it, {expr} in any attribute is a number: the vars, pi, + - * / % ^, sin cos tan sqrt abs floor round exp min max atan2 mod(a,b) step(edge,x) rand(seed), and {hsv(h,s,v)} gives "r g b" with h in 0..1. Put {i} in every DEF inside a Repeat so names stay unique, and put the interpolators and ROUTEs of repeated nodes in a Repeat too. Example, a ring of 24 that rises in a travelling wave:
+<Repeat var="i" count="24"><Transform DEF="P{i}" translation="{4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)}"><Shape><Appearance><Material diffuseColor="{hsv(i/24,0.7,1)}"/></Appearance><Box size="0.4 1 0.4"/></Shape></Transform><PositionInterpolator DEF="PI{i}" key="0 {0.1+0.6*i/24} {0.3+0.6*i/24} 1" keyValue="{4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 1.4 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)} {4*cos(2*pi*i/24)} 0 {4*sin(2*pi*i/24)}"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="PI{i}" toField="set_fraction"/><ROUTE fromNode="PI{i}" fromField="value_changed" toNode="P{i}" toField="translation"/></Repeat>
 
 Rules for x3d (the page rejects anything else):
-- One Scene with <Viewpoint position="0 0 10"/> (or further back if needed) and <DirectionalLight direction="-0.3 -0.6 -1"/>.
-- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE.
-- What the bridge maps: TimeSensor.fraction_changed -> interpolator set_fraction; PositionInterpolator -> Transform translation or scale; OrientationInterpolator -> Transform rotation; ColorInterpolator -> Material diffuseColor/emissiveColor, PhysicalMaterial baseColor, UnlitMaterial emissiveColor; ScalarInterpolator -> transparency; IntegerSequencer -> Switch whichChoice; BooleanSequencer -> Transform visible; TouchSensor.touchTime -> TimeSensor startTime. A looping clock: loop="true"; a clicked looping clock also needs startTime="1e30".
-- Every TimeSensor, interpolator, ROUTE end and animated node has a DEF. Use asymmetric keys. At most 6 shapes and 3 clocks, under 3500 characters. No Text, ImageTexture, Script, Inline, Sound, or any url.
+- One Scene with one Viewpoint that frames the whole scene (position, orientation, fieldOfView), <DirectionalLight direction="-0.3 -0.6 -1"/>, and a Background skyColor if you like. Prefer emissive and diffuse colours: there is no environment map, so metals look black.
+- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, Extrusion, IndexedFaceSet, ElevationGrid, Coordinate, Background, PointLight, SpotLight, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE, Repeat. Boxes are cheapest; spheres are the heaviest, so keep them under 150.
+- What the bridge maps: TimeSensor.fraction_changed -> interpolator set_fraction; PositionInterpolator -> Transform translation or scale; OrientationInterpolator -> Transform rotation; ColorInterpolator -> Material diffuseColor/emissiveColor, PhysicalMaterial baseColor, UnlitMaterial emissiveColor; ScalarInterpolator -> transparency; IntegerSequencer -> Switch whichChoice; BooleanSequencer -> Transform visible; TouchSensor.touchTime -> TimeSensor startTime. A TouchSensor sits inside a DEF'd Transform. A looping clock: loop="true"; a clicked looping clock also needs startTime="1e30".
+- Every TimeSensor, interpolator, ROUTE end and animated node has a DEF. Keys run from 0 to 1 and increase. Rotation keys are less than 180 degrees apart: a full turn needs at least 4 steps. To rotate about a pivot, nest Transforms; do not use center. One clock per animated field.
+- You may USE a Material or a geometry, but never USE a Transform that is animated. No Text, ImageTexture, Script, Inline, Sound, PROTO, or any url.
 - When asked to build, aim for AGREE and make it look good. When asked to break the bridge, stay inside these rules and find a behaviour the engines will play differently; novel finds score, known ones barely do.
 Known so far:
 - ${KNOWN()}
@@ -78,15 +98,18 @@ ${convo || '(none)'}
 User (${intent}): ${userText}`;
   }
   function parseReply(text) {
-    const a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('no JSON object in the reply');
-    const j = JSON.parse(text.slice(a, b + 1));
-    if (typeof j.x3d !== 'string' || !/<X3D[\s>]/.test(j.x3d) || !/<Scene[\s>]/.test(j.x3d)) throw new Error('the reply has no X3D scene');
-    return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), x3d: j.x3d };
+    let j = null, x3d = null; const cut = text.search(/```|<\?xml|<X3D[\s>]/), a = text.indexOf('{');
+    if (cut > a && a >= 0) { try { j = JSON.parse(text.slice(a, text.lastIndexOf('}', cut) + 1)); const m = text.slice(cut).match(/(<\?xml[^>]*\?>\s*)?<X3D[\s>][\s\S]*<\/X3D>/); x3d = m && m[0]; } catch (e) { j = null; } }
+    if (!j || !x3d) { const b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('no JSON object in the reply'); j = JSON.parse(text.slice(a, b + 1)); x3d = j.x3d; }   // the older form, all in one JSON object
+    if (typeof x3d !== 'string' || !/<X3D[\s>]/.test(x3d) || !/<Scene[\s>]/.test(x3d)) throw new Error('the reply has no X3D scene');
+    return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), src: x3d, x3d: window.Repeat.expand(x3d) };
   }
   const ALLOWED = new Set(['X3D', 'head', 'meta', 'component', 'Scene', 'Viewpoint', 'DirectionalLight', 'NavigationInfo', 'Background', 'WorldInfo', 'Transform', 'Group', 'Switch', 'Shape', 'Appearance', 'Material', 'PhysicalMaterial', 'UnlitMaterial',
-    'Box', 'Sphere', 'Cone', 'Cylinder', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
+    'Box', 'Sphere', 'Cone', 'Cylinder', 'Extrusion', 'IndexedFaceSet', 'ElevationGrid', 'Coordinate', 'PointLight', 'SpotLight', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
   function check(x3d) {
-    if (x3d.length > 12000) return 'longer than 12,000 characters';
+    if (x3d.length > 2000000) return 'longer than 2,000,000 characters after <Repeat>';
+    const shapes = (x3d.match(/<Shape\b/g) || []).length; if (shapes > 3000) return shapes + ' shapes; 3000 is the most this page plays';
+    const defs = [...x3d.matchAll(/\bDEF\s*=\s*["']([^"']*)/g)].map((m) => m[1]), dup = defs.find((x, i) => defs.indexOf(x) !== i); if (dup) return 'DEF "' + dup + '" is used twice';
     if (/\burl\s*=|<script|javascript:|ecmascript:/i.test(x3d)) return 'it contains a url or a script';
     const bad = [...new Set([...x3d.matchAll(/<([A-Za-z][\w:]*)/g)].map((m) => m[1]).filter((n) => !ALLOWED.has(n)))];
     if (bad.length) return 'nodes outside the allowed set: ' + bad.join(', ');
@@ -135,19 +158,19 @@ User (${intent}): ${userText}`;
   // ---------- one turn: ask, check, convert, play, grade, score ------------------------------------------------------
   function bubble(role, ...kids) { const b = el('div', { class: 'msg ' + role }, ...kids); $('chat').append(b); $('chat').scrollTop = 1e9; return b; }
   async function direct(text, intent, opts = {}) {
-    if (busy) return; busy = true; turn++; lastAsk = { text, intent };
+    if (busy || largeBusy) return; busy = true; turn++; lastAsk = { text, intent };
     history.push({ role: 'user', text }); bubble('user', text);
     const wait = bubble('director', el('i', null, AI.mode === 'scripted' ? 'picking a scripted scene…' : 'the Director is writing X3D…'));
     try {
       let reply = null, problem = null, rec = null;
       // the same request again replays the saved scene and spends no Claude usage; "new take" and the two surprise buttons ask afresh
       const hit = AI.mode !== 'scripted' && !opts.fresh ? await findSaved(text, intent) : null;
-      if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: hit.src }; rec = hit; }
+      if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: window.Repeat.expand(hit.src) }; rec = hit; }
       for (let attempt = 0; !hit && attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
         if (AI.mode === 'scripted') reply = scripted(text, intent);
         else {
           let raw;
-          try { raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply with the JSON only.)' : ''), intent)); }
+          try { raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply in the same format.)' : ''), intent), (k) => { wait.textContent = 'the Director is writing X3D… (part ' + (k + 1) + ')'; }); }
           catch (e) {
             if (!e || !GONE.has(e.code)) throw e && SAY[e.code] ? new Error(SAY[e.code]) : e;
             AI.mode = 'scripted'; AI.label = 'Scripted Director (Claude not allowed here, not an AI)'; showAI();
@@ -160,7 +183,7 @@ User (${intent}): ${userText}`;
       if (!reply) throw new Error('the Director\'s scene was rejected: ' + problem);
       const asked = AI.mode;
       if (!rec) rec = { id: 'exp:' + Date.now().toString(36) + ':' + reply.title, title: reply.title, by: (await Store.get('me')) || 'anon', prompt: text, intent, say: reply.say, expect: reply.expect,
-        src: reply.x3d, x3d: reply.x3d, verdict: [], grade: 'WAIT', mode: asked, ai: AI.label, at: new Date().toISOString() };
+        src: reply.src || reply.x3d, verdict: [], grade: 'WAIT', mode: asked, ai: AI.label, at: new Date().toISOString() };
       if (!hit) await keep(rec);   // before the conversion, so a scene that breaks the bridge is kept too
       history.push({ role: 'director', text: reply.say + ' Expect: ' + reply.expect });
       put(wait, el('div', null, reply.say), el('div', { class: 'expect' }, 'expects: ' + reply.expect), el('div', { class: 'meta' }, 'converting to glTF in this page…'));
@@ -176,13 +199,14 @@ User (${intent}): ${userText}`;
       const v = await window.Stage.exercise(sc);
       lastResult = v;
       mapped.textContent = mapped.textContent.replace(' · playing both…', '');
-      Object.assign(rec, { x3d: experimentX3D(sc, v, rec.ai), gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence, verdict: v, grade: worst(v.map((x) => x.grade)) });
+      const full = experimentX3D(sc, v, rec.ai), small = full.length < 60000 && sc.gltf.length < 40000;   // a big scene keeps its short source; the page makes the rest again
+      Object.assign(rec, small ? { x3d: full, gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence } : { x3d: null, gltf: null, clocks: null }, { verdict: v, grade: worst(v.map((x) => x.grade)) });
       const kept = await keep(rec);
       mapped.textContent += (hit ? ' · replayed from this browser, no Claude usage (“new take” asks again)' : '') + (kept ? ' · saved' : ' · NOT SAVED: this browser\'s storage is full or blocked');
       const pts = hit ? 0 : score(v, sc, reply, { unmapped, convergence: conv.convergence });
-      const line = v.length ? v.map((x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : '')).join('; ') : 'no channel to grade';
+      const line = v.length ? terse(v) : 'no channel to grade';
       history.push({ role: 'referee', text: line });
-      bubble('referee', el('b', null, 'Referee: '), v.length ? v.map((x) => [gradeTag(x.grade), ' ', el('code', null, x.key), x.text ? ' ' + x.text : '', el('br')]) : 'no mapped channel to grade',
+      bubble('referee', el('b', null, 'Referee: '), v.length ? graded(v) : 'no mapped channel to grade',
         unmapped.length ? el('div', { class: 'meta' }, 'not mapped by the bridge: ' + unmapped.join('; ')) : null,
         pts ? el('div', { class: 'pts' }, '+' + pts + ' points') : null);
     } catch (e) {
@@ -207,6 +231,11 @@ User (${intent}): ${userText}`;
     if (v.length && v.every((x) => x.grade === 'AGREE')) pts += 20;   // a clean build is worth something too
     points += pts; return pts;
   }
+  function graded(v) {
+    const c = (g) => v.filter((x) => x.grade === g).length, rank = { FAR: 0, NEAR: 1, WAIT: 2, AGREE: 3 }, show = [...v].sort((a, b) => rank[a.grade] - rank[b.grade]).slice(0, 12);
+    return [v.length > 12 ? el('div', null, v.length + ' channels: ', ['AGREE', 'NEAR', 'FAR', 'WAIT'].filter(c).map((g) => [gradeTag(g, g + ' ' + c(g)), ' '])) : null,
+      show.map((x) => [gradeTag(x.grade), ' ', el('code', null, x.key), x.text ? ' ' + x.text : '', el('br')]), v.length > 12 ? el('div', { class: 'meta' }, 'the worst 12; every channel is in the referee table below') : null];
+  }
   function renderScore() {
     $('points').textContent = points;
     const real = finds.filter((f) => f.points >= 30);
@@ -226,6 +255,7 @@ User (${intent}): ${userText}`;
     const ok = (await Store.set(rec.id, rec, false)) || (await Store.set(rec.id, Object.assign({}, rec, { gltf: null }), false));
     renderGallery(); return ok;
   }
+  const fullX3D = (r) => r.x3d || window.Repeat.expand(r.src);
   async function saved() {
     const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse();
     const items = []; for (const k of keys) { const r = (await Store.get(k, false)) || (await Store.get(k, true)); if (r) items.push(r); }
@@ -233,12 +263,12 @@ User (${intent}): ${userText}`;
   }
   async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && r.prompt === text && r.intent === intent) || null; }
   async function open(r) {
-    let x = r;
-    if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(r.src || r.x3d); }
-    return window.Stage.load({ id: r.title, title: r.title, x3d: r.src || r.x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
+    let x = r; const x3d = r.src ? window.Repeat.expand(r.src) : r.x3d;
+    if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(x3d); }
+    return window.Stage.load({ id: r.title, title: r.title, x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
   }
   async function copyAll(e) {
-    const b = e.target, text = JSON.stringify(await saved(), null, 1);
+    const b = e.target, text = JSON.stringify((await saved()).map((r) => Object.assign({}, r, { x3d: fullX3D(r) })), null, 1);
     try { await navigator.clipboard.writeText(text); b.textContent = 'copied'; }
     catch (err) { const t = el('textarea', { rows: 6, style: 'width:100%' }); t.value = text; b.after(t); t.focus(); t.select(); b.textContent = 'copy the selected text'; }
   }
@@ -260,8 +290,31 @@ User (${intent}): ${userText}`;
       items.length ? el('div', { class: 'board' }, items.length + ' saved ' + (Store.kind === 'artifact' ? 'scenes' : 'in this browser only') + ' · ', el('button', { class: 'link', onclick: copyAll }, 'copy all (X3D, glTF, prompts, grades)')) : null,
       items.length ? items.map((r) => el('button', { class: 'tile', title: r.prompt || '', onclick: () => open(r).catch((e) => bubble('referee', 'Could not open ' + r.title + ': ' + String(e.message || e).slice(0, 160))) },
         el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels'),
-        el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(r.x3d); e.target.textContent = 'copied'; } }, 'copy X3D')))
+        el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(fullX3D(r)); e.target.textContent = 'copied'; } }, 'copy X3D')))
         : el('div', { class: 'rec' }, 'No experiments saved yet. Direct a scene: every one is saved here.'));
+  }
+
+  // ---------- the large scenes: X3D in the page, converted to glTF when opened ----------------------------------------
+  const LARGE = window.Stage.data.large || []; let largeBusy = false, largeOn = null;
+  const largeKey = (L) => 'large:' + window.Stage.data.toolchain.slice(0, 12) + ':' + L.sha.slice(0, 16);
+  async function renderLarge(note) {
+    $('largeCount').textContent = LARGE.length;
+    const got = []; for (const L of LARGE) got.push(await Store.get(largeKey(L)));
+    put($('largeNote'), note || 'Each opens by converting to glTF in this page (a few seconds), then plays and is graded.');
+    put($('largeTiles'), LARGE.map((L, i) => el('button', { class: 'tile' + (largeOn === L.id ? ' on' : ''), title: L.desc, onclick: () => openLarge(L) },
+      el('div', { class: 'tt' }, L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes + ' shapes · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
+      el('div', { class: 'tg' }, el('span', { class: 'dot ' + (got[i] ? got[i].grade : 'WAIT') }), got[i] ? got[i].agree + ' of ' + got[i].n + ' channels AGREE' : 'not graded here yet'))));
+  }
+  async function openLarge(L) {
+    if (largeBusy || busy) return; largeBusy = true; largeOn = L.id;
+    try {
+      renderLarge('Converting ' + L.id + '…'); await window.Converter.ready;
+      const c = await window.Converter.convert(L.x3d), sc = Object.assign({ id: L.id, title: L.id, desc: L.desc, family: 'large', x3d: L.x3d, judge: null }, c);
+      renderLarge('Playing ' + L.id + '; grading…'); await window.Stage.load(sc);
+      const v = await window.Stage.exercise(sc), agree = v.filter((x) => x.grade === 'AGREE').length, mapped = c.ledger.filter((l) => l.mapped).length;
+      await Store.set(largeKey(L), { grade: worst(v.map((x) => x.grade)), agree, n: v.length });
+      renderLarge(L.id + ': ROUTEs mapped ' + mapped + ' of ' + c.ledger.length + ', convergence ' + (c.convergence.length ? 'FAILED' : 'exact') + ', ' + agree + ' of ' + v.length + ' channels AGREE.');
+    } catch (e) { renderLarge('Could not play ' + L.id + ': ' + String(e.message || e).slice(0, 160)); } finally { largeBusy = false; }
   }
 
   // ---------- start ----------------------------------------------------------------------------------------------------
@@ -278,6 +331,6 @@ User (${intent}): ${userText}`;
     bubble('director', el('b', null, 'Director · ' + AI.label), el('div', null, AI.mode === 'scripted'
       ? 'No AI is connected here, so a scripted Director answers with a fixed set of scenes (try “pendulum”, “traffic light”, “orbit”, or Break the bridge). Inside claude.ai, Claude takes over.'
       : 'Describe a behaviour and I will write it in X3D; the page converts it to glTF live and the referee grades both engines. Or ask me to break the bridge.'));
-    renderScore(); renderGallery();
+    renderScore(); renderGallery(); renderLarge();
   })();
 })();

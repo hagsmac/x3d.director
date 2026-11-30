@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0"><head><meta name="title" content="light-organ"/><meta name="description" content="48 clickable keys in two manuals; each press dips the key, lights it and throws a column of light"/></head><Scene>
+<Background skyColor="0.02 0.01 0.04"/><Viewpoint position="0 6.5 14" orientation="1 0 0 -0.38" fieldOfView="0.8"/><DirectionalLight direction="-0.4 -0.7 -0.6"/>
+<Transform translation="0 -0.5 0"><Shape><Appearance><Material diffuseColor="0.16 0.08 0.05"/></Appearance><Box size="16 0.5 6.4"/></Shape></Transform>
+<Transform DEF="Key0" translation="-7.245 0 1.6"><TouchSensor DEF="Press0"/><Shape><Appearance><Material DEF="KM0" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe0" translation="-7.245 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM0" diffuseColor="0 0 0" emissiveColor="1 0.2 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key1" translation="-6.615 0 1.6"><TouchSensor DEF="Press1"/><Shape><Appearance><Material DEF="KM1" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe1" translation="-6.615 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM1" diffuseColor="0 0 0" emissiveColor="1 0.3 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key2" translation="-5.985 0 1.6"><TouchSensor DEF="Press2"/><Shape><Appearance><Material DEF="KM2" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe2" translation="-5.985 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM2" diffuseColor="0 0 0" emissiveColor="1 0.4 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key3" translation="-5.355 0 1.6"><TouchSensor DEF="Press3"/><Shape><Appearance><Material DEF="KM3" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe3" translation="-5.355 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM3" diffuseColor="0 0 0" emissiveColor="1 0.5 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key4" translation="-4.725 0 1.6"><TouchSensor DEF="Press4"/><Shape><Appearance><Material DEF="KM4" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe4" translation="-4.725 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM4" diffuseColor="0 0 0" emissiveColor="1 0.6 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key5" translation="-4.095 0 1.6"><TouchSensor DEF="Press5"/><Shape><Appearance><Material DEF="KM5" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe5" translation="-4.095 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM5" diffuseColor="0 0 0" emissiveColor="1 0.7 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key6" translation="-3.465 0 1.6"><TouchSensor DEF="Press6"/><Shape><Appearance><Material DEF="KM6" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe6" translation="-3.465 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM6" diffuseColor="0 0 0" emissiveColor="1 0.8 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key7" translation="-2.835 0 1.6"><TouchSensor DEF="Press7"/><Shape><Appearance><Material DEF="KM7" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe7" translation="-2.835 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM7" diffuseColor="0 0 0" emissiveColor="1 0.9 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key8" translation="-2.205 0 1.6"><TouchSensor DEF="Press8"/><Shape><Appearance><Material DEF="KM8" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe8" translation="-2.205 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM8" diffuseColor="0 0 0" emissiveColor="1 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key9" translation="-1.575 0 1.6"><TouchSensor DEF="Press9"/><Shape><Appearance><Material DEF="KM9" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe9" translation="-1.575 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM9" diffuseColor="0 0 0" emissiveColor="0.9 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key10" translation="-0.945 0 1.6"><TouchSensor DEF="Press10"/><Shape><Appearance><Material DEF="KM10" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe10" translation="-0.945 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM10" diffuseColor="0 0 0" emissiveColor="0.8 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key11" translation="-0.315 0 1.6"><TouchSensor DEF="Press11"/><Shape><Appearance><Material DEF="KM11" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe11" translation="-0.315 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM11" diffuseColor="0 0 0" emissiveColor="0.7 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key12" translation="0.315 0 1.6"><TouchSensor DEF="Press12"/><Shape><Appearance><Material DEF="KM12" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe12" translation="0.315 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM12" diffuseColor="0 0 0" emissiveColor="0.6 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key13" translation="0.945 0 1.6"><TouchSensor DEF="Press13"/><Shape><Appearance><Material DEF="KM13" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe13" translation="0.945 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM13" diffuseColor="0 0 0" emissiveColor="0.5 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key14" translation="1.575 0 1.6"><TouchSensor DEF="Press14"/><Shape><Appearance><Material DEF="KM14" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe14" translation="1.575 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM14" diffuseColor="0 0 0" emissiveColor="0.4 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key15" translation="2.205 0 1.6"><TouchSensor DEF="Press15"/><Shape><Appearance><Material DEF="KM15" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe15" translation="2.205 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM15" diffuseColor="0 0 0" emissiveColor="0.3 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key16" translation="2.835 0 1.6"><TouchSensor DEF="Press16"/><Shape><Appearance><Material DEF="KM16" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe16" translation="2.835 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM16" diffuseColor="0 0 0" emissiveColor="0.2 1 0.2" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key17" translation="3.465 0 1.6"><TouchSensor DEF="Press17"/><Shape><Appearance><Material DEF="KM17" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe17" translation="3.465 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM17" diffuseColor="0 0 0" emissiveColor="0.2 1 0.3" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key18" translation="4.095 0 1.6"><TouchSensor DEF="Press18"/><Shape><Appearance><Material DEF="KM18" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe18" translation="4.095 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM18" diffuseColor="0 0 0" emissiveColor="0.2 1 0.4" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key19" translation="4.725 0 1.6"><TouchSensor DEF="Press19"/><Shape><Appearance><Material DEF="KM19" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe19" translation="4.725 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM19" diffuseColor="0 0 0" emissiveColor="0.2 1 0.5" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key20" translation="5.355 0 1.6"><TouchSensor DEF="Press20"/><Shape><Appearance><Material DEF="KM20" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe20" translation="5.355 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM20" diffuseColor="0 0 0" emissiveColor="0.2 1 0.6" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key21" translation="5.985 0 1.6"><TouchSensor DEF="Press21"/><Shape><Appearance><Material DEF="KM21" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe21" translation="5.985 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM21" diffuseColor="0 0 0" emissiveColor="0.2 1 0.7" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key22" translation="6.615 0 1.6"><TouchSensor DEF="Press22"/><Shape><Appearance><Material DEF="KM22" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe22" translation="6.615 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM22" diffuseColor="0 0 0" emissiveColor="0.2 1 0.8" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key23" translation="7.245 0 1.6"><TouchSensor DEF="Press23"/><Shape><Appearance><Material DEF="KM23" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe23" translation="7.245 0.2 0.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM23" diffuseColor="0 0 0" emissiveColor="0.2 1 0.9" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key24" translation="-7.245 0.6 -1"><TouchSensor DEF="Press24"/><Shape><Appearance><Material DEF="KM24" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe24" translation="-7.245 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM24" diffuseColor="0 0 0" emissiveColor="0.2 1 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key25" translation="-6.615 0.6 -1"><TouchSensor DEF="Press25"/><Shape><Appearance><Material DEF="KM25" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe25" translation="-6.615 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM25" diffuseColor="0 0 0" emissiveColor="0.2 0.9 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key26" translation="-5.985 0.6 -1"><TouchSensor DEF="Press26"/><Shape><Appearance><Material DEF="KM26" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe26" translation="-5.985 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM26" diffuseColor="0 0 0" emissiveColor="0.2 0.8 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key27" translation="-5.355 0.6 -1"><TouchSensor DEF="Press27"/><Shape><Appearance><Material DEF="KM27" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe27" translation="-5.355 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM27" diffuseColor="0 0 0" emissiveColor="0.2 0.7 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key28" translation="-4.725 0.6 -1"><TouchSensor DEF="Press28"/><Shape><Appearance><Material DEF="KM28" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe28" translation="-4.725 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM28" diffuseColor="0 0 0" emissiveColor="0.2 0.6 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key29" translation="-4.095 0.6 -1"><TouchSensor DEF="Press29"/><Shape><Appearance><Material DEF="KM29" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe29" translation="-4.095 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM29" diffuseColor="0 0 0" emissiveColor="0.2 0.5 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key30" translation="-3.465 0.6 -1"><TouchSensor DEF="Press30"/><Shape><Appearance><Material DEF="KM30" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe30" translation="-3.465 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM30" diffuseColor="0 0 0" emissiveColor="0.2 0.4 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key31" translation="-2.835 0.6 -1"><TouchSensor DEF="Press31"/><Shape><Appearance><Material DEF="KM31" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe31" translation="-2.835 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM31" diffuseColor="0 0 0" emissiveColor="0.2 0.3 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key32" translation="-2.205 0.6 -1"><TouchSensor DEF="Press32"/><Shape><Appearance><Material DEF="KM32" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe32" translation="-2.205 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM32" diffuseColor="0 0 0" emissiveColor="0.2 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key33" translation="-1.575 0.6 -1"><TouchSensor DEF="Press33"/><Shape><Appearance><Material DEF="KM33" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe33" translation="-1.575 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM33" diffuseColor="0 0 0" emissiveColor="0.3 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key34" translation="-0.945 0.6 -1"><TouchSensor DEF="Press34"/><Shape><Appearance><Material DEF="KM34" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe34" translation="-0.945 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM34" diffuseColor="0 0 0" emissiveColor="0.4 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key35" translation="-0.315 0.6 -1"><TouchSensor DEF="Press35"/><Shape><Appearance><Material DEF="KM35" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe35" translation="-0.315 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM35" diffuseColor="0 0 0" emissiveColor="0.5 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key36" translation="0.315 0.6 -1"><TouchSensor DEF="Press36"/><Shape><Appearance><Material DEF="KM36" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe36" translation="0.315 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM36" diffuseColor="0 0 0" emissiveColor="0.6 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key37" translation="0.945 0.6 -1"><TouchSensor DEF="Press37"/><Shape><Appearance><Material DEF="KM37" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe37" translation="0.945 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM37" diffuseColor="0 0 0" emissiveColor="0.7 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key38" translation="1.575 0.6 -1"><TouchSensor DEF="Press38"/><Shape><Appearance><Material DEF="KM38" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe38" translation="1.575 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM38" diffuseColor="0 0 0" emissiveColor="0.8 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key39" translation="2.205 0.6 -1"><TouchSensor DEF="Press39"/><Shape><Appearance><Material DEF="KM39" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe39" translation="2.205 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM39" diffuseColor="0 0 0" emissiveColor="0.9 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key40" translation="2.835 0.6 -1"><TouchSensor DEF="Press40"/><Shape><Appearance><Material DEF="KM40" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe40" translation="2.835 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM40" diffuseColor="0 0 0" emissiveColor="1 0.2 1" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key41" translation="3.465 0.6 -1"><TouchSensor DEF="Press41"/><Shape><Appearance><Material DEF="KM41" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe41" translation="3.465 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM41" diffuseColor="0 0 0" emissiveColor="1 0.2 0.9" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key42" translation="4.095 0.6 -1"><TouchSensor DEF="Press42"/><Shape><Appearance><Material DEF="KM42" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe42" translation="4.095 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM42" diffuseColor="0 0 0" emissiveColor="1 0.2 0.8" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key43" translation="4.725 0.6 -1"><TouchSensor DEF="Press43"/><Shape><Appearance><Material DEF="KM43" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe43" translation="4.725 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM43" diffuseColor="0 0 0" emissiveColor="1 0.2 0.7" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key44" translation="5.355 0.6 -1"><TouchSensor DEF="Press44"/><Shape><Appearance><Material DEF="KM44" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe44" translation="5.355 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM44" diffuseColor="0 0 0" emissiveColor="1 0.2 0.6" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key45" translation="5.985 0.6 -1"><TouchSensor DEF="Press45"/><Shape><Appearance><Material DEF="KM45" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe45" translation="5.985 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM45" diffuseColor="0 0 0" emissiveColor="1 0.2 0.5" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key46" translation="6.615 0.6 -1"><TouchSensor DEF="Press46"/><Shape><Appearance><Material DEF="KM46" diffuseColor="0.12 0.12 0.14" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe46" translation="6.615 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM46" diffuseColor="0 0 0" emissiveColor="1 0.2 0.4" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Key47" translation="7.245 0.6 -1"><TouchSensor DEF="Press47"/><Shape><Appearance><Material DEF="KM47" diffuseColor="0.85 0.85 0.8" emissiveColor="0 0 0"/></Appearance><Box size="0.56 0.3 2.1"/></Shape></Transform>
+<Transform DEF="Pipe47" translation="7.245 0.8 -2.35" scale="1 0.15 1"><Transform translation="0 1 0"><Shape><Appearance><Material DEF="LM47" diffuseColor="0 0 0" emissiveColor="1 0.2 0.3" transparency="0.25"/></Appearance><Cylinder radius="0.16" height="2"/></Shape></Transform></Transform>
+<Transform DEF="Pend0" translation="-4 5.2 -3.4"><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.7 0.3"/></Appearance><Box size="0.1 2.6 0.1"/></Shape><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.6 0.2" emissiveColor="0.3 0.15 0"/></Appearance><Sphere radius="0.2"/></Shape></Transform></Transform></Transform>
+<Transform DEF="Pend1" translation="0 5.2 -3.4"><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.7 0.3"/></Appearance><Box size="0.1 2.6 0.1"/></Shape><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.6 0.2" emissiveColor="0.3 0.15 0"/></Appearance><Sphere radius="0.2"/></Shape></Transform></Transform></Transform>
+<Transform DEF="Pend2" translation="4 5.2 -3.4"><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.7 0.3"/></Appearance><Box size="0.1 2.6 0.1"/></Shape><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.9 0.6 0.2" emissiveColor="0.3 0.15 0"/></Appearance><Sphere radius="0.2"/></Shape></Transform></Transform></Transform>
+<TimeSensor DEF="P0" cycleInterval="1.4"/>
+<ROUTE fromNode="Press0" fromField="touchTime" toNode="P0" toField="startTime"/>
+<PositionInterpolator DEF="I1" key="0 0.08 0.3 1" keyValue="-7.245 0 1.6, -7.245 -0.16 1.6, -7.245 -0.12 1.6, -7.245 0 1.6"/>
+<ROUTE fromNode="P0" fromField="fraction_changed" toNode="I1" toField="set_fraction"/>
+<ROUTE fromNode="I1" fromField="value_changed" toNode="Key0" toField="translation"/>
+<ColorInterpolator DEF="I2" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.2, 0.4 0.08 0.08, 0 0 0"/>
+<ROUTE fromNode="P0" fromField="fraction_changed" toNode="I2" toField="set_fraction"/>
+<ROUTE fromNode="I2" fromField="value_changed" toNode="KM0" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I3" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.5 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P0" fromField="fraction_changed" toNode="I3" toField="set_fraction"/>
+<ROUTE fromNode="I3" fromField="value_changed" toNode="Pipe0" toField="scale"/>
+<TimeSensor DEF="P1" cycleInterval="1.4"/>
+<ROUTE fromNode="Press1" fromField="touchTime" toNode="P1" toField="startTime"/>
+<PositionInterpolator DEF="I4" key="0 0.08 0.3 1" keyValue="-6.615 0 1.6, -6.615 -0.16 1.6, -6.615 -0.12 1.6, -6.615 0 1.6"/>
+<ROUTE fromNode="P1" fromField="fraction_changed" toNode="I4" toField="set_fraction"/>
+<ROUTE fromNode="I4" fromField="value_changed" toNode="Key1" toField="translation"/>
+<ColorInterpolator DEF="I5" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.3 0.2, 0.4 0.12 0.08, 0 0 0"/>
+<ROUTE fromNode="P1" fromField="fraction_changed" toNode="I5" toField="set_fraction"/>
+<ROUTE fromNode="I5" fromField="value_changed" toNode="KM1" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I6" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.56 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P1" fromField="fraction_changed" toNode="I6" toField="set_fraction"/>
+<ROUTE fromNode="I6" fromField="value_changed" toNode="Pipe1" toField="scale"/>
+<TimeSensor DEF="P2" cycleInterval="1.4"/>
+<ROUTE fromNode="Press2" fromField="touchTime" toNode="P2" toField="startTime"/>
+<PositionInterpolator DEF="I7" key="0 0.08 0.3 1" keyValue="-5.985 0 1.6, -5.985 -0.16 1.6, -5.985 -0.12 1.6, -5.985 0 1.6"/>
+<ROUTE fromNode="P2" fromField="fraction_changed" toNode="I7" toField="set_fraction"/>
+<ROUTE fromNode="I7" fromField="value_changed" toNode="Key2" toField="translation"/>
+<ColorInterpolator DEF="I8" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.4 0.2, 0.4 0.16 0.08, 0 0 0"/>
+<ROUTE fromNode="P2" fromField="fraction_changed" toNode="I8" toField="set_fraction"/>
+<ROUTE fromNode="I8" fromField="value_changed" toNode="KM2" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I9" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.62 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P2" fromField="fraction_changed" toNode="I9" toField="set_fraction"/>
+<ROUTE fromNode="I9" fromField="value_changed" toNode="Pipe2" toField="scale"/>
+<TimeSensor DEF="P3" cycleInterval="1.4"/>
+<ROUTE fromNode="Press3" fromField="touchTime" toNode="P3" toField="startTime"/>
+<PositionInterpolator DEF="I10" key="0 0.08 0.3 1" keyValue="-5.355 0 1.6, -5.355 -0.16 1.6, -5.355 -0.12 1.6, -5.355 0 1.6"/>
+<ROUTE fromNode="P3" fromField="fraction_changed" toNode="I10" toField="set_fraction"/>
+<ROUTE fromNode="I10" fromField="value_changed" toNode="Key3" toField="translation"/>
+<ColorInterpolator DEF="I11" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.5 0.2, 0.4 0.2 0.08, 0 0 0"/>
+<ROUTE fromNode="P3" fromField="fraction_changed" toNode="I11" toField="set_fraction"/>
+<ROUTE fromNode="I11" fromField="value_changed" toNode="KM3" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I12" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.68 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P3" fromField="fraction_changed" toNode="I12" toField="set_fraction"/>
+<ROUTE fromNode="I12" fromField="value_changed" toNode="Pipe3" toField="scale"/>
+<TimeSensor DEF="P4" cycleInterval="1.4"/>
+<ROUTE fromNode="Press4" fromField="touchTime" toNode="P4" toField="startTime"/>
+<PositionInterpolator DEF="I13" key="0 0.08 0.3 1" keyValue="-4.725 0 1.6, -4.725 -0.16 1.6, -4.725 -0.12 1.6, -4.725 0 1.6"/>
+<ROUTE fromNode="P4" fromField="fraction_changed" toNode="I13" toField="set_fraction"/>
+<ROUTE fromNode="I13" fromField="value_changed" toNode="Key4" toField="translation"/>
+<ColorInterpolator DEF="I14" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.6 0.2, 0.4 0.24 0.08, 0 0 0"/>
+<ROUTE fromNode="P4" fromField="fraction_changed" toNode="I14" toField="set_fraction"/>
+<ROUTE fromNode="I14" fromField="value_changed" toNode="KM4" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I15" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.74 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P4" fromField="fraction_changed" toNode="I15" toField="set_fraction"/>
+<ROUTE fromNode="I15" fromField="value_changed" toNode="Pipe4" toField="scale"/>
+<TimeSensor DEF="P5" cycleInterval="1.4"/>
+<ROUTE fromNode="Press5" fromField="touchTime" toNode="P5" toField="startTime"/>
+<PositionInterpolator DEF="I16" key="0 0.08 0.3 1" keyValue="-4.095 0 1.6, -4.095 -0.16 1.6, -4.095 -0.12 1.6, -4.095 0 1.6"/>
+<ROUTE fromNode="P5" fromField="fraction_changed" toNode="I16" toField="set_fraction"/>
+<ROUTE fromNode="I16" fromField="value_changed" toNode="Key5" toField="translation"/>
+<ColorInterpolator DEF="I17" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.7 0.2, 0.4 0.28 0.08, 0 0 0"/>
+<ROUTE fromNode="P5" fromField="fraction_changed" toNode="I17" toField="set_fraction"/>
+<ROUTE fromNode="I17" fromField="value_changed" toNode="KM5" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I18" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.8 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P5" fromField="fraction_changed" toNode="I18" toField="set_fraction"/>
+<ROUTE fromNode="I18" fromField="value_changed" toNode="Pipe5" toField="scale"/>
+<TimeSensor DEF="P6" cycleInterval="1.4"/>
+<ROUTE fromNode="Press6" fromField="touchTime" toNode="P6" toField="startTime"/>
+<PositionInterpolator DEF="I19" key="0 0.08 0.3 1" keyValue="-3.465 0 1.6, -3.465 -0.16 1.6, -3.465 -0.12 1.6, -3.465 0 1.6"/>
+<ROUTE fromNode="P6" fromField="fraction_changed" toNode="I19" toField="set_fraction"/>
+<ROUTE fromNode="I19" fromField="value_changed" toNode="Key6" toField="translation"/>
+<ColorInterpolator DEF="I20" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.8 0.2, 0.4 0.32 0.08, 0 0 0"/>
+<ROUTE fromNode="P6" fromField="fraction_changed" toNode="I20" toField="set_fraction"/>
+<ROUTE fromNode="I20" fromField="value_changed" toNode="KM6" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I21" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.86 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P6" fromField="fraction_changed" toNode="I21" toField="set_fraction"/>
+<ROUTE fromNode="I21" fromField="value_changed" toNode="Pipe6" toField="scale"/>
+<TimeSensor DEF="P7" cycleInterval="1.4"/>
+<ROUTE fromNode="Press7" fromField="touchTime" toNode="P7" toField="startTime"/>
+<PositionInterpolator DEF="I22" key="0 0.08 0.3 1" keyValue="-2.835 0 1.6, -2.835 -0.16 1.6, -2.835 -0.12 1.6, -2.835 0 1.6"/>
+<ROUTE fromNode="P7" fromField="fraction_changed" toNode="I22" toField="set_fraction"/>
+<ROUTE fromNode="I22" fromField="value_changed" toNode="Key7" toField="translation"/>
+<ColorInterpolator DEF="I23" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.9 0.2, 0.4 0.36 0.08, 0 0 0"/>
+<ROUTE fromNode="P7" fromField="fraction_changed" toNode="I23" toField="set_fraction"/>
+<ROUTE fromNode="I23" fromField="value_changed" toNode="KM7" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I24" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.92 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P7" fromField="fraction_changed" toNode="I24" toField="set_fraction"/>
+<ROUTE fromNode="I24" fromField="value_changed" toNode="Pipe7" toField="scale"/>
+<TimeSensor DEF="P8" cycleInterval="1.4"/>
+<ROUTE fromNode="Press8" fromField="touchTime" toNode="P8" toField="startTime"/>
+<PositionInterpolator DEF="I25" key="0 0.08 0.3 1" keyValue="-2.205 0 1.6, -2.205 -0.16 1.6, -2.205 -0.12 1.6, -2.205 0 1.6"/>
+<ROUTE fromNode="P8" fromField="fraction_changed" toNode="I25" toField="set_fraction"/>
+<ROUTE fromNode="I25" fromField="value_changed" toNode="Key8" toField="translation"/>
+<ColorInterpolator DEF="I26" key="0 0.06 0.4 1" keyValue="0 0 0, 1 1 0.2, 0.4 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P8" fromField="fraction_changed" toNode="I26" toField="set_fraction"/>
+<ROUTE fromNode="I26" fromField="value_changed" toNode="KM8" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I27" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.98 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P8" fromField="fraction_changed" toNode="I27" toField="set_fraction"/>
+<ROUTE fromNode="I27" fromField="value_changed" toNode="Pipe8" toField="scale"/>
+<TimeSensor DEF="P9" cycleInterval="1.4"/>
+<ROUTE fromNode="Press9" fromField="touchTime" toNode="P9" toField="startTime"/>
+<PositionInterpolator DEF="I28" key="0 0.08 0.3 1" keyValue="-1.575 0 1.6, -1.575 -0.16 1.6, -1.575 -0.12 1.6, -1.575 0 1.6"/>
+<ROUTE fromNode="P9" fromField="fraction_changed" toNode="I28" toField="set_fraction"/>
+<ROUTE fromNode="I28" fromField="value_changed" toNode="Key9" toField="translation"/>
+<ColorInterpolator DEF="I29" key="0 0.06 0.4 1" keyValue="0 0 0, 0.9 1 0.2, 0.36 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P9" fromField="fraction_changed" toNode="I29" toField="set_fraction"/>
+<ROUTE fromNode="I29" fromField="value_changed" toNode="KM9" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I30" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.04 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P9" fromField="fraction_changed" toNode="I30" toField="set_fraction"/>
+<ROUTE fromNode="I30" fromField="value_changed" toNode="Pipe9" toField="scale"/>
+<TimeSensor DEF="P10" cycleInterval="1.4"/>
+<ROUTE fromNode="Press10" fromField="touchTime" toNode="P10" toField="startTime"/>
+<PositionInterpolator DEF="I31" key="0 0.08 0.3 1" keyValue="-0.945 0 1.6, -0.945 -0.16 1.6, -0.945 -0.12 1.6, -0.945 0 1.6"/>
+<ROUTE fromNode="P10" fromField="fraction_changed" toNode="I31" toField="set_fraction"/>
+<ROUTE fromNode="I31" fromField="value_changed" toNode="Key10" toField="translation"/>
+<ColorInterpolator DEF="I32" key="0 0.06 0.4 1" keyValue="0 0 0, 0.8 1 0.2, 0.32 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P10" fromField="fraction_changed" toNode="I32" toField="set_fraction"/>
+<ROUTE fromNode="I32" fromField="value_changed" toNode="KM10" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I33" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.1 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P10" fromField="fraction_changed" toNode="I33" toField="set_fraction"/>
+<ROUTE fromNode="I33" fromField="value_changed" toNode="Pipe10" toField="scale"/>
+<TimeSensor DEF="P11" cycleInterval="1.4"/>
+<ROUTE fromNode="Press11" fromField="touchTime" toNode="P11" toField="startTime"/>
+<PositionInterpolator DEF="I34" key="0 0.08 0.3 1" keyValue="-0.315 0 1.6, -0.315 -0.16 1.6, -0.315 -0.12 1.6, -0.315 0 1.6"/>
+<ROUTE fromNode="P11" fromField="fraction_changed" toNode="I34" toField="set_fraction"/>
+<ROUTE fromNode="I34" fromField="value_changed" toNode="Key11" toField="translation"/>
+<ColorInterpolator DEF="I35" key="0 0.06 0.4 1" keyValue="0 0 0, 0.7 1 0.2, 0.28 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P11" fromField="fraction_changed" toNode="I35" toField="set_fraction"/>
+<ROUTE fromNode="I35" fromField="value_changed" toNode="KM11" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I36" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.16 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P11" fromField="fraction_changed" toNode="I36" toField="set_fraction"/>
+<ROUTE fromNode="I36" fromField="value_changed" toNode="Pipe11" toField="scale"/>
+<TimeSensor DEF="P12" cycleInterval="1.4"/>
+<ROUTE fromNode="Press12" fromField="touchTime" toNode="P12" toField="startTime"/>
+<PositionInterpolator DEF="I37" key="0 0.08 0.3 1" keyValue="0.315 0 1.6, 0.315 -0.16 1.6, 0.315 -0.12 1.6, 0.315 0 1.6"/>
+<ROUTE fromNode="P12" fromField="fraction_changed" toNode="I37" toField="set_fraction"/>
+<ROUTE fromNode="I37" fromField="value_changed" toNode="Key12" toField="translation"/>
+<ColorInterpolator DEF="I38" key="0 0.06 0.4 1" keyValue="0 0 0, 0.6 1 0.2, 0.24 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P12" fromField="fraction_changed" toNode="I38" toField="set_fraction"/>
+<ROUTE fromNode="I38" fromField="value_changed" toNode="KM12" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I39" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.22 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P12" fromField="fraction_changed" toNode="I39" toField="set_fraction"/>
+<ROUTE fromNode="I39" fromField="value_changed" toNode="Pipe12" toField="scale"/>
+<TimeSensor DEF="P13" cycleInterval="1.4"/>
+<ROUTE fromNode="Press13" fromField="touchTime" toNode="P13" toField="startTime"/>
+<PositionInterpolator DEF="I40" key="0 0.08 0.3 1" keyValue="0.945 0 1.6, 0.945 -0.16 1.6, 0.945 -0.12 1.6, 0.945 0 1.6"/>
+<ROUTE fromNode="P13" fromField="fraction_changed" toNode="I40" toField="set_fraction"/>
+<ROUTE fromNode="I40" fromField="value_changed" toNode="Key13" toField="translation"/>
+<ColorInterpolator DEF="I41" key="0 0.06 0.4 1" keyValue="0 0 0, 0.5 1 0.2, 0.2 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P13" fromField="fraction_changed" toNode="I41" toField="set_fraction"/>
+<ROUTE fromNode="I41" fromField="value_changed" toNode="KM13" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I42" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.28 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P13" fromField="fraction_changed" toNode="I42" toField="set_fraction"/>
+<ROUTE fromNode="I42" fromField="value_changed" toNode="Pipe13" toField="scale"/>
+<TimeSensor DEF="P14" cycleInterval="1.4"/>
+<ROUTE fromNode="Press14" fromField="touchTime" toNode="P14" toField="startTime"/>
+<PositionInterpolator DEF="I43" key="0 0.08 0.3 1" keyValue="1.575 0 1.6, 1.575 -0.16 1.6, 1.575 -0.12 1.6, 1.575 0 1.6"/>
+<ROUTE fromNode="P14" fromField="fraction_changed" toNode="I43" toField="set_fraction"/>
+<ROUTE fromNode="I43" fromField="value_changed" toNode="Key14" toField="translation"/>
+<ColorInterpolator DEF="I44" key="0 0.06 0.4 1" keyValue="0 0 0, 0.4 1 0.2, 0.16 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P14" fromField="fraction_changed" toNode="I44" toField="set_fraction"/>
+<ROUTE fromNode="I44" fromField="value_changed" toNode="KM14" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I45" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.34 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P14" fromField="fraction_changed" toNode="I45" toField="set_fraction"/>
+<ROUTE fromNode="I45" fromField="value_changed" toNode="Pipe14" toField="scale"/>
+<TimeSensor DEF="P15" cycleInterval="1.4"/>
+<ROUTE fromNode="Press15" fromField="touchTime" toNode="P15" toField="startTime"/>
+<PositionInterpolator DEF="I46" key="0 0.08 0.3 1" keyValue="2.205 0 1.6, 2.205 -0.16 1.6, 2.205 -0.12 1.6, 2.205 0 1.6"/>
+<ROUTE fromNode="P15" fromField="fraction_changed" toNode="I46" toField="set_fraction"/>
+<ROUTE fromNode="I46" fromField="value_changed" toNode="Key15" toField="translation"/>
+<ColorInterpolator DEF="I47" key="0 0.06 0.4 1" keyValue="0 0 0, 0.3 1 0.2, 0.12 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P15" fromField="fraction_changed" toNode="I47" toField="set_fraction"/>
+<ROUTE fromNode="I47" fromField="value_changed" toNode="KM15" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I48" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.4 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P15" fromField="fraction_changed" toNode="I48" toField="set_fraction"/>
+<ROUTE fromNode="I48" fromField="value_changed" toNode="Pipe15" toField="scale"/>
+<TimeSensor DEF="P16" cycleInterval="1.4"/>
+<ROUTE fromNode="Press16" fromField="touchTime" toNode="P16" toField="startTime"/>
+<PositionInterpolator DEF="I49" key="0 0.08 0.3 1" keyValue="2.835 0 1.6, 2.835 -0.16 1.6, 2.835 -0.12 1.6, 2.835 0 1.6"/>
+<ROUTE fromNode="P16" fromField="fraction_changed" toNode="I49" toField="set_fraction"/>
+<ROUTE fromNode="I49" fromField="value_changed" toNode="Key16" toField="translation"/>
+<ColorInterpolator DEF="I50" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.2, 0.08 0.4 0.08, 0 0 0"/>
+<ROUTE fromNode="P16" fromField="fraction_changed" toNode="I50" toField="set_fraction"/>
+<ROUTE fromNode="I50" fromField="value_changed" toNode="KM16" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I51" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.46 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P16" fromField="fraction_changed" toNode="I51" toField="set_fraction"/>
+<ROUTE fromNode="I51" fromField="value_changed" toNode="Pipe16" toField="scale"/>
+<TimeSensor DEF="P17" cycleInterval="1.4"/>
+<ROUTE fromNode="Press17" fromField="touchTime" toNode="P17" toField="startTime"/>
+<PositionInterpolator DEF="I52" key="0 0.08 0.3 1" keyValue="3.465 0 1.6, 3.465 -0.16 1.6, 3.465 -0.12 1.6, 3.465 0 1.6"/>
+<ROUTE fromNode="P17" fromField="fraction_changed" toNode="I52" toField="set_fraction"/>
+<ROUTE fromNode="I52" fromField="value_changed" toNode="Key17" toField="translation"/>
+<ColorInterpolator DEF="I53" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.3, 0.08 0.4 0.12, 0 0 0"/>
+<ROUTE fromNode="P17" fromField="fraction_changed" toNode="I53" toField="set_fraction"/>
+<ROUTE fromNode="I53" fromField="value_changed" toNode="KM17" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I54" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.52 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P17" fromField="fraction_changed" toNode="I54" toField="set_fraction"/>
+<ROUTE fromNode="I54" fromField="value_changed" toNode="Pipe17" toField="scale"/>
+<TimeSensor DEF="P18" cycleInterval="1.4"/>
+<ROUTE fromNode="Press18" fromField="touchTime" toNode="P18" toField="startTime"/>
+<PositionInterpolator DEF="I55" key="0 0.08 0.3 1" keyValue="4.095 0 1.6, 4.095 -0.16 1.6, 4.095 -0.12 1.6, 4.095 0 1.6"/>
+<ROUTE fromNode="P18" fromField="fraction_changed" toNode="I55" toField="set_fraction"/>
+<ROUTE fromNode="I55" fromField="value_changed" toNode="Key18" toField="translation"/>
+<ColorInterpolator DEF="I56" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.4, 0.08 0.4 0.16, 0 0 0"/>
+<ROUTE fromNode="P18" fromField="fraction_changed" toNode="I56" toField="set_fraction"/>
+<ROUTE fromNode="I56" fromField="value_changed" toNode="KM18" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I57" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.58 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P18" fromField="fraction_changed" toNode="I57" toField="set_fraction"/>
+<ROUTE fromNode="I57" fromField="value_changed" toNode="Pipe18" toField="scale"/>
+<TimeSensor DEF="P19" cycleInterval="1.4"/>
+<ROUTE fromNode="Press19" fromField="touchTime" toNode="P19" toField="startTime"/>
+<PositionInterpolator DEF="I58" key="0 0.08 0.3 1" keyValue="4.725 0 1.6, 4.725 -0.16 1.6, 4.725 -0.12 1.6, 4.725 0 1.6"/>
+<ROUTE fromNode="P19" fromField="fraction_changed" toNode="I58" toField="set_fraction"/>
+<ROUTE fromNode="I58" fromField="value_changed" toNode="Key19" toField="translation"/>
+<ColorInterpolator DEF="I59" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.5, 0.08 0.4 0.2, 0 0 0"/>
+<ROUTE fromNode="P19" fromField="fraction_changed" toNode="I59" toField="set_fraction"/>
+<ROUTE fromNode="I59" fromField="value_changed" toNode="KM19" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I60" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.64 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P19" fromField="fraction_changed" toNode="I60" toField="set_fraction"/>
+<ROUTE fromNode="I60" fromField="value_changed" toNode="Pipe19" toField="scale"/>
+<TimeSensor DEF="P20" cycleInterval="1.4"/>
+<ROUTE fromNode="Press20" fromField="touchTime" toNode="P20" toField="startTime"/>
+<PositionInterpolator DEF="I61" key="0 0.08 0.3 1" keyValue="5.355 0 1.6, 5.355 -0.16 1.6, 5.355 -0.12 1.6, 5.355 0 1.6"/>
+<ROUTE fromNode="P20" fromField="fraction_changed" toNode="I61" toField="set_fraction"/>
+<ROUTE fromNode="I61" fromField="value_changed" toNode="Key20" toField="translation"/>
+<ColorInterpolator DEF="I62" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.6, 0.08 0.4 0.24, 0 0 0"/>
+<ROUTE fromNode="P20" fromField="fraction_changed" toNode="I62" toField="set_fraction"/>
+<ROUTE fromNode="I62" fromField="value_changed" toNode="KM20" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I63" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.7 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P20" fromField="fraction_changed" toNode="I63" toField="set_fraction"/>
+<ROUTE fromNode="I63" fromField="value_changed" toNode="Pipe20" toField="scale"/>
+<TimeSensor DEF="P21" cycleInterval="1.4"/>
+<ROUTE fromNode="Press21" fromField="touchTime" toNode="P21" toField="startTime"/>
+<PositionInterpolator DEF="I64" key="0 0.08 0.3 1" keyValue="5.985 0 1.6, 5.985 -0.16 1.6, 5.985 -0.12 1.6, 5.985 0 1.6"/>
+<ROUTE fromNode="P21" fromField="fraction_changed" toNode="I64" toField="set_fraction"/>
+<ROUTE fromNode="I64" fromField="value_changed" toNode="Key21" toField="translation"/>
+<ColorInterpolator DEF="I65" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.7, 0.08 0.4 0.28, 0 0 0"/>
+<ROUTE fromNode="P21" fromField="fraction_changed" toNode="I65" toField="set_fraction"/>
+<ROUTE fromNode="I65" fromField="value_changed" toNode="KM21" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I66" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.76 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P21" fromField="fraction_changed" toNode="I66" toField="set_fraction"/>
+<ROUTE fromNode="I66" fromField="value_changed" toNode="Pipe21" toField="scale"/>
+<TimeSensor DEF="P22" cycleInterval="1.4"/>
+<ROUTE fromNode="Press22" fromField="touchTime" toNode="P22" toField="startTime"/>
+<PositionInterpolator DEF="I67" key="0 0.08 0.3 1" keyValue="6.615 0 1.6, 6.615 -0.16 1.6, 6.615 -0.12 1.6, 6.615 0 1.6"/>
+<ROUTE fromNode="P22" fromField="fraction_changed" toNode="I67" toField="set_fraction"/>
+<ROUTE fromNode="I67" fromField="value_changed" toNode="Key22" toField="translation"/>
+<ColorInterpolator DEF="I68" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.8, 0.08 0.4 0.32, 0 0 0"/>
+<ROUTE fromNode="P22" fromField="fraction_changed" toNode="I68" toField="set_fraction"/>
+<ROUTE fromNode="I68" fromField="value_changed" toNode="KM22" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I69" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.82 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P22" fromField="fraction_changed" toNode="I69" toField="set_fraction"/>
+<ROUTE fromNode="I69" fromField="value_changed" toNode="Pipe22" toField="scale"/>
+<TimeSensor DEF="P23" cycleInterval="1.4"/>
+<ROUTE fromNode="Press23" fromField="touchTime" toNode="P23" toField="startTime"/>
+<PositionInterpolator DEF="I70" key="0 0.08 0.3 1" keyValue="7.245 0 1.6, 7.245 -0.16 1.6, 7.245 -0.12 1.6, 7.245 0 1.6"/>
+<ROUTE fromNode="P23" fromField="fraction_changed" toNode="I70" toField="set_fraction"/>
+<ROUTE fromNode="I70" fromField="value_changed" toNode="Key23" toField="translation"/>
+<ColorInterpolator DEF="I71" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 0.9, 0.08 0.4 0.36, 0 0 0"/>
+<ROUTE fromNode="P23" fromField="fraction_changed" toNode="I71" toField="set_fraction"/>
+<ROUTE fromNode="I71" fromField="value_changed" toNode="KM23" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I72" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.88 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P23" fromField="fraction_changed" toNode="I72" toField="set_fraction"/>
+<ROUTE fromNode="I72" fromField="value_changed" toNode="Pipe23" toField="scale"/>
+<TimeSensor DEF="P24" cycleInterval="1.4"/>
+<ROUTE fromNode="Press24" fromField="touchTime" toNode="P24" toField="startTime"/>
+<PositionInterpolator DEF="I73" key="0 0.08 0.3 1" keyValue="-7.245 0.6 -1, -7.245 0.44 -1, -7.245 0.48 -1, -7.245 0.6 -1"/>
+<ROUTE fromNode="P24" fromField="fraction_changed" toNode="I73" toField="set_fraction"/>
+<ROUTE fromNode="I73" fromField="value_changed" toNode="Key24" toField="translation"/>
+<ColorInterpolator DEF="I74" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 1 1, 0.08 0.4 0.4, 0 0 0"/>
+<ROUTE fromNode="P24" fromField="fraction_changed" toNode="I74" toField="set_fraction"/>
+<ROUTE fromNode="I74" fromField="value_changed" toNode="KM24" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I75" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.5 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P24" fromField="fraction_changed" toNode="I75" toField="set_fraction"/>
+<ROUTE fromNode="I75" fromField="value_changed" toNode="Pipe24" toField="scale"/>
+<TimeSensor DEF="P25" cycleInterval="1.4"/>
+<ROUTE fromNode="Press25" fromField="touchTime" toNode="P25" toField="startTime"/>
+<PositionInterpolator DEF="I76" key="0 0.08 0.3 1" keyValue="-6.615 0.6 -1, -6.615 0.44 -1, -6.615 0.48 -1, -6.615 0.6 -1"/>
+<ROUTE fromNode="P25" fromField="fraction_changed" toNode="I76" toField="set_fraction"/>
+<ROUTE fromNode="I76" fromField="value_changed" toNode="Key25" toField="translation"/>
+<ColorInterpolator DEF="I77" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.9 1, 0.08 0.36 0.4, 0 0 0"/>
+<ROUTE fromNode="P25" fromField="fraction_changed" toNode="I77" toField="set_fraction"/>
+<ROUTE fromNode="I77" fromField="value_changed" toNode="KM25" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I78" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.56 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P25" fromField="fraction_changed" toNode="I78" toField="set_fraction"/>
+<ROUTE fromNode="I78" fromField="value_changed" toNode="Pipe25" toField="scale"/>
+<TimeSensor DEF="P26" cycleInterval="1.4"/>
+<ROUTE fromNode="Press26" fromField="touchTime" toNode="P26" toField="startTime"/>
+<PositionInterpolator DEF="I79" key="0 0.08 0.3 1" keyValue="-5.985 0.6 -1, -5.985 0.44 -1, -5.985 0.48 -1, -5.985 0.6 -1"/>
+<ROUTE fromNode="P26" fromField="fraction_changed" toNode="I79" toField="set_fraction"/>
+<ROUTE fromNode="I79" fromField="value_changed" toNode="Key26" toField="translation"/>
+<ColorInterpolator DEF="I80" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.8 1, 0.08 0.32 0.4, 0 0 0"/>
+<ROUTE fromNode="P26" fromField="fraction_changed" toNode="I80" toField="set_fraction"/>
+<ROUTE fromNode="I80" fromField="value_changed" toNode="KM26" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I81" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.62 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P26" fromField="fraction_changed" toNode="I81" toField="set_fraction"/>
+<ROUTE fromNode="I81" fromField="value_changed" toNode="Pipe26" toField="scale"/>
+<TimeSensor DEF="P27" cycleInterval="1.4"/>
+<ROUTE fromNode="Press27" fromField="touchTime" toNode="P27" toField="startTime"/>
+<PositionInterpolator DEF="I82" key="0 0.08 0.3 1" keyValue="-5.355 0.6 -1, -5.355 0.44 -1, -5.355 0.48 -1, -5.355 0.6 -1"/>
+<ROUTE fromNode="P27" fromField="fraction_changed" toNode="I82" toField="set_fraction"/>
+<ROUTE fromNode="I82" fromField="value_changed" toNode="Key27" toField="translation"/>
+<ColorInterpolator DEF="I83" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.7 1, 0.08 0.28 0.4, 0 0 0"/>
+<ROUTE fromNode="P27" fromField="fraction_changed" toNode="I83" toField="set_fraction"/>
+<ROUTE fromNode="I83" fromField="value_changed" toNode="KM27" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I84" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.68 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P27" fromField="fraction_changed" toNode="I84" toField="set_fraction"/>
+<ROUTE fromNode="I84" fromField="value_changed" toNode="Pipe27" toField="scale"/>
+<TimeSensor DEF="P28" cycleInterval="1.4"/>
+<ROUTE fromNode="Press28" fromField="touchTime" toNode="P28" toField="startTime"/>
+<PositionInterpolator DEF="I85" key="0 0.08 0.3 1" keyValue="-4.725 0.6 -1, -4.725 0.44 -1, -4.725 0.48 -1, -4.725 0.6 -1"/>
+<ROUTE fromNode="P28" fromField="fraction_changed" toNode="I85" toField="set_fraction"/>
+<ROUTE fromNode="I85" fromField="value_changed" toNode="Key28" toField="translation"/>
+<ColorInterpolator DEF="I86" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.6 1, 0.08 0.24 0.4, 0 0 0"/>
+<ROUTE fromNode="P28" fromField="fraction_changed" toNode="I86" toField="set_fraction"/>
+<ROUTE fromNode="I86" fromField="value_changed" toNode="KM28" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I87" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.74 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P28" fromField="fraction_changed" toNode="I87" toField="set_fraction"/>
+<ROUTE fromNode="I87" fromField="value_changed" toNode="Pipe28" toField="scale"/>
+<TimeSensor DEF="P29" cycleInterval="1.4"/>
+<ROUTE fromNode="Press29" fromField="touchTime" toNode="P29" toField="startTime"/>
+<PositionInterpolator DEF="I88" key="0 0.08 0.3 1" keyValue="-4.095 0.6 -1, -4.095 0.44 -1, -4.095 0.48 -1, -4.095 0.6 -1"/>
+<ROUTE fromNode="P29" fromField="fraction_changed" toNode="I88" toField="set_fraction"/>
+<ROUTE fromNode="I88" fromField="value_changed" toNode="Key29" toField="translation"/>
+<ColorInterpolator DEF="I89" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.5 1, 0.08 0.2 0.4, 0 0 0"/>
+<ROUTE fromNode="P29" fromField="fraction_changed" toNode="I89" toField="set_fraction"/>
+<ROUTE fromNode="I89" fromField="value_changed" toNode="KM29" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I90" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.8 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P29" fromField="fraction_changed" toNode="I90" toField="set_fraction"/>
+<ROUTE fromNode="I90" fromField="value_changed" toNode="Pipe29" toField="scale"/>
+<TimeSensor DEF="P30" cycleInterval="1.4"/>
+<ROUTE fromNode="Press30" fromField="touchTime" toNode="P30" toField="startTime"/>
+<PositionInterpolator DEF="I91" key="0 0.08 0.3 1" keyValue="-3.465 0.6 -1, -3.465 0.44 -1, -3.465 0.48 -1, -3.465 0.6 -1"/>
+<ROUTE fromNode="P30" fromField="fraction_changed" toNode="I91" toField="set_fraction"/>
+<ROUTE fromNode="I91" fromField="value_changed" toNode="Key30" toField="translation"/>
+<ColorInterpolator DEF="I92" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.4 1, 0.08 0.16 0.4, 0 0 0"/>
+<ROUTE fromNode="P30" fromField="fraction_changed" toNode="I92" toField="set_fraction"/>
+<ROUTE fromNode="I92" fromField="value_changed" toNode="KM30" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I93" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.86 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P30" fromField="fraction_changed" toNode="I93" toField="set_fraction"/>
+<ROUTE fromNode="I93" fromField="value_changed" toNode="Pipe30" toField="scale"/>
+<TimeSensor DEF="P31" cycleInterval="1.4"/>
+<ROUTE fromNode="Press31" fromField="touchTime" toNode="P31" toField="startTime"/>
+<PositionInterpolator DEF="I94" key="0 0.08 0.3 1" keyValue="-2.835 0.6 -1, -2.835 0.44 -1, -2.835 0.48 -1, -2.835 0.6 -1"/>
+<ROUTE fromNode="P31" fromField="fraction_changed" toNode="I94" toField="set_fraction"/>
+<ROUTE fromNode="I94" fromField="value_changed" toNode="Key31" toField="translation"/>
+<ColorInterpolator DEF="I95" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.3 1, 0.08 0.12 0.4, 0 0 0"/>
+<ROUTE fromNode="P31" fromField="fraction_changed" toNode="I95" toField="set_fraction"/>
+<ROUTE fromNode="I95" fromField="value_changed" toNode="KM31" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I96" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.92 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P31" fromField="fraction_changed" toNode="I96" toField="set_fraction"/>
+<ROUTE fromNode="I96" fromField="value_changed" toNode="Pipe31" toField="scale"/>
+<TimeSensor DEF="P32" cycleInterval="1.4"/>
+<ROUTE fromNode="Press32" fromField="touchTime" toNode="P32" toField="startTime"/>
+<PositionInterpolator DEF="I97" key="0 0.08 0.3 1" keyValue="-2.205 0.6 -1, -2.205 0.44 -1, -2.205 0.48 -1, -2.205 0.6 -1"/>
+<ROUTE fromNode="P32" fromField="fraction_changed" toNode="I97" toField="set_fraction"/>
+<ROUTE fromNode="I97" fromField="value_changed" toNode="Key32" toField="translation"/>
+<ColorInterpolator DEF="I98" key="0 0.06 0.4 1" keyValue="0 0 0, 0.2 0.2 1, 0.08 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P32" fromField="fraction_changed" toNode="I98" toField="set_fraction"/>
+<ROUTE fromNode="I98" fromField="value_changed" toNode="KM32" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I99" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 1.98 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P32" fromField="fraction_changed" toNode="I99" toField="set_fraction"/>
+<ROUTE fromNode="I99" fromField="value_changed" toNode="Pipe32" toField="scale"/>
+<TimeSensor DEF="P33" cycleInterval="1.4"/>
+<ROUTE fromNode="Press33" fromField="touchTime" toNode="P33" toField="startTime"/>
+<PositionInterpolator DEF="I100" key="0 0.08 0.3 1" keyValue="-1.575 0.6 -1, -1.575 0.44 -1, -1.575 0.48 -1, -1.575 0.6 -1"/>
+<ROUTE fromNode="P33" fromField="fraction_changed" toNode="I100" toField="set_fraction"/>
+<ROUTE fromNode="I100" fromField="value_changed" toNode="Key33" toField="translation"/>
+<ColorInterpolator DEF="I101" key="0 0.06 0.4 1" keyValue="0 0 0, 0.3 0.2 1, 0.12 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P33" fromField="fraction_changed" toNode="I101" toField="set_fraction"/>
+<ROUTE fromNode="I101" fromField="value_changed" toNode="KM33" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I102" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.04 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P33" fromField="fraction_changed" toNode="I102" toField="set_fraction"/>
+<ROUTE fromNode="I102" fromField="value_changed" toNode="Pipe33" toField="scale"/>
+<TimeSensor DEF="P34" cycleInterval="1.4"/>
+<ROUTE fromNode="Press34" fromField="touchTime" toNode="P34" toField="startTime"/>
+<PositionInterpolator DEF="I103" key="0 0.08 0.3 1" keyValue="-0.945 0.6 -1, -0.945 0.44 -1, -0.945 0.48 -1, -0.945 0.6 -1"/>
+<ROUTE fromNode="P34" fromField="fraction_changed" toNode="I103" toField="set_fraction"/>
+<ROUTE fromNode="I103" fromField="value_changed" toNode="Key34" toField="translation"/>
+<ColorInterpolator DEF="I104" key="0 0.06 0.4 1" keyValue="0 0 0, 0.4 0.2 1, 0.16 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P34" fromField="fraction_changed" toNode="I104" toField="set_fraction"/>
+<ROUTE fromNode="I104" fromField="value_changed" toNode="KM34" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I105" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.1 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P34" fromField="fraction_changed" toNode="I105" toField="set_fraction"/>
+<ROUTE fromNode="I105" fromField="value_changed" toNode="Pipe34" toField="scale"/>
+<TimeSensor DEF="P35" cycleInterval="1.4"/>
+<ROUTE fromNode="Press35" fromField="touchTime" toNode="P35" toField="startTime"/>
+<PositionInterpolator DEF="I106" key="0 0.08 0.3 1" keyValue="-0.315 0.6 -1, -0.315 0.44 -1, -0.315 0.48 -1, -0.315 0.6 -1"/>
+<ROUTE fromNode="P35" fromField="fraction_changed" toNode="I106" toField="set_fraction"/>
+<ROUTE fromNode="I106" fromField="value_changed" toNode="Key35" toField="translation"/>
+<ColorInterpolator DEF="I107" key="0 0.06 0.4 1" keyValue="0 0 0, 0.5 0.2 1, 0.2 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P35" fromField="fraction_changed" toNode="I107" toField="set_fraction"/>
+<ROUTE fromNode="I107" fromField="value_changed" toNode="KM35" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I108" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.16 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P35" fromField="fraction_changed" toNode="I108" toField="set_fraction"/>
+<ROUTE fromNode="I108" fromField="value_changed" toNode="Pipe35" toField="scale"/>
+<TimeSensor DEF="P36" cycleInterval="1.4"/>
+<ROUTE fromNode="Press36" fromField="touchTime" toNode="P36" toField="startTime"/>
+<PositionInterpolator DEF="I109" key="0 0.08 0.3 1" keyValue="0.315 0.6 -1, 0.315 0.44 -1, 0.315 0.48 -1, 0.315 0.6 -1"/>
+<ROUTE fromNode="P36" fromField="fraction_changed" toNode="I109" toField="set_fraction"/>
+<ROUTE fromNode="I109" fromField="value_changed" toNode="Key36" toField="translation"/>
+<ColorInterpolator DEF="I110" key="0 0.06 0.4 1" keyValue="0 0 0, 0.6 0.2 1, 0.24 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P36" fromField="fraction_changed" toNode="I110" toField="set_fraction"/>
+<ROUTE fromNode="I110" fromField="value_changed" toNode="KM36" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I111" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.22 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P36" fromField="fraction_changed" toNode="I111" toField="set_fraction"/>
+<ROUTE fromNode="I111" fromField="value_changed" toNode="Pipe36" toField="scale"/>
+<TimeSensor DEF="P37" cycleInterval="1.4"/>
+<ROUTE fromNode="Press37" fromField="touchTime" toNode="P37" toField="startTime"/>
+<PositionInterpolator DEF="I112" key="0 0.08 0.3 1" keyValue="0.945 0.6 -1, 0.945 0.44 -1, 0.945 0.48 -1, 0.945 0.6 -1"/>
+<ROUTE fromNode="P37" fromField="fraction_changed" toNode="I112" toField="set_fraction"/>
+<ROUTE fromNode="I112" fromField="value_changed" toNode="Key37" toField="translation"/>
+<ColorInterpolator DEF="I113" key="0 0.06 0.4 1" keyValue="0 0 0, 0.7 0.2 1, 0.28 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P37" fromField="fraction_changed" toNode="I113" toField="set_fraction"/>
+<ROUTE fromNode="I113" fromField="value_changed" toNode="KM37" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I114" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.28 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P37" fromField="fraction_changed" toNode="I114" toField="set_fraction"/>
+<ROUTE fromNode="I114" fromField="value_changed" toNode="Pipe37" toField="scale"/>
+<TimeSensor DEF="P38" cycleInterval="1.4"/>
+<ROUTE fromNode="Press38" fromField="touchTime" toNode="P38" toField="startTime"/>
+<PositionInterpolator DEF="I115" key="0 0.08 0.3 1" keyValue="1.575 0.6 -1, 1.575 0.44 -1, 1.575 0.48 -1, 1.575 0.6 -1"/>
+<ROUTE fromNode="P38" fromField="fraction_changed" toNode="I115" toField="set_fraction"/>
+<ROUTE fromNode="I115" fromField="value_changed" toNode="Key38" toField="translation"/>
+<ColorInterpolator DEF="I116" key="0 0.06 0.4 1" keyValue="0 0 0, 0.8 0.2 1, 0.32 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P38" fromField="fraction_changed" toNode="I116" toField="set_fraction"/>
+<ROUTE fromNode="I116" fromField="value_changed" toNode="KM38" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I117" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.34 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P38" fromField="fraction_changed" toNode="I117" toField="set_fraction"/>
+<ROUTE fromNode="I117" fromField="value_changed" toNode="Pipe38" toField="scale"/>
+<TimeSensor DEF="P39" cycleInterval="1.4"/>
+<ROUTE fromNode="Press39" fromField="touchTime" toNode="P39" toField="startTime"/>
+<PositionInterpolator DEF="I118" key="0 0.08 0.3 1" keyValue="2.205 0.6 -1, 2.205 0.44 -1, 2.205 0.48 -1, 2.205 0.6 -1"/>
+<ROUTE fromNode="P39" fromField="fraction_changed" toNode="I118" toField="set_fraction"/>
+<ROUTE fromNode="I118" fromField="value_changed" toNode="Key39" toField="translation"/>
+<ColorInterpolator DEF="I119" key="0 0.06 0.4 1" keyValue="0 0 0, 0.9 0.2 1, 0.36 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P39" fromField="fraction_changed" toNode="I119" toField="set_fraction"/>
+<ROUTE fromNode="I119" fromField="value_changed" toNode="KM39" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I120" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.4 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P39" fromField="fraction_changed" toNode="I120" toField="set_fraction"/>
+<ROUTE fromNode="I120" fromField="value_changed" toNode="Pipe39" toField="scale"/>
+<TimeSensor DEF="P40" cycleInterval="1.4"/>
+<ROUTE fromNode="Press40" fromField="touchTime" toNode="P40" toField="startTime"/>
+<PositionInterpolator DEF="I121" key="0 0.08 0.3 1" keyValue="2.835 0.6 -1, 2.835 0.44 -1, 2.835 0.48 -1, 2.835 0.6 -1"/>
+<ROUTE fromNode="P40" fromField="fraction_changed" toNode="I121" toField="set_fraction"/>
+<ROUTE fromNode="I121" fromField="value_changed" toNode="Key40" toField="translation"/>
+<ColorInterpolator DEF="I122" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 1, 0.4 0.08 0.4, 0 0 0"/>
+<ROUTE fromNode="P40" fromField="fraction_changed" toNode="I122" toField="set_fraction"/>
+<ROUTE fromNode="I122" fromField="value_changed" toNode="KM40" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I123" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.46 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P40" fromField="fraction_changed" toNode="I123" toField="set_fraction"/>
+<ROUTE fromNode="I123" fromField="value_changed" toNode="Pipe40" toField="scale"/>
+<TimeSensor DEF="P41" cycleInterval="1.4"/>
+<ROUTE fromNode="Press41" fromField="touchTime" toNode="P41" toField="startTime"/>
+<PositionInterpolator DEF="I124" key="0 0.08 0.3 1" keyValue="3.465 0.6 -1, 3.465 0.44 -1, 3.465 0.48 -1, 3.465 0.6 -1"/>
+<ROUTE fromNode="P41" fromField="fraction_changed" toNode="I124" toField="set_fraction"/>
+<ROUTE fromNode="I124" fromField="value_changed" toNode="Key41" toField="translation"/>
+<ColorInterpolator DEF="I125" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.9, 0.4 0.08 0.36, 0 0 0"/>
+<ROUTE fromNode="P41" fromField="fraction_changed" toNode="I125" toField="set_fraction"/>
+<ROUTE fromNode="I125" fromField="value_changed" toNode="KM41" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I126" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.52 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P41" fromField="fraction_changed" toNode="I126" toField="set_fraction"/>
+<ROUTE fromNode="I126" fromField="value_changed" toNode="Pipe41" toField="scale"/>
+<TimeSensor DEF="P42" cycleInterval="1.4"/>
+<ROUTE fromNode="Press42" fromField="touchTime" toNode="P42" toField="startTime"/>
+<PositionInterpolator DEF="I127" key="0 0.08 0.3 1" keyValue="4.095 0.6 -1, 4.095 0.44 -1, 4.095 0.48 -1, 4.095 0.6 -1"/>
+<ROUTE fromNode="P42" fromField="fraction_changed" toNode="I127" toField="set_fraction"/>
+<ROUTE fromNode="I127" fromField="value_changed" toNode="Key42" toField="translation"/>
+<ColorInterpolator DEF="I128" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.8, 0.4 0.08 0.32, 0 0 0"/>
+<ROUTE fromNode="P42" fromField="fraction_changed" toNode="I128" toField="set_fraction"/>
+<ROUTE fromNode="I128" fromField="value_changed" toNode="KM42" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I129" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.58 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P42" fromField="fraction_changed" toNode="I129" toField="set_fraction"/>
+<ROUTE fromNode="I129" fromField="value_changed" toNode="Pipe42" toField="scale"/>
+<TimeSensor DEF="P43" cycleInterval="1.4"/>
+<ROUTE fromNode="Press43" fromField="touchTime" toNode="P43" toField="startTime"/>
+<PositionInterpolator DEF="I130" key="0 0.08 0.3 1" keyValue="4.725 0.6 -1, 4.725 0.44 -1, 4.725 0.48 -1, 4.725 0.6 -1"/>
+<ROUTE fromNode="P43" fromField="fraction_changed" toNode="I130" toField="set_fraction"/>
+<ROUTE fromNode="I130" fromField="value_changed" toNode="Key43" toField="translation"/>
+<ColorInterpolator DEF="I131" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.7, 0.4 0.08 0.28, 0 0 0"/>
+<ROUTE fromNode="P43" fromField="fraction_changed" toNode="I131" toField="set_fraction"/>
+<ROUTE fromNode="I131" fromField="value_changed" toNode="KM43" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I132" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.64 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P43" fromField="fraction_changed" toNode="I132" toField="set_fraction"/>
+<ROUTE fromNode="I132" fromField="value_changed" toNode="Pipe43" toField="scale"/>
+<TimeSensor DEF="P44" cycleInterval="1.4"/>
+<ROUTE fromNode="Press44" fromField="touchTime" toNode="P44" toField="startTime"/>
+<PositionInterpolator DEF="I133" key="0 0.08 0.3 1" keyValue="5.355 0.6 -1, 5.355 0.44 -1, 5.355 0.48 -1, 5.355 0.6 -1"/>
+<ROUTE fromNode="P44" fromField="fraction_changed" toNode="I133" toField="set_fraction"/>
+<ROUTE fromNode="I133" fromField="value_changed" toNode="Key44" toField="translation"/>
+<ColorInterpolator DEF="I134" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.6, 0.4 0.08 0.24, 0 0 0"/>
+<ROUTE fromNode="P44" fromField="fraction_changed" toNode="I134" toField="set_fraction"/>
+<ROUTE fromNode="I134" fromField="value_changed" toNode="KM44" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I135" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.7 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P44" fromField="fraction_changed" toNode="I135" toField="set_fraction"/>
+<ROUTE fromNode="I135" fromField="value_changed" toNode="Pipe44" toField="scale"/>
+<TimeSensor DEF="P45" cycleInterval="1.4"/>
+<ROUTE fromNode="Press45" fromField="touchTime" toNode="P45" toField="startTime"/>
+<PositionInterpolator DEF="I136" key="0 0.08 0.3 1" keyValue="5.985 0.6 -1, 5.985 0.44 -1, 5.985 0.48 -1, 5.985 0.6 -1"/>
+<ROUTE fromNode="P45" fromField="fraction_changed" toNode="I136" toField="set_fraction"/>
+<ROUTE fromNode="I136" fromField="value_changed" toNode="Key45" toField="translation"/>
+<ColorInterpolator DEF="I137" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.5, 0.4 0.08 0.2, 0 0 0"/>
+<ROUTE fromNode="P45" fromField="fraction_changed" toNode="I137" toField="set_fraction"/>
+<ROUTE fromNode="I137" fromField="value_changed" toNode="KM45" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I138" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.76 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P45" fromField="fraction_changed" toNode="I138" toField="set_fraction"/>
+<ROUTE fromNode="I138" fromField="value_changed" toNode="Pipe45" toField="scale"/>
+<TimeSensor DEF="P46" cycleInterval="1.4"/>
+<ROUTE fromNode="Press46" fromField="touchTime" toNode="P46" toField="startTime"/>
+<PositionInterpolator DEF="I139" key="0 0.08 0.3 1" keyValue="6.615 0.6 -1, 6.615 0.44 -1, 6.615 0.48 -1, 6.615 0.6 -1"/>
+<ROUTE fromNode="P46" fromField="fraction_changed" toNode="I139" toField="set_fraction"/>
+<ROUTE fromNode="I139" fromField="value_changed" toNode="Key46" toField="translation"/>
+<ColorInterpolator DEF="I140" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.4, 0.4 0.08 0.16, 0 0 0"/>
+<ROUTE fromNode="P46" fromField="fraction_changed" toNode="I140" toField="set_fraction"/>
+<ROUTE fromNode="I140" fromField="value_changed" toNode="KM46" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I141" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.82 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P46" fromField="fraction_changed" toNode="I141" toField="set_fraction"/>
+<ROUTE fromNode="I141" fromField="value_changed" toNode="Pipe46" toField="scale"/>
+<TimeSensor DEF="P47" cycleInterval="1.4"/>
+<ROUTE fromNode="Press47" fromField="touchTime" toNode="P47" toField="startTime"/>
+<PositionInterpolator DEF="I142" key="0 0.08 0.3 1" keyValue="7.245 0.6 -1, 7.245 0.44 -1, 7.245 0.48 -1, 7.245 0.6 -1"/>
+<ROUTE fromNode="P47" fromField="fraction_changed" toNode="I142" toField="set_fraction"/>
+<ROUTE fromNode="I142" fromField="value_changed" toNode="Key47" toField="translation"/>
+<ColorInterpolator DEF="I143" key="0 0.06 0.4 1" keyValue="0 0 0, 1 0.2 0.3, 0.4 0.08 0.12, 0 0 0"/>
+<ROUTE fromNode="P47" fromField="fraction_changed" toNode="I143" toField="set_fraction"/>
+<ROUTE fromNode="I143" fromField="value_changed" toNode="KM47" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I144" key="0 0.12 0.5 1" keyValue="1 0.15 1, 1 2.88 1, 1 0.6 1, 1 0.15 1"/>
+<ROUTE fromNode="P47" fromField="fraction_changed" toNode="I144" toField="set_fraction"/>
+<ROUTE fromNode="I144" fromField="value_changed" toNode="Pipe47" toField="scale"/>
+<TimeSensor DEF="Metro0" cycleInterval="2" loop="true"/>
+<OrientationInterpolator DEF="I145" key="0 0.25 0.5 0.75 1" keyValue="0 0 1 0, 0 0 1 0.55, 0 0 1 0, 0 0 1 -0.55, 0 0 1 0"/>
+<ROUTE fromNode="Metro0" fromField="fraction_changed" toNode="I145" toField="set_fraction"/>
+<ROUTE fromNode="I145" fromField="value_changed" toNode="Pend0" toField="rotation"/>
+<TimeSensor DEF="Metro1" cycleInterval="3" loop="true"/>
+<OrientationInterpolator DEF="I146" key="0 0.25 0.5 0.75 1" keyValue="0 0 1 0, 0 0 1 0.55, 0 0 1 0, 0 0 1 -0.55, 0 0 1 0"/>
+<ROUTE fromNode="Metro1" fromField="fraction_changed" toNode="I146" toField="set_fraction"/>
+<ROUTE fromNode="I146" fromField="value_changed" toNode="Pend1" toField="rotation"/>
+<TimeSensor DEF="Metro2" cycleInterval="4" loop="true"/>
+<OrientationInterpolator DEF="I147" key="0 0.25 0.5 0.75 1" keyValue="0 0 1 0, 0 0 1 0.55, 0 0 1 0, 0 0 1 -0.55, 0 0 1 0"/>
+<ROUTE fromNode="Metro2" fromField="fraction_changed" toNode="I147" toField="set_fraction"/>
+<ROUTE fromNode="I147" fromField="value_changed" toNode="Pend2" toField="rotation"/>
+</Scene></X3D>

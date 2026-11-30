@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0"><head><meta name="title" content="seven-shell-firework"/><meta name="description" content="one click launches seven staggered shells; each bursts into 30 sparks on their own ballistic arcs"/></head><Scene>
+<Background skyColor="0.01 0.01 0.05"/><Viewpoint position="0 5 23" fieldOfView="0.8"/><DirectionalLight direction="-0.4 -0.7 -0.6"/>
+<Transform translation="0 -3 0"><Shape><Appearance><Material diffuseColor="0.06 0.07 0.1"/></Appearance><Box size="30 0.2 8"/></Shape></Transform>
+<Transform DEF="Button" translation="0 -2.4 3"><TouchSensor DEF="Fire"/><Shape><Appearance><Material diffuseColor="0.7 0.1 0.1" emissiveColor="0.4 0.02 0.02"/></Appearance><Cylinder radius="1" height="0.8"/></Shape><Transform translation="0 0.7 0"><Shape><Appearance><Material diffuseColor="1 0.8 0.2" emissiveColor="0.5 0.3 0"/></Appearance><Cone bottomRadius="0.7" height="0.6"/></Shape></Transform></Transform>
+<Transform translation="-9.6 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh0" translation="-9.6 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K0_0" translation="-9.6 -2.6 0"><Shape><Appearance><Material DEF="Sp0" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_1" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_2" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_3" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_4" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_5" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_6" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_7" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_8" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_9" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_10" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_11" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_12" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_13" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_14" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_15" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_16" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_17" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_18" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_19" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_20" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_21" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_22" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_23" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_24" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_25" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_26" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_27" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K0_28" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K0_29" translation="-9.6 -2.6 0"><Shape><Appearance><Material USE="Sp0"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="-6.4 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh1" translation="-6.4 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K1_0" translation="-6.4 -2.6 0"><Shape><Appearance><Material DEF="Sp1" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_1" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_2" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_3" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_4" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_5" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_6" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_7" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_8" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_9" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_10" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_11" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_12" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_13" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_14" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_15" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_16" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_17" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_18" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_19" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_20" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_21" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_22" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_23" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_24" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_25" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_26" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_27" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K1_28" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K1_29" translation="-6.4 -2.6 0"><Shape><Appearance><Material USE="Sp1"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="-3.2 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh2" translation="-3.2 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K2_0" translation="-3.2 -2.6 0"><Shape><Appearance><Material DEF="Sp2" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_1" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_2" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_3" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_4" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_5" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_6" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_7" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_8" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_9" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_10" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_11" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_12" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_13" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_14" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_15" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_16" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_17" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_18" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_19" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_20" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_21" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_22" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_23" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_24" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_25" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_26" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_27" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K2_28" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K2_29" translation="-3.2 -2.6 0"><Shape><Appearance><Material USE="Sp2"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="0 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh3" translation="0 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K3_0" translation="0 -2.6 0"><Shape><Appearance><Material DEF="Sp3" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_1" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_2" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_3" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_4" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_5" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_6" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_7" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_8" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_9" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_10" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_11" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_12" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_13" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_14" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_15" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_16" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_17" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_18" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_19" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_20" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_21" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_22" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_23" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_24" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_25" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_26" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_27" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K3_28" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K3_29" translation="0 -2.6 0"><Shape><Appearance><Material USE="Sp3"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="3.2 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh4" translation="3.2 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K4_0" translation="3.2 -2.6 0"><Shape><Appearance><Material DEF="Sp4" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_1" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_2" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_3" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_4" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_5" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_6" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_7" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_8" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_9" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_10" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_11" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_12" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_13" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_14" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_15" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_16" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_17" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_18" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_19" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_20" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_21" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_22" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_23" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_24" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_25" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_26" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_27" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K4_28" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K4_29" translation="3.2 -2.6 0"><Shape><Appearance><Material USE="Sp4"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="6.4 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh5" translation="6.4 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K5_0" translation="6.4 -2.6 0"><Shape><Appearance><Material DEF="Sp5" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_1" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_2" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_3" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_4" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_5" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_6" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_7" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_8" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_9" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_10" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_11" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_12" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_13" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_14" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_15" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_16" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_17" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_18" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_19" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_20" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_21" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_22" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_23" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_24" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_25" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_26" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_27" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K5_28" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K5_29" translation="6.4 -2.6 0"><Shape><Appearance><Material USE="Sp5"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform translation="9.6 -2.3 0"><Shape><Appearance><Material diffuseColor="0.3 0.3 0.35"/></Appearance><Cylinder radius="0.3" height="1.2"/></Shape></Transform>
+<Transform DEF="Sh6" translation="9.6 -2.6 0"><Shape><Appearance><Material diffuseColor="1 0.9 0.6" emissiveColor="1 0.8 0.4"/></Appearance><Sphere radius="0.16"/></Shape></Transform>
+<Transform DEF="K6_0" translation="9.6 -2.6 0"><Shape><Appearance><Material DEF="Sp6" diffuseColor="0 0 0" emissiveColor="0 0 0"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_1" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_2" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_3" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_4" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_5" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_6" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_7" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_8" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_9" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_10" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_11" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_12" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_13" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_14" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_15" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_16" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_17" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_18" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_19" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_20" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_21" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_22" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_23" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_24" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_25" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_26" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_27" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Box size="0.15 0.15 0.15"/></Shape></Transform>
+<Transform DEF="K6_28" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<Transform DEF="K6_29" translation="9.6 -2.6 0"><Shape><Appearance><Material USE="Sp6"/></Appearance><Sphere radius="0.085"/></Shape></Transform>
+<TimeSensor DEF="Show" cycleInterval="7"/>
+<ROUTE fromNode="Fire" fromField="touchTime" toNode="Show" toField="startTime"/>
+<PositionInterpolator DEF="I1" key="0 0.02 0.06 1" keyValue="0 -2.4 3, 0 -2.65 3, 0 -2.4 3, 0 -2.4 3"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I1" toField="set_fraction"/>
+<ROUTE fromNode="I1" fromField="value_changed" toNode="Button" toField="translation"/>
+<PositionInterpolator DEF="I2" key="0 0.04 0.17 0.175 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I2" toField="set_fraction"/>
+<ROUTE fromNode="I2" fromField="value_changed" toNode="Sh0" toField="translation"/>
+<ColorInterpolator DEF="I3" key="0 0.17 0.2 0.42 1" keyValue="0 0 0, 1 1 1, 1 0.25 0.25, 0.25 0.0625 0.0625, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I3" toField="set_fraction"/>
+<ROUTE fromNode="I3" fromField="value_changed" toNode="Sp0" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I4" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.3787 7.2837 0, -9.1656 7.8161 0, -9.0086 7.644 0, -8.9044 5.5262 0, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I4" toField="set_fraction"/>
+<ROUTE fromNode="I4" fromField="value_changed" toNode="K0_0" toField="translation"/>
+<PositionInterpolator DEF="I5" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.8644 7.1884 0.2422, -10.1189 7.6291 0.4754, -10.3065 7.3894 0.6472, -10.4309 5.2267 0.7612, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I5" toField="set_fraction"/>
+<ROUTE fromNode="I5" fromField="value_changed" toNode="K0_1" toField="translation"/>
+<PositionInterpolator DEF="I6" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.5544 7.2344 -0.5195, -9.5105 7.7193 -1.0198, -9.4782 7.5122 -1.3884, -9.4567 5.3711 -1.6329, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I6" toField="set_fraction"/>
+<ROUTE fromNode="I6" fromField="value_changed" toNode="K0_2" toField="translation"/>
+<PositionInterpolator DEF="I7" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.2861 7.0642 0.4094, -8.9838 7.3853 0.8037, -8.7611 7.0574 1.0942, -8.6134 4.8363 1.2869, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I7" toField="set_fraction"/>
+<ROUTE fromNode="I7" fromField="value_changed" toNode="K0_3" toField="translation"/>
+<PositionInterpolator DEF="I8" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.2439 7.0891 -0.1139, -10.8639 7.4341 -0.2236, -11.3208 7.1239 -0.3044, -11.6238 4.9145 -0.358, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I8" toField="set_fraction"/>
+<ROUTE fromNode="I8" fromField="value_changed" toNode="K0_4" toField="translation"/>
+<PositionInterpolator DEF="I9" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.029 7.002 -0.3632, -8.4792 7.2631 -0.713, -8.074 6.8911 -0.9707, -7.8053 4.6407 -1.1416, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I9" toField="set_fraction"/>
+<ROUTE fromNode="I9" fromField="value_changed" toNode="K0_5" toField="translation"/>
+<PositionInterpolator DEF="I10" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.7711 6.9015 0.6366, -9.9359 7.0659 1.2496, -10.0574 6.6226 1.7013, -10.1379 4.325 2.0009, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I10" toField="set_fraction"/>
+<ROUTE fromNode="I10" fromField="value_changed" toNode="K0_6" toField="translation"/>
+<PositionInterpolator DEF="I11" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.9627 6.9025 -0.6984, -10.312 7.0679 -1.371, -10.5694 6.6253 -1.8665, -10.7401 4.3281 -2.1952, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I11" toField="set_fraction"/>
+<ROUTE fromNode="I11" fromField="value_changed" toNode="K0_7" toField="translation"/>
+<PositionInterpolator DEF="I12" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -8.9269 6.7927 0.2458, -8.2788 6.8523 0.4825, -7.8012 6.3318 0.6569, -7.4844 3.9829 0.7726, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I12" toField="set_fraction"/>
+<ROUTE fromNode="I12" fromField="value_changed" toNode="K0_8" toField="translation"/>
+<PositionInterpolator DEF="I13" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.3662 6.7748 0.3163, -11.1039 6.8172 0.6208, -11.6475 6.284 0.8452, -12.0081 3.9267 0.994, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I13" toField="set_fraction"/>
+<ROUTE fromNode="I13" fromField="value_changed" toNode="K0_9" toField="translation"/>
+<PositionInterpolator DEF="I14" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.2754 6.689 -0.6938, -8.9628 6.6488 -1.3618, -8.7324 6.0547 -1.854, -8.5796 3.6571 -2.1805, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I14" toField="set_fraction"/>
+<ROUTE fromNode="I14" fromField="value_changed" toNode="K0_10" toField="translation"/>
+<PositionInterpolator DEF="I15" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.3649 6.6367 0.7497, -9.1384 6.5461 1.4715, -8.9716 5.9148 2.0035, -8.8609 3.4926 2.3562, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I15" toField="set_fraction"/>
+<ROUTE fromNode="I15" fromField="value_changed" toNode="K0_11" toField="translation"/>
+<PositionInterpolator DEF="I16" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.3582 6.5963 -0.4394, -11.0882 6.4667 -0.8624, -11.6262 5.8068 -1.1742, -11.983 3.3655 -1.381, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I16" toField="set_fraction"/>
+<ROUTE fromNode="I16" fromField="value_changed" toNode="K0_12" toField="translation"/>
+<PositionInterpolator DEF="I17" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -8.6418 6.5468 -0.2107, -7.7192 6.3695 -0.4135, -7.0392 5.6745 -0.563, -6.5884 3.2099 -0.6621, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I17" toField="set_fraction"/>
+<ROUTE fromNode="I17" fromField="value_changed" toNode="K0_13" toField="translation"/>
+<PositionInterpolator DEF="I18" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.069 6.4754 0.6672, -10.5207 6.2294 1.3096, -10.8535 5.4837 1.783, -11.0742 2.9855 2.0969, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I18" toField="set_fraction"/>
+<ROUTE fromNode="I18" fromField="value_changed" toNode="K0_14" toField="translation"/>
+<PositionInterpolator DEF="I19" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.7079 6.4202 -0.8326, -9.8118 6.121 -1.6343, -9.8883 5.3362 -2.2251, -9.9391 2.812 -2.6169, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I19" toField="set_fraction"/>
+<ROUTE fromNode="I19" fromField="value_changed" toNode="K0_15" toField="translation"/>
+<PositionInterpolator DEF="I20" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -8.8865 6.3544 0.6013, -8.1995 5.9919 1.1803, -7.6932 5.1604 1.607, -7.3575 2.6052 1.89, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I20" toField="set_fraction"/>
+<ROUTE fromNode="I20" fromField="value_changed" toNode="K0_16" toField="translation"/>
+<PositionInterpolator DEF="I21" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.6002 6.279 0.0414, -11.5633 5.8439 0.0812, -12.273 4.9588 0.1105, -12.7437 2.3682 0.13, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I21" toField="set_fraction"/>
+<ROUTE fromNode="I21" fromField="value_changed" toNode="K0_17" toField="translation"/>
+<PositionInterpolator DEF="I22" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -8.962 6.2322 -0.6349, -8.3477 5.7521 -1.2462, -7.895 4.8338 -1.6967, -7.5948 2.2212 -1.9955, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I22" toField="set_fraction"/>
+<ROUTE fromNode="I22" fromField="value_changed" toNode="K0_18" toField="translation"/>
+<PositionInterpolator DEF="I23" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.6389 6.1836 0.8405, -9.6763 5.6566 1.6497, -9.7039 4.7039 2.2461, -9.7221 2.0684 2.6416, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I23" toField="set_fraction"/>
+<ROUTE fromNode="I23" fromField="value_changed" toNode="K0_19" toField="translation"/>
+<PositionInterpolator DEF="I24" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.2093 6.0734 -0.7301, -10.796 5.4403 -1.4332, -11.2283 4.4094 -1.9513, -11.515 1.722 -2.2948, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I24" toField="set_fraction"/>
+<ROUTE fromNode="I24" fromField="value_changed" toNode="K0_20" toField="translation"/>
+<PositionInterpolator DEF="I25" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -8.8879 6.1027 0.0958, -8.2021 5.4978 0.1881, -7.6968 4.4877 0.2561, -7.3617 1.8141 0.3011, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I25" toField="set_fraction"/>
+<ROUTE fromNode="I25" fromField="value_changed" toNode="K0_21" toField="translation"/>
+<PositionInterpolator DEF="I26" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.3064 5.9513 0.4915, -10.9866 5.2008 0.9647, -11.4878 4.0832 1.3135, -11.8202 1.3384 1.5448, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I26" toField="set_fraction"/>
+<ROUTE fromNode="I26" fromField="value_changed" toNode="K0_22" toField="translation"/>
+<PositionInterpolator DEF="I27" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.4452 5.963 -0.6882, -9.2961 5.2238 -1.3508, -9.1863 4.1145 -1.8391, -9.1134 1.3753 -2.1629, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I27" toField="set_fraction"/>
+<ROUTE fromNode="I27" fromField="value_changed" toNode="K0_23" toField="translation"/>
+<PositionInterpolator DEF="I28" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.2841 5.9282 0.5512, -8.98 5.1554 1.082, -8.7559 4.0215 1.4731, -8.6072 1.2659 1.7325, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I28" toField="set_fraction"/>
+<ROUTE fromNode="I28" fromField="value_changed" toNode="K0_24" toField="translation"/>
+<PositionInterpolator DEF="I29" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -10.1542 5.878 -0.1768, -10.6878 5.0568 -0.347, -11.081 3.8872 -0.4725, -11.3418 1.1079 -0.5557, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I29" toField="set_fraction"/>
+<ROUTE fromNode="I29" fromField="value_changed" toNode="K0_25" toField="translation"/>
+<PositionInterpolator DEF="I30" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.0984 5.7883 -0.2318, -8.6154 4.8808 -0.4549, -8.2594 3.6476 -0.6194, -8.0234 0.8261 -0.7284, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I30" toField="set_fraction"/>
+<ROUTE fromNode="I30" fromField="value_changed" toNode="K0_26" toField="translation"/>
+<PositionInterpolator DEF="I31" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.8099 5.6286 0.5015, -10.0119 4.5674 0.9843, -10.1609 3.2208 1.3402, -10.2596 0.3242 1.5761, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I31" toField="set_fraction"/>
+<ROUTE fromNode="I31" fromField="value_changed" toNode="K0_27" toField="translation"/>
+<PositionInterpolator DEF="I32" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.7224 5.7014 -0.3403, -9.8403 4.7102 -0.668, -9.9271 3.4153 -0.9095, -9.9848 0.5529 -1.0697, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I32" toField="set_fraction"/>
+<ROUTE fromNode="I32" fromField="value_changed" toNode="K0_28" toField="translation"/>
+<PositionInterpolator DEF="I33" key="0 0.17 0.171 0.206 0.26 0.335 0.47 0.48 1" keyValue="-9.6 -2.6 0, -9.6 -2.6 0, -9.6 6.5 0, -9.39 5.5523 0.1104, -9.1877 4.4176 0.2167, -9.0387 3.017 0.295, -8.9399 0.0844 0.3469, -9.6 -2.6 0, -9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I33" toField="set_fraction"/>
+<ROUTE fromNode="I33" fromField="value_changed" toNode="K0_29" toField="translation"/>
+<PositionInterpolator DEF="I34" key="0 0.1 0.23 0.235 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I34" toField="set_fraction"/>
+<ROUTE fromNode="I34" fromField="value_changed" toNode="Sh1" toField="translation"/>
+<ColorInterpolator DEF="I35" key="0 0.23 0.26 0.48 1" keyValue="0 0 0, 1 1 1, 1 0.8929 0.25, 0.25 0.2232 0.0625, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I35" toField="set_fraction"/>
+<ROUTE fromNode="I35" fromField="value_changed" toNode="Sp1" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I36" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.1592 9.3574 0, -5.9273 9.9607 0, -5.7564 9.8409 0, -5.6431 7.7577 0, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I36" toField="set_fraction"/>
+<ROUTE fromNode="I36" fromField="value_changed" toNode="K1_0" toField="translation"/>
+<PositionInterpolator DEF="I37" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.6816 9.2367 0.258, -6.9527 9.7237 0.5064, -7.1525 9.5182 0.6894, -7.2851 7.3783 0.8108, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I37" toField="set_fraction"/>
+<ROUTE fromNode="I37" fromField="value_changed" toNode="K1_1" toField="translation"/>
+<PositionInterpolator DEF="I38" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.3556 9.2136 -0.5058, -6.3129 9.6785 -0.9928, -6.2814 9.4566 -1.3517, -6.2605 7.3058 -1.5897, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I38" toField="set_fraction"/>
+<ROUTE fromNode="I38" fromField="value_changed" toNode="K1_2" toField="translation"/>
+<PositionInterpolator DEF="I39" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.087 9.0624 0.4082, -5.7856 9.3818 0.8013, -5.5635 9.0526 1.091, -5.4162 6.8307 1.2831, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I39" toField="set_fraction"/>
+<ROUTE fromNode="I39" fromField="value_changed" toNode="K1_3" toField="translation"/>
+<PositionInterpolator DEF="I40" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.9629 9.0085 -0.0996, -7.5049 9.2758 -0.1954, -7.9043 8.9084 -0.2661, -8.1692 6.6611 -0.3129, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I40" toField="set_fraction"/>
+<ROUTE fromNode="I40" fromField="value_changed" toNode="K1_4" toField="translation"/>
+<PositionInterpolator DEF="I41" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.8542 8.9775 -0.3472, -5.3287 9.2151 -0.6815, -4.9414 8.8257 -0.9278, -4.6846 6.5638 -1.0912, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I41" toField="set_fraction"/>
+<ROUTE fromNode="I41" fromField="value_changed" toNode="K1_5" toField="translation"/>
+<PositionInterpolator DEF="I42" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.6033 8.9868 0.7564, -6.7991 9.2334 1.4847, -6.9434 8.8506 2.0214, -7.0391 6.5931 2.3774, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I42" toField="set_fraction"/>
+<ROUTE fromNode="I42" fromField="value_changed" toNode="K1_6" toField="translation"/>
+<PositionInterpolator DEF="I43" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.755 8.8929 -0.6836, -7.0969 9.049 -1.3418, -7.3488 8.5995 -1.8269, -7.5159 6.2978 -2.1486, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I43" toField="set_fraction"/>
+<ROUTE fromNode="I43" fromField="value_changed" toNode="K1_7" toField="translation"/>
+<PositionInterpolator DEF="I44" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.6703 8.8217 0.2665, -4.9676 8.9092 0.5231, -4.4498 8.4093 0.7122, -4.1064 6.0741 0.8376, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I44" toField="set_fraction"/>
+<ROUTE fromNode="I44" fromField="value_changed" toNode="K1_8" toField="translation"/>
+<PositionInterpolator DEF="I45" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.1978 8.7883 0.3293, -7.9659 8.8437 0.6464, -8.532 8.32 0.8801, -8.9074 5.9691 1.035, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I45" toField="set_fraction"/>
+<ROUTE fromNode="I45" fromField="value_changed" toNode="K1_9" toField="translation"/>
+<PositionInterpolator DEF="I46" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.0379 8.7169 -0.7739, -5.6892 8.7034 -1.519, -5.4322 8.1291 -2.0681, -5.2618 5.7445 -2.4323, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I46" toField="set_fraction"/>
+<ROUTE fromNode="I46" fromField="value_changed" toNode="K1_10" toField="translation"/>
+<PositionInterpolator DEF="I47" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.1501 8.6485 0.7966, -5.9096 8.5692 1.5636, -5.7323 7.9464 2.1288, -5.6147 5.5296 2.5037, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I47" toField="set_fraction"/>
+<ROUTE fromNode="I47" fromField="value_changed" toNode="K1_11" toField="translation"/>
+<PositionInterpolator DEF="I48" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.2345 8.6112 -0.4836, -8.038 8.496 -0.9493, -8.6301 7.8467 -1.2924, -9.0228 5.4124 -1.52, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I48" toField="set_fraction"/>
+<ROUTE fromNode="I48" fromField="value_changed" toNode="K1_12" toField="translation"/>
+<PositionInterpolator DEF="I49" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.4719 8.5437 -0.2041, -4.5781 8.3635 -0.4005, -3.9196 7.6662 -0.5453, -3.4828 5.2002 -0.6413, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I49" toField="set_fraction"/>
+<ROUTE fromNode="I49" fromField="value_changed" toNode="K1_13" toField="translation"/>
+<PositionInterpolator DEF="I50" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.8858 8.4763 0.6909, -7.3535 8.2313 1.3563, -7.6982 7.4863 1.8465, -7.9268 4.9885 2.1717, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I50" toField="set_fraction"/>
+<ROUTE fromNode="I50" fromField="value_changed" toNode="K1_14" toField="translation"/>
+<PositionInterpolator DEF="I51" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.5188 8.4173 -0.9168, -6.6332 8.1155 -1.7996, -6.7175 7.3286 -2.4501, -6.7734 4.8031 -2.8815, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I51" toField="set_fraction"/>
+<ROUTE fromNode="I51" fromField="value_changed" toNode="K1_15" toField="translation"/>
+<PositionInterpolator DEF="I52" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.7053 8.3569 0.5855, -5.0364 7.9968 1.1492, -4.5435 7.167 1.5646, -4.2166 4.613 1.8402, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I52" toField="set_fraction"/>
+<ROUTE fromNode="I52" fromField="value_changed" toNode="K1_16" toField="translation"/>
+<PositionInterpolator DEF="I53" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.3829 8.2819 0.0407, -8.3293 7.8496 0.0798, -9.0268 6.9666 0.1086, -9.4893 4.3774 0.1278, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I53" toField="set_fraction"/>
+<ROUTE fromNode="I53" fromField="value_changed" toNode="K1_17" toField="translation"/>
+<PositionInterpolator DEF="I54" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.7366 8.2236 -0.6602, -5.0978 7.7352 -1.2958, -4.6271 6.8108 -1.7643, -4.3149 4.1942 -2.0749, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I54" toField="set_fraction"/>
+<ROUTE fromNode="I54" fromField="value_changed" toNode="K1_18" toField="translation"/>
+<PositionInterpolator DEF="I55" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.4377 8.1915 0.8154, -6.474 7.6721 1.6005, -6.5008 6.725 2.1791, -6.5185 4.0932 2.5628, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I55" toField="set_fraction"/>
+<ROUTE fromNode="I55" fromField="value_changed" toNode="K1_19" toField="translation"/>
+<PositionInterpolator DEF="I56" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.0099 8.073 -0.7308, -7.5971 7.4396 -1.4345, -8.0298 6.4085 -1.9531, -8.3168 3.7209 -2.297, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I56" toField="set_fraction"/>
+<ROUTE fromNode="I56" fromField="value_changed" toNode="K1_20" toField="translation"/>
+<PositionInterpolator DEF="I57" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.6724 8.0952 0.0979, -4.9718 7.4831 0.1922, -4.4555 6.4676 0.2616, -4.1132 3.7905 0.3077, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I57" toField="set_fraction"/>
+<ROUTE fromNode="I57" fromField="value_changed" toNode="K1_21" toField="translation"/>
+<PositionInterpolator DEF="I58" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.0307 8.0046 0.4388, -7.6379 7.3053 0.8613, -8.0854 6.2255 1.1727, -8.3822 3.5058 1.3792, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I58" toField="set_fraction"/>
+<ROUTE fromNode="I58" fromField="value_changed" toNode="K1_22" toField="translation"/>
+<PositionInterpolator DEF="I59" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.2247 7.899 -0.7791, -6.056 7.098 -1.5292, -5.9316 5.9433 -2.082, -5.8492 3.1739 -2.4486, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I59" toField="set_fraction"/>
+<ROUTE fromNode="I59" fromField="value_changed" toNode="K1_23" toField="translation"/>
+<PositionInterpolator DEF="I60" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.0834 7.9271 0.5525, -5.7786 7.1531 1.0844, -5.5539 6.0184 1.4765, -5.405 3.2621 1.7364, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I60" toField="set_fraction"/>
+<ROUTE fromNode="I60" fromField="value_changed" toNode="K1_24" toField="translation"/>
+<PositionInterpolator DEF="I61" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -7.0153 7.8151 -0.1963, -7.6077 6.9335 -0.3853, -8.0442 5.7193 -0.5245, -8.3338 2.9104 -0.6169, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I61" toField="set_fraction"/>
+<ROUTE fromNode="I61" fromField="value_changed" toNode="K1_25" toField="translation"/>
+<PositionInterpolator DEF="I62" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -5.9363 7.8383 -0.2142, -5.4899 6.9788 -0.4205, -5.1609 5.7811 -0.5725, -4.9427 2.9831 -0.6733, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I62" toField="set_fraction"/>
+<ROUTE fromNode="I62" fromField="value_changed" toNode="K1_26" toField="translation"/>
+<PositionInterpolator DEF="I63" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.6022 7.6584 0.4832, -6.797 6.6259 0.9485, -6.9405 5.3005 1.2914, -7.0356 2.4179 1.5188, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I63" toField="set_fraction"/>
+<ROUTE fromNode="I63" fromField="value_changed" toNode="K1_27" toField="translation"/>
+<PositionInterpolator DEF="I64" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.5432 7.5743 -0.3983, -6.6812 6.4607 -0.7817, -6.7828 5.0756 -1.0643, -6.8502 2.1534 -1.2517, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I64" toField="set_fraction"/>
+<ROUTE fromNode="I64" fromField="value_changed" toNode="K1_28" toField="translation"/>
+<PositionInterpolator DEF="I65" key="0 0.23 0.231 0.266 0.32 0.395 0.53 0.54 1" keyValue="-6.4 -2.6 0, -6.4 -2.6 0, -6.4 8.5 0, -6.1904 7.5543 0.1101, -5.9887 6.4215 0.2162, -5.84 5.0223 0.2943, -5.7413 2.0907 0.3462, -6.4 -2.6 0, -6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I65" toField="set_fraction"/>
+<ROUTE fromNode="I65" fromField="value_changed" toNode="K1_29" toField="translation"/>
+<PositionInterpolator DEF="I66" key="0 0.16 0.29 0.295 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I66" toField="set_fraction"/>
+<ROUTE fromNode="I66" fromField="value_changed" toNode="Sh2" toField="translation"/>
+<ColorInterpolator DEF="I67" key="0 0.29 0.32 0.54 1" keyValue="0 0 0, 1 1 1, 0.4643 1 0.25, 0.1161 0.25 0.0625, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I67" toField="set_fraction"/>
+<ROUTE fromNode="I67" fromField="value_changed" toNode="Sp2" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I68" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.9445 11.4127 0, -2.6985 12.0693 0, -2.5173 11.9887 0, -2.397 9.9315 0, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I68" toField="set_fraction"/>
+<ROUTE fromNode="I68" fromField="value_changed" toNode="K2_0" toField="translation"/>
+<PositionInterpolator DEF="I69" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.477 11.2239 0.2538, -3.7438 11.6987 0.4982, -3.9404 11.4841 0.6782, -4.0707 9.3381 0.7977, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I69" toField="set_fraction"/>
+<ROUTE fromNode="I69" fromField="value_changed" toNode="K2_1" toField="translation"/>
+<PositionInterpolator DEF="I70" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.1539 11.2433 -0.5254, -3.1095 11.7368 -1.0314, -3.0768 11.5361 -1.4042, -3.0551 9.3992 -1.6515, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I70" toField="set_fraction"/>
+<ROUTE fromNode="I70" fromField="value_changed" toNode="K2_2" toField="translation"/>
+<PositionInterpolator DEF="I71" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.8368 11.161 0.4738, -2.487 11.5752 0.9299, -2.2293 11.316 1.2661, -2.0584 9.1405 1.489, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I71" toField="set_fraction"/>
+<ROUTE fromNode="I71" fromField="value_changed" toNode="K2_3" toField="translation"/>
+<PositionInterpolator DEF="I72" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.8514 11.0966 -0.1152, -4.4786 11.4488 -0.2262, -4.9408 11.1438 -0.3079, -5.2474 8.938 -0.3621, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I72" toField="set_fraction"/>
+<ROUTE fromNode="I72" fromField="value_changed" toNode="K2_4" toField="translation"/>
+<PositionInterpolator DEF="I73" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.6147 11.0159 -0.3723, -2.0511 11.2903 -0.7308, -1.6358 10.9282 -0.995, -1.3604 8.6843 -1.1702, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I73" toField="set_fraction"/>
+<ROUTE fromNode="I73" fromField="value_changed" toNode="K2_5" toField="translation"/>
+<PositionInterpolator DEF="I74" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.4116 11.0087 0.7871, -3.6153 11.2763 1.545, -3.7655 10.909 2.1035, -3.865 8.6618 2.4739, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I74" toField="set_fraction"/>
+<ROUTE fromNode="I74" fromField="value_changed" toNode="K2_6" toField="translation"/>
+<PositionInterpolator DEF="I75" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.605 10.9554 -0.7797, -3.9949 11.1717 -1.5305, -4.2822 10.7666 -2.0838, -4.4728 8.4943 -2.4507, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I75" toField="set_fraction"/>
+<ROUTE fromNode="I75" fromField="value_changed" toNode="K2_7" toField="translation"/>
+<PositionInterpolator DEF="I76" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.4375 10.8385 0.2785, -1.7033 10.9421 0.5466, -1.1623 10.4541 0.7442, -0.8035 8.1267 0.8752, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I76" toField="set_fraction"/>
+<ROUTE fromNode="I76" fromField="value_changed" toNode="K2_8" toField="translation"/>
+<PositionInterpolator DEF="I77" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -4.0141 10.7953 0.3361, -4.798 10.8573 0.6596, -5.3757 10.3386 0.8981, -5.7588 7.991 1.0562, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I77" toField="set_fraction"/>
+<ROUTE fromNode="I77" fromField="value_changed" toNode="K2_9" toField="translation"/>
+<PositionInterpolator DEF="I78" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.8763 10.6884 -0.6918, -2.5645 10.6475 -1.358, -2.3348 10.053 -1.8489, -2.1825 7.655 -2.1744, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I78" toField="set_fraction"/>
+<ROUTE fromNode="I78" fromField="value_changed" toNode="K2_10" toField="translation"/>
+<PositionInterpolator DEF="I79" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.9219 10.6712 0.8867, -2.6541 10.6137 1.7406, -2.4567 10.007 2.3697, -2.3258 7.6009 2.787, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I79" toField="set_fraction"/>
+<ROUTE fromNode="I79" fromField="value_changed" toNode="K2_11" toField="translation"/>
+<PositionInterpolator DEF="I80" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -4.0041 10.6053 -0.466, -4.7784 10.4844 -0.9147, -5.3489 9.8308 -1.2453, -5.7273 7.3937 -1.4646, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I80" toField="set_fraction"/>
+<ROUTE fromNode="I80" fromField="value_changed" toNode="K2_12" toField="translation"/>
+<PositionInterpolator DEF="I81" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.2027 10.5508 -0.2193, -1.2425 10.3774 -0.4304, -0.5348 9.6853 -0.5859, -0.0655 7.2225 -0.6891, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I81" toField="set_fraction"/>
+<ROUTE fromNode="I81" fromField="value_changed" toNode="K2_13" toField="translation"/>
+<PositionInterpolator DEF="I82" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.7661 10.481 0.8052, -4.3112 10.2404 1.5805, -4.7129 9.4987 2.1519, -4.9792 7.0032 2.5308, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I82" toField="set_fraction"/>
+<ROUTE fromNode="I82" fromField="value_changed" toNode="K2_14" toField="translation"/>
+<PositionInterpolator DEF="I83" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.3098 10.4197 -0.8473, -3.4155 10.1201 -1.6632, -3.4934 9.3348 -2.2644, -3.5451 6.8104 -2.6631, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I83" toField="set_fraction"/>
+<ROUTE fromNode="I83" fromField="value_changed" toNode="K2_15" toField="translation"/>
+<PositionInterpolator DEF="I84" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.531 10.3602 0.5639, -1.8868 10.0034 1.1068, -1.4121 9.176 1.5069, -1.0972 6.6236 1.7722, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I84" toField="set_fraction"/>
+<ROUTE fromNode="I84" fromField="value_changed" toNode="K2_16" toField="translation"/>
+<PositionInterpolator DEF="I85" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -4.1337 10.2902 0.0386, -5.0328 9.8659 0.0758, -5.6953 8.9889 0.1032, -6.1347 6.4035 0.1214, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I85" toField="set_fraction"/>
+<ROUTE fromNode="I85" fromField="value_changed" toNode="K2_17" toField="translation"/>
+<PositionInterpolator DEF="I86" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.6545 10.2635 -0.5429, -2.1291 9.8135 -1.0657, -1.742 8.9174 -1.4509, -1.4853 6.3195 -1.7063, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I86" toField="set_fraction"/>
+<ROUTE fromNode="I86" fromField="value_changed" toNode="K2_18" toField="translation"/>
+<PositionInterpolator DEF="I87" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.2396 10.1788 0.8554, -3.2776 9.6474 1.6791, -3.3057 8.6913 2.2861, -3.3243 6.0535 2.6887, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I87" toField="set_fraction"/>
+<ROUTE fromNode="I87" fromField="value_changed" toNode="K2_19" toField="translation"/>
+<PositionInterpolator DEF="I88" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.6928 10.145 -0.5905, -4.1673 9.581 -1.1591, -4.5169 8.6009 -1.5781, -4.7488 5.9473 -1.856, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I88" toField="set_fraction"/>
+<ROUTE fromNode="I88" fromField="value_changed" toNode="K2_20" toField="translation"/>
+<PositionInterpolator DEF="I89" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.4726 10.0953 0.0979, -1.7722 9.4833 0.1921, -1.2561 8.4679 0.2615, -0.9138 5.7909 0.3076, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I89" toField="set_fraction"/>
+<ROUTE fromNode="I89" fromField="value_changed" toNode="K2_21" toField="translation"/>
+<PositionInterpolator DEF="I90" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.7689 10.048 0.3958, -4.3167 9.3905 0.777, -4.7204 8.3416 1.0579, -4.9881 5.6423 1.2441, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I90" toField="set_fraction"/>
+<ROUTE fromNode="I90" fromField="value_changed" toNode="K2_22" toField="translation"/>
+<PositionInterpolator DEF="I91" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.0243 9.8974 -0.7812, -2.855 9.095 -1.5335, -2.7303 7.9392 -2.0878, -2.6476 5.1691 -2.4554, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I91" toField="set_fraction"/>
+<ROUTE fromNode="I91" fromField="value_changed" toNode="K2_23" toField="translation"/>
+<PositionInterpolator DEF="I92" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.8855 9.9305 0.5488, -2.5827 9.1599 1.0772, -2.3596 8.0276 1.4666, -2.2116 5.273 1.7249, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I92" toField="set_fraction"/>
+<ROUTE fromNode="I92" fromField="value_changed" toNode="K2_24" toField="translation"/>
+<PositionInterpolator DEF="I93" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.7755 9.856 -0.1836, -4.3297 9.0137 -0.3604, -4.7381 7.8285 -0.4907, -5.0089 5.0389 -0.5771, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I93" toField="set_fraction"/>
+<ROUTE fromNode="I93" fromField="value_changed" toNode="K2_25" toField="translation"/>
+<PositionInterpolator DEF="I94" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.6868 9.773 -0.2371, -2.1925 8.8508 -0.4655, -1.8284 7.6068 -0.6337, -1.5868 4.7781 -0.7453, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I94" toField="set_fraction"/>
+<ROUTE fromNode="I94" fromField="value_changed" toNode="K2_26" toField="translation"/>
+<PositionInterpolator DEF="I95" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.4127 9.6175 0.5083, -3.6175 8.5455 0.9977, -3.7685 7.1911 1.3584, -3.8686 4.2892 1.5976, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I95" toField="set_fraction"/>
+<ROUTE fromNode="I95" fromField="value_changed" toNode="K2_27" toField="translation"/>
+<PositionInterpolator DEF="I96" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -3.3188 9.7232 -0.3304, -3.4333 8.7529 -0.6485, -3.5176 7.4735 -0.883, -3.5735 4.6214 -1.0385, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I96" toField="set_fraction"/>
+<ROUTE fromNode="I96" fromField="value_changed" toNode="K2_28" toField="translation"/>
+<PositionInterpolator DEF="I97" key="0 0.29 0.291 0.326 0.38 0.455 0.59 0.6 1" keyValue="-3.2 -2.6 0, -3.2 -2.6 0, -3.2 10.5 0, -2.9972 9.5833 0.1066, -2.802 8.4784 0.2092, -2.6581 7.0997 0.2848, -2.5627 4.1817 0.335, -3.2 -2.6 0, -3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I97" toField="set_fraction"/>
+<ROUTE fromNode="I97" fromField="value_changed" toNode="K2_29" toField="translation"/>
+<PositionInterpolator DEF="I98" key="0 0.22 0.35 0.355 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I98" toField="set_fraction"/>
+<ROUTE fromNode="I98" fromField="value_changed" toNode="Sh3" toField="translation"/>
+<ColorInterpolator DEF="I99" key="0 0.35 0.38 0.6 1" keyValue="0 0 0, 1 1 1, 0.25 1 0.6786, 0.0625 0.25 0.1696, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I99" toField="set_fraction"/>
+<ROUTE fromNode="I99" fromField="value_changed" toNode="Sp3" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I100" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.2353 7.3365 0, 0.4618 7.9196 0, 0.6288 7.7849 0, 0.7395 5.6919 0, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I100" toField="set_fraction"/>
+<ROUTE fromNode="I100" fromField="value_changed" toNode="K3_0" toField="translation"/>
+<PositionInterpolator DEF="I101" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.3213 7.3479 0.2943, -0.6307 7.9421 0.5778, -0.8587 7.8155 0.7866, -1.0099 5.7279 0.9252, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I101" toField="set_fraction"/>
+<ROUTE fromNode="I101" fromField="value_changed" toNode="K3_1" toField="translation"/>
+<PositionInterpolator DEF="I102" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.0476 7.2683 -0.5419, 0.0934 7.7859 -1.0638, 0.1271 7.6029 -1.4483, 0.1495 5.4778 -1.7034, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I102" toField="set_fraction"/>
+<ROUTE fromNode="I102" fromField="value_changed" toNode="K3_2" toField="translation"/>
+<PositionInterpolator DEF="I103" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.3887 7.211 0.507, 0.763 7.6734 0.9952, 1.0388 7.4497 1.3549, 1.2217 5.2976 1.5935, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I103" toField="set_fraction"/>
+<ROUTE fromNode="I103" fromField="value_changed" toNode="K3_3" toField="translation"/>
+<PositionInterpolator DEF="I104" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.6001 7.0455 -0.1062, -1.178 7.3486 -0.2084, -1.6038 7.0074 -0.2837, -1.8862 4.7775 -0.3336, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I104" toField="set_fraction"/>
+<ROUTE fromNode="I104" fromField="value_changed" toNode="K3_4" toField="translation"/>
+<PositionInterpolator DEF="I105" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.5788 7.0096 -0.3682, 1.1362 7.278 -0.7228, 1.5469 6.9114 -0.984, 1.8193 4.6646 -1.1573, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I105" toField="set_fraction"/>
+<ROUTE fromNode="I105" fromField="value_changed" toNode="K3_5" toField="translation"/>
+<PositionInterpolator DEF="I106" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.1867 6.9428 0.6945, -0.3665 7.1468 1.3632, -0.4989 6.7328 1.856, -0.5868 4.4545 2.1828, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I106" toField="set_fraction"/>
+<ROUTE fromNode="I106" fromField="value_changed" toNode="K3_6" toField="translation"/>
+<PositionInterpolator DEF="I107" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.3991 6.9481 -0.7685, -0.7834 7.1573 -1.5084, -1.0666 6.7471 -2.0537, -1.2544 4.4713 -2.4153, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I107" toField="set_fraction"/>
+<ROUTE fromNode="I107" fromField="value_changed" toNode="K3_7" toField="translation"/>
+<PositionInterpolator DEF="I108" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.8615 6.8892 0.3146, 1.6911 7.0416 0.6176, 2.3024 6.5895 0.8408, 2.7078 4.2861 0.9889, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I108" toField="set_fraction"/>
+<ROUTE fromNode="I108" fromField="value_changed" toNode="K3_8" toField="translation"/>
+<PositionInterpolator DEF="I109" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.7074 6.7498 0.292, -1.3885 6.768 0.5731, -1.8904 6.217 0.7803, -2.2233 3.8479 0.9177, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I109" toField="set_fraction"/>
+<ROUTE fromNode="I109" fromField="value_changed" toNode="K3_9" toField="translation"/>
+<PositionInterpolator DEF="I110" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.335 6.6968 -0.716, 0.6577 6.664 -1.4054, 0.8954 6.0754 -1.9134, 1.0531 3.6814 -2.2503, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I110" toField="set_fraction"/>
+<ROUTE fromNode="I110" fromField="value_changed" toNode="K3_10" toField="translation"/>
+<PositionInterpolator DEF="I111" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.2451 6.6447 0.7814, 0.4811 6.5617 1.5337, 0.655 5.9361 2.0882, 0.7703 3.5176 2.4558, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I111" toField="set_fraction"/>
+<ROUTE fromNode="I111" fromField="value_changed" toNode="K3_11" toField="translation"/>
+<PositionInterpolator DEF="I112" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.7187 6.5886 -0.4165, -1.4108 6.4516 -0.8176, -1.9208 5.7862 -1.1131, -2.259 3.3413 -1.3091, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I112" toField="set_fraction"/>
+<ROUTE fromNode="I112" fromField="value_changed" toNode="K3_12" toField="translation"/>
+<PositionInterpolator DEF="I113" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.8778 6.5385 -0.193, 1.7231 6.3533 -0.3788, 2.346 5.6524 -0.5158, 2.7591 3.1839 -0.6066, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I113" toField="set_fraction"/>
+<ROUTE fromNode="I113" fromField="value_changed" toNode="K3_13" toField="translation"/>
+<PositionInterpolator DEF="I114" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.5337 6.4791 0.7592, -1.0476 6.2368 1.4902, -1.4264 5.4937 2.0289, -1.6775 2.9973 2.3861, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I114" toField="set_fraction"/>
+<ROUTE fromNode="I114" fromField="value_changed" toNode="K3_14" toField="translation"/>
+<PositionInterpolator DEF="I115" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.1091 6.4198 -0.8421, -0.2142 6.1204 -1.6529, -0.2916 5.3353 -2.2504, -0.343 2.811 -2.6467, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I115" toField="set_fraction"/>
+<ROUTE fromNode="I115" fromField="value_changed" toNode="K3_15" toField="translation"/>
+<PositionInterpolator DEF="I116" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.5988 6.3695 0.5047, 1.1754 6.0215 0.9906, 1.6002 5.2007 1.3487, 1.882 2.6526 1.5861, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I116" toField="set_fraction"/>
+<ROUTE fromNode="I116" fromField="value_changed" toNode="K3_16" toField="translation"/>
+<PositionInterpolator DEF="I117" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.8742 6.3003 0.0362, -1.716 5.8857 0.071, -2.3363 5.0158 0.0966, -2.7477 2.4352 0.1136, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I117" toField="set_fraction"/>
+<ROUTE fromNode="I117" fromField="value_changed" toNode="K3_17" toField="translation"/>
+<PositionInterpolator DEF="I118" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.6033 6.2439 -0.6004, 1.1843 5.7751 -1.1785, 1.6124 4.8652 -1.6046, 1.8963 2.258 -1.8871, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I118" toField="set_fraction"/>
+<ROUTE fromNode="I118" fromField="value_changed" toNode="K3_18" toField="translation"/>
+<PositionInterpolator DEF="I119" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.0407 6.1713 0.8796, -0.0798 5.6325 1.7265, -0.1087 4.671 2.3506, -0.1278 2.0297 2.7645, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I119" toField="set_fraction"/>
+<ROUTE fromNode="I119" fromField="value_changed" toNode="K3_19" toField="translation"/>
+<PositionInterpolator DEF="I120" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.606 6.0754 -0.7261, -1.1894 5.4444 -1.4253, -1.6194 4.4149 -1.9406, -1.9045 1.7285 -2.2823, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I120" toField="set_fraction"/>
+<ROUTE fromNode="I120" fromField="value_changed" toNode="K3_20" toField="translation"/>
+<PositionInterpolator DEF="I121" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.8512 6.0352 0.1145, 1.6709 5.3654 0.2248, 2.2749 4.3073 0.3061, 2.6755 1.602 0.36, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I121" toField="set_fraction"/>
+<ROUTE fromNode="I121" fromField="value_changed" toNode="K3_21" toField="translation"/>
+<PositionInterpolator DEF="I122" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.6474 5.9928 0.4505, -1.2708 5.2822 0.8842, -1.7302 4.1941 1.2038, -2.0348 1.4688 1.4158, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I122" toField="set_fraction"/>
+<ROUTE fromNode="I122" fromField="value_changed" toNode="K3_22" toField="translation"/>
+<PositionInterpolator DEF="I123" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.1692 5.9181 -0.7519, 0.332 5.1355 -1.476, 0.4521 3.9944 -2.0095, 0.5317 1.234 -2.3634, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I123" toField="set_fraction"/>
+<ROUTE fromNode="I123" fromField="value_changed" toNode="K3_23" toField="translation"/>
+<PositionInterpolator DEF="I124" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.3654 5.8468 0.6376, 0.7172 4.9955 1.2515, 0.9764 3.8038 1.704, 1.1484 1.0098 2.004, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I124" toField="set_fraction"/>
+<ROUTE fromNode="I124" fromField="value_changed" toNode="K3_24" toField="translation"/>
+<PositionInterpolator DEF="I125" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.5437 5.8888 -0.1734, -1.0672 5.078 -0.3405, -1.453 3.9161 -0.4635, -1.7088 1.1419 -0.5451, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I125" toField="set_fraction"/>
+<ROUTE fromNode="I125" fromField="value_changed" toNode="K3_25" toField="translation"/>
+<PositionInterpolator DEF="I126" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.5849 5.6787 -0.2703, 1.1482 4.6657 -0.5305, 1.5632 3.3547 -0.7223, 1.8385 0.4817 -0.8494, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I126" toField="set_fraction"/>
+<ROUTE fromNode="I126" fromField="value_changed" toNode="K3_26" toField="translation"/>
+<PositionInterpolator DEF="I127" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.208 5.6359 0.497, -0.4083 4.5817 0.9756, -0.5559 3.2403 1.3282, -0.6537 0.3471 1.5621, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I127" toField="set_fraction"/>
+<ROUTE fromNode="I127" fromField="value_changed" toNode="K3_27" toField="translation"/>
+<PositionInterpolator DEF="I128" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, -0.1472 5.5504 -0.4092, -0.2889 4.4137 -0.8031, -0.3933 3.0117 -1.0935, -0.4626 0.0782 -1.286, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I128" toField="set_fraction"/>
+<ROUTE fromNode="I128" fromField="value_changed" toNode="K3_28" toField="translation"/>
+<PositionInterpolator DEF="I129" key="0 0.35 0.351 0.386 0.44 0.515 0.65 0.66 1" keyValue="0 -2.6 0, 0 -2.6 0, 0 6.5 0, 0.2219 5.5018 0.1166, 0.4355 4.3184 0.2289, 0.593 2.8818 0.3117, 0.6974 -0.0745 0.3665, 0 -2.6 0, 0 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I129" toField="set_fraction"/>
+<ROUTE fromNode="I129" fromField="value_changed" toNode="K3_29" toField="translation"/>
+<PositionInterpolator DEF="I130" key="0 0.28 0.41 0.415 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I130" toField="set_fraction"/>
+<ROUTE fromNode="I130" fromField="value_changed" toNode="Sh4" toField="translation"/>
+<ColorInterpolator DEF="I131" key="0 0.41 0.44 0.66 1" keyValue="0 0 0, 1 1 1, 0.25 0.6786 1, 0.0625 0.1696 0.25, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I131" toField="set_fraction"/>
+<ROUTE fromNode="I131" fromField="value_changed" toNode="Sp4" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I132" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.4256 9.2997 0, 3.6427 9.8476 0, 3.8028 9.6868 0, 3.9089 7.5765 0, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I132" toField="set_fraction"/>
+<ROUTE fromNode="I132" fromField="value_changed" toNode="K4_0" toField="translation"/>
+<PositionInterpolator DEF="I133" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.9163 9.2424 0.2599, 2.6432 9.7351 0.5101, 2.4419 9.5337 0.6945, 2.3085 7.3965 0.8167, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I133" toField="set_fraction"/>
+<ROUTE fromNode="I133" fromField="value_changed" toNode="K4_1" toField="translation"/>
+<PositionInterpolator DEF="I134" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.2392 9.1241 -0.4466, 3.2769 9.5027 -0.8767, 3.3048 9.2173 -1.1936, 3.3232 7.0244 -1.4038, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I134" toField="set_fraction"/>
+<ROUTE fromNode="I134" fromField="value_changed" toNode="K4_2" toField="translation"/>
+<PositionInterpolator DEF="I135" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.567 9.1684 0.4787, 3.9204 9.5898 0.9396, 4.1808 9.3358 1.2792, 4.3535 7.1638 1.5045, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I135" toField="set_fraction"/>
+<ROUTE fromNode="I135" fromField="value_changed" toNode="K4_3" toField="translation"/>
+<PositionInterpolator DEF="I136" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.6366 9.0089 -0.0996, 2.0942 9.2767 -0.1956, 1.6945 8.9096 -0.2663, 1.4294 6.6625 -0.3132, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I136" toField="set_fraction"/>
+<ROUTE fromNode="I136" fromField="value_changed" toNode="K4_4" toField="translation"/>
+<PositionInterpolator DEF="I137" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.7239 8.9563 -0.3333, 4.2283 9.1734 -0.6542, 4.6001 8.769 -0.8906, 4.8466 6.4971 -1.0474, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I137" toField="set_fraction"/>
+<ROUTE fromNode="I137" fromField="value_changed" toNode="K4_5" toField="translation"/>
+<PositionInterpolator DEF="I138" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.0211 8.9222 0.6656, 2.8488 9.1065 1.3066, 2.7218 8.6778 1.7789, 2.6376 6.3899 2.0921, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I138" toField="set_fraction"/>
+<ROUTE fromNode="I138" fromField="value_changed" toNode="K4_6" toField="translation"/>
+<PositionInterpolator DEF="I139" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.8706 8.8608 -0.6343, 2.5534 8.986 -1.245, 2.3196 8.5138 -1.6951, 2.1646 6.197 -1.9936, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I139" toField="set_fraction"/>
+<ROUTE fromNode="I139" fromField="value_changed" toNode="K4_7" toField="translation"/>
+<PositionInterpolator DEF="I140" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.935 8.8244 0.2684, 4.6428 8.9146 0.5269, 5.1644 8.4165 0.7174, 5.5103 6.0826 0.8437, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I140" toField="set_fraction"/>
+<ROUTE fromNode="I140" fromField="value_changed" toNode="K4_8" toField="translation"/>
+<PositionInterpolator DEF="I141" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.5131 8.741 0.2835, 1.8517 8.7509 0.5566, 1.3643 8.1937 0.7578, 1.041 5.8205 0.8912, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I141" toField="set_fraction"/>
+<ROUTE fromNode="I141" fromField="value_changed" toNode="K4_9" toField="translation"/>
+<PositionInterpolator DEF="I142" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.5178 8.684 -0.6792, 3.8239 8.6389 -1.3332, 4.0494 8.0412 -1.8151, 4.199 5.6412 -2.1348, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I142" toField="set_fraction"/>
+<ROUTE fromNode="I142" fromField="value_changed" toNode="K4_10" toField="translation"/>
+<PositionInterpolator DEF="I143" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.4394 8.6401 0.7633, 3.6699 8.5528 1.4982, 3.8398 7.924 2.0398, 3.9525 5.5033 2.3989, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I143" toField="set_fraction"/>
+<ROUTE fromNode="I143" fromField="value_changed" toNode="K4_11" toField="translation"/>
+<PositionInterpolator DEF="I144" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.5085 8.5833 -0.4007, 1.8426 8.4412 -0.7866, 1.3519 7.772 -1.071, 1.0265 5.3246 -1.2596, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I144" toField="set_fraction"/>
+<ROUTE fromNode="I144" fromField="value_changed" toNode="K4_12" toField="translation"/>
+<PositionInterpolator DEF="I145" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 4.0493 8.5356 -0.1867, 4.8671 8.3476 -0.3665, 5.4698 7.6446 -0.499, 5.8694 5.1747 -0.5869, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I145" toField="set_fraction"/>
+<ROUTE fromNode="I145" fromField="value_changed" toNode="K4_13" toField="translation"/>
+<PositionInterpolator DEF="I146" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.7446 8.4746 0.6477, 2.3062 8.2278 1.2714, 1.983 7.4816 1.731, 1.7688 4.983 2.0358, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I146" toField="set_fraction"/>
+<ROUTE fromNode="I146" fromField="value_changed" toNode="K4_14" toField="translation"/>
+<PositionInterpolator DEF="I147" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.0719 8.4149 -0.9887, 2.9485 8.1107 -1.9407, 2.8576 7.3221 -2.6422, 2.7973 4.7955 -3.1075, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I147" toField="set_fraction"/>
+<ROUTE fromNode="I147" fromField="value_changed" toNode="K4_15" toField="translation"/>
+<PositionInterpolator DEF="I148" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.911 8.3547 0.5993, 4.5957 7.9926 1.1763, 5.1002 7.1612 1.6015, 5.4348 4.6063 1.8835, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I148" toField="set_fraction"/>
+<ROUTE fromNode="I148" fromField="value_changed" toNode="K4_16" toField="translation"/>
+<PositionInterpolator DEF="I149" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.3902 8.3112 0.0335, 1.6105 7.9071 0.0657, 1.0359 7.0449 0.0895, 0.6548 4.4694 0.1053, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I149" toField="set_fraction"/>
+<ROUTE fromNode="I149" fromField="value_changed" toNode="K4_17" toField="translation"/>
+<PositionInterpolator DEF="I150" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.7838 8.2505 -0.581, 4.346 7.788 -1.1405, 4.7603 6.8828 -1.5527, 5.035 4.2788 -1.8261, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I150" toField="set_fraction"/>
+<ROUTE fromNode="I150" fromField="value_changed" toNode="K4_18" toField="translation"/>
+<PositionInterpolator DEF="I151" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.1617 8.1871 0.8291, 3.1248 7.6636 1.6274, 3.0976 6.7134 2.2157, 3.0795 4.0796 2.6059, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I151" toField="set_fraction"/>
+<ROUTE fromNode="I151" fromField="value_changed" toNode="K4_19" toField="translation"/>
+<PositionInterpolator DEF="I152" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.6789 8.1277 -0.6244, 2.1772 7.5469 -1.2256, 1.8075 6.5544 -1.6687, 1.5623 3.8926 -1.9625, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I152" toField="set_fraction"/>
+<ROUTE fromNode="I152" fromField="value_changed" toNode="K4_20" toField="translation"/>
+<PositionInterpolator DEF="I153" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.9286 8.0947 0.098, 4.6302 7.4821 0.1924, 5.1472 6.4663 0.262, 5.4901 3.789 0.3081, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I153" toField="set_fraction"/>
+<ROUTE fromNode="I153" fromField="value_changed" toNode="K4_21" toField="translation"/>
+<PositionInterpolator DEF="I154" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.4953 7.9525 0.4903, 1.8167 7.203 0.9625, 1.3166 6.0863 1.3104, 0.985 3.3421 1.5412, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I154" toField="set_fraction"/>
+<ROUTE fromNode="I154" fromField="value_changed" toNode="K4_22" toField="translation"/>
+<PositionInterpolator DEF="I155" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.3856 7.8666 -0.8249, 3.5643 7.0345 -1.6193, 3.696 5.8569 -2.2046, 3.7833 3.0722 -2.5928, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I155" toField="set_fraction"/>
+<ROUTE fromNode="I155" fromField="value_changed" toNode="K4_23" toField="translation"/>
+<PositionInterpolator DEF="I156" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.5458 7.879 0.6035, 3.8788 7.0587 1.1845, 4.1241 5.8898 1.6127, 4.2869 3.111 1.8967, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I156" toField="set_fraction"/>
+<ROUTE fromNode="I156" fromField="value_changed" toNode="K4_24" toField="translation"/>
+<PositionInterpolator DEF="I157" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 2.5856 7.816 -0.196, 1.994 6.9352 -0.3847, 1.558 5.7216 -0.5238, 1.2689 2.9132 -0.6161, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I157" toField="set_fraction"/>
+<ROUTE fromNode="I157" fromField="value_changed" toNode="K4_25" toField="translation"/>
+<PositionInterpolator DEF="I158" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.6702 7.8296 -0.2173, 4.123 6.9618 -0.4265, 4.4567 5.7579 -0.5806, 4.678 2.9559 -0.6829, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I158" toField="set_fraction"/>
+<ROUTE fromNode="I158" fromField="value_changed" toNode="K4_26" toField="translation"/>
+<PositionInterpolator DEF="I159" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.027 7.7725 0.4134, 2.8604 6.8498 0.8115, 2.7376 5.6054 1.1048, 2.6562 2.7765 1.2994, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I159" toField="set_fraction"/>
+<ROUTE fromNode="I159" fromField="value_changed" toNode="K4_27" toField="translation"/>
+<PositionInterpolator DEF="I160" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.0718 7.6661 -0.3564, 2.9484 6.641 -0.6996, 2.8574 5.3211 -0.9525, 2.7971 2.4421 -1.1202, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I160" toField="set_fraction"/>
+<ROUTE fromNode="I160" fromField="value_changed" toNode="K4_28" toField="translation"/>
+<PositionInterpolator DEF="I161" key="0 0.41 0.411 0.446 0.5 0.575 0.71 0.72 1" keyValue="3.2 -2.6 0, 3.2 -2.6 0, 3.2 8.5 0, 3.3927 7.6264 0.1013, 3.5782 6.563 0.1988, 3.7149 5.2149 0.2706, 3.8055 2.3172 0.3183, 3.2 -2.6 0, 3.2 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I161" toField="set_fraction"/>
+<ROUTE fromNode="I161" fromField="value_changed" toNode="K4_29" toField="translation"/>
+<PositionInterpolator DEF="I162" key="0 0.34 0.47 0.475 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I162" toField="set_fraction"/>
+<ROUTE fromNode="I162" fromField="value_changed" toNode="Sh5" toField="translation"/>
+<ColorInterpolator DEF="I163" key="0 0.47 0.5 0.72 1" keyValue="0 0 0, 1 1 1, 0.4643 0.25 1, 0.1161 0.0625 0.25, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I163" toField="set_fraction"/>
+<ROUTE fromNode="I163" fromField="value_changed" toNode="Sp5" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I164" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.6526 11.4018 0, 6.8958 12.0479 0, 7.075 11.9595 0, 7.1939 9.8973 0, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I164" toField="set_fraction"/>
+<ROUTE fromNode="I164" fromField="value_changed" toNode="K5_0" toField="translation"/>
+<PositionInterpolator DEF="I165" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.1348 11.1907 0.2429, 5.8795 11.6336 0.4769, 5.6913 11.3955 0.6492, 5.5665 9.2339 0.7636, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I165" toField="set_fraction"/>
+<ROUTE fromNode="I165" fromField="value_changed" toNode="K5_1" toField="translation"/>
+<PositionInterpolator DEF="I166" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.4383 11.1078 -0.4359, 6.4751 11.4709 -0.8557, 6.5022 11.174 -1.165, 6.5202 8.9734 -1.3701, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I166" toField="set_fraction"/>
+<ROUTE fromNode="I166" fromField="value_changed" toNode="K5_2" toField="translation"/>
+<PositionInterpolator DEF="I167" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.7969 11.2271 0.5177, 7.1791 11.705 1.0162, 7.4607 11.4928 1.3835, 7.6475 9.3483 1.6272, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I167" toField="set_fraction"/>
+<ROUTE fromNode="I167" fromField="value_changed" toNode="K5_3" toField="translation"/>
+<PositionInterpolator DEF="I168" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.7574 11.0878 -0.1137, 5.1386 11.4316 -0.2231, 4.6826 11.1205 -0.3038, 4.3803 8.9105 -0.3573, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I168" toField="set_fraction"/>
+<ROUTE fromNode="I168" fromField="value_changed" toNode="K5_4" toField="translation"/>
+<PositionInterpolator DEF="I169" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.9364 10.9684 -0.3412, 7.4529 11.1973 -0.6698, 7.8335 10.8014 -0.9119, 8.086 8.5353 -1.0725, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I169" toField="set_fraction"/>
+<ROUTE fromNode="I169" fromField="value_changed" toNode="K5_5" toField="translation"/>
+<PositionInterpolator DEF="I170" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.2038 10.968 0.73, 6.0148 11.1964 1.4329, 5.8756 10.8003 1.9509, 5.7832 8.534 2.2944, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I170" toField="set_fraction"/>
+<ROUTE fromNode="I170" fromField="value_changed" toNode="K5_6" toField="translation"/>
+<PositionInterpolator DEF="I171" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.0836 10.8445 -0.6091, 5.779 10.9539 -1.1957, 5.5545 10.4701 -1.6279, 5.4057 8.1456 -1.9145, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I171" toField="set_fraction"/>
+<ROUTE fromNode="I171" fromField="value_changed" toNode="K5_7" toField="translation"/>
+<PositionInterpolator DEF="I172" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 7.1736 10.8441 0.2825, 7.9184 10.9532 0.5545, 8.4673 10.4692 0.755, 8.8313 8.1445 0.8879, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I172" toField="set_fraction"/>
+<ROUTE fromNode="I172" fromField="value_changed" toNode="K5_8" toField="translation"/>
+<PositionInterpolator DEF="I173" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.5205 10.8232 0.363, 4.6737 10.9121 0.7126, 4.0496 10.4131 0.9702, 3.6357 8.0786 1.1411, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I173" toField="set_fraction"/>
+<ROUTE fromNode="I173" fromField="value_changed" toNode="K5_9" toField="translation"/>
+<PositionInterpolator DEF="I174" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.8022 10.7466 -0.8596, 7.1895 10.7618 -1.6872, 7.475 10.2086 -2.2972, 7.6642 7.838 -2.7016, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I174" toField="set_fraction"/>
+<ROUTE fromNode="I174" fromField="value_changed" toNode="K5_10" toField="translation"/>
+<PositionInterpolator DEF="I175" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.6778 10.6709 0.8855, 6.9452 10.6131 1.7382, 7.1423 10.0062 2.3666, 7.273 7.5999 2.7833, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I175" toField="set_fraction"/>
+<ROUTE fromNode="I175" fromField="value_changed" toNode="K5_11" toField="translation"/>
+<PositionInterpolator DEF="I176" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.6755 10.5897 -0.4198, 4.978 10.4538 -0.8241, 4.4639 9.7892 -1.122, 4.123 7.3448 -1.3196, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I176" toField="set_fraction"/>
+<ROUTE fromNode="I176" fromField="value_changed" toNode="K5_12" toField="translation"/>
+<PositionInterpolator DEF="I177" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 7.25 10.5356 -0.1869, 8.0686 10.3477 -0.3668, 8.6717 9.6448 -0.4994, 9.0717 7.1749 -0.5874, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I177" toField="set_fraction"/>
+<ROUTE fromNode="I177" fromField="value_changed" toNode="K5_13" toField="translation"/>
+<PositionInterpolator DEF="I178" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.925 10.4757 0.6757, 5.4675 10.2301 1.3263, 5.1305 9.4846 1.8058, 4.9069 6.9866 2.1238, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I178" toField="set_fraction"/>
+<ROUTE fromNode="I178" fromField="value_changed" toNode="K5_14" toField="translation"/>
+<PositionInterpolator DEF="I179" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.2751 10.4157 -0.9641, 6.1548 10.1124 -1.8925, 6.0661 9.3243 -2.5766, 6.0073 6.7981 -3.0303, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I179" toField="set_fraction"/>
+<ROUTE fromNode="I179" fromField="value_changed" toNode="K5_15" toField="translation"/>
+<PositionInterpolator DEF="I180" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 7.096 10.3567 0.5866, 7.7663 9.9964 1.1515, 8.2601 9.1665 1.5677, 8.5877 6.6125 1.8438, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I180" toField="set_fraction"/>
+<ROUTE fromNode="I180" fromField="value_changed" toNode="K5_16" toField="translation"/>
+<PositionInterpolator DEF="I181" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.44 10.2857 0.0397, 4.5156 9.8572 0.0779, 3.8344 8.977 0.1061, 3.3826 6.3895 0.1248, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I181" toField="set_fraction"/>
+<ROUTE fromNode="I181" fromField="value_changed" toNode="K5_17" toField="translation"/>
+<PositionInterpolator DEF="I182" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.9967 10.2461 -0.5938, 7.5713 9.7795 -1.1657, 7.9948 8.8711 -1.587, 8.2756 6.2651 -1.8665, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I182" toField="set_fraction"/>
+<ROUTE fromNode="I182" fromField="value_changed" toNode="K5_18" toField="translation"/>
+<PositionInterpolator DEF="I183" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.363 10.1962 0.8004, 6.3274 9.6814 1.5712, 6.3011 8.7375 2.1392, 6.2837 6.108 2.5158, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I183" toField="set_fraction"/>
+<ROUTE fromNode="I183" fromField="value_changed" toNode="K5_19" toField="translation"/>
+<PositionInterpolator DEF="I184" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.8145 10.088 -0.7017, 5.2506 9.469 -1.3773, 4.8351 8.4484 -1.8752, 4.5596 5.7679 -2.2054, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I184" toField="set_fraction"/>
+<ROUTE fromNode="I184" fromField="value_changed" toNode="K5_20" toField="translation"/>
+<PositionInterpolator DEF="I185" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 7.3148 10.0043 0.1231, 8.1958 9.3048 0.2416, 8.8449 8.2248 0.3289, 9.2754 5.505 0.3869, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I185" toField="set_fraction"/>
+<ROUTE fromNode="I185" fromField="value_changed" toNode="K5_21" toField="translation"/>
+<PositionInterpolator DEF="I186" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.6946 9.952 0.4908, 5.0154 9.2022 0.9634, 4.5149 8.0851 1.3116, 4.183 5.3407 1.5426, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I186" toField="set_fraction"/>
+<ROUTE fromNode="I186" fromField="value_changed" toNode="K5_22" toField="translation"/>
+<PositionInterpolator DEF="I187" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.5774 9.8923 -0.7886, 6.7482 9.0848 -1.5479, 6.8741 7.9254 -2.1075, 6.9576 5.1528 -2.4785, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I187" toField="set_fraction"/>
+<ROUTE fromNode="I187" fromField="value_changed" toNode="K5_23" toField="translation"/>
+<PositionInterpolator DEF="I188" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.7786 9.825 0.6607, 7.1431 8.9528 1.2969, 7.4118 7.7456 1.7657, 7.5899 4.9413 2.0765, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I188" toField="set_fraction"/>
+<ROUTE fromNode="I188" fromField="value_changed" toNode="K5_24" toField="translation"/>
+<PositionInterpolator DEF="I189" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 5.7435 9.7727 -0.2094, 5.1113 8.8501 -0.4111, 4.6454 7.6058 -0.5597, 4.3365 4.7769 -0.6583, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I189" toField="set_fraction"/>
+<ROUTE fromNode="I189" fromField="value_changed" toNode="K5_25" toField="translation"/>
+<PositionInterpolator DEF="I190" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.8901 9.8035 -0.2264, 7.362 8.9106 -0.4445, 7.7098 7.6881 -0.6052, 7.9404 4.8738 -0.7117, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I190" toField="set_fraction"/>
+<ROUTE fromNode="I190" fromField="value_changed" toNode="K5_26" toField="translation"/>
+<PositionInterpolator DEF="I191" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.2055 9.6888 0.4647, 6.0183 8.6854 0.9121, 5.8803 7.3816 1.2418, 5.7888 4.5133 1.4604, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I191" toField="set_fraction"/>
+<ROUTE fromNode="I191" fromField="value_changed" toNode="K5_27" toField="translation"/>
+<PositionInterpolator DEF="I192" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.2713 9.6633 -0.3577, 6.1475 8.6355 -0.7021, 6.0562 7.3136 -0.9559, 5.9956 4.4332 -1.1242, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I192" toField="set_fraction"/>
+<ROUTE fromNode="I192" fromField="value_changed" toNode="K5_28" toField="translation"/>
+<PositionInterpolator DEF="I193" key="0 0.47 0.471 0.506 0.56 0.635 0.77 0.78 1" keyValue="6.4 -2.6 0, 6.4 -2.6 0, 6.4 10.5 0, 6.5797 9.6815 0.0945, 6.7528 8.6712 0.1854, 6.8803 7.3622 0.2525, 6.9649 4.4905 0.2969, 6.4 -2.6 0, 6.4 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I193" toField="set_fraction"/>
+<ROUTE fromNode="I193" fromField="value_changed" toNode="K5_29" toField="translation"/>
+<PositionInterpolator DEF="I194" key="0 0.4 0.53 0.535 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I194" toField="set_fraction"/>
+<ROUTE fromNode="I194" fromField="value_changed" toNode="Sh6" toField="translation"/>
+<ColorInterpolator DEF="I195" key="0 0.53 0.56 0.78 1" keyValue="0 0 0, 1 1 1, 1 0.25 0.8929, 0.25 0.0625 0.2232, 0 0 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I195" toField="set_fraction"/>
+<ROUTE fromNode="I195" fromField="value_changed" toNode="Sp6" toField="set_emissiveColor"/>
+<PositionInterpolator DEF="I196" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.803 7.2145 0, 9.9984 7.6803 0, 10.1425 7.4591 0, 10.238 5.3087 0, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I196" toField="set_fraction"/>
+<ROUTE fromNode="I196" fromField="value_changed" toNode="K6_0" toField="translation"/>
+<PositionInterpolator DEF="I197" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.3256 7.2164 0.2513, 9.0615 7.684 0.4934, 8.8668 7.4641 0.6717, 8.7377 5.3147 0.79, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I197" toField="set_fraction"/>
+<ROUTE fromNode="I197" fromField="value_changed" toNode="K6_1" toField="translation"/>
+<PositionInterpolator DEF="I198" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.641 7.1554 -0.4674, 9.6805 7.5643 -0.9174, 9.7096 7.3012 -1.249, 9.7289 5.123 -1.4689, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I198" toField="set_fraction"/>
+<ROUTE fromNode="I198" fromField="value_changed" toNode="K6_2" toField="translation"/>
+<PositionInterpolator DEF="I199" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.9725 7.1792 0.4859, 10.3312 7.611 0.9537, 10.5955 7.3647 1.2984, 10.7708 5.1977 1.527, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I199" toField="set_fraction"/>
+<ROUTE fromNode="I199" fromField="value_changed" toNode="K6_3" toField="translation"/>
+<PositionInterpolator DEF="I200" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.8845 7.1603 -0.1266, 8.1956 7.5739 -0.2484, 7.688 7.3142 -0.3382, 7.3513 5.1384 -0.3978, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I200" toField="set_fraction"/>
+<ROUTE fromNode="I200" fromField="value_changed" toNode="K6_4" toField="translation"/>
+<PositionInterpolator DEF="I201" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.1839 7.0145 -0.3714, 10.7461 7.2877 -0.7291, 11.1604 6.9245 -0.9926, 11.4352 4.68 -1.1674, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I201" toField="set_fraction"/>
+<ROUTE fromNode="I201" fromField="value_changed" toNode="K6_5" toField="translation"/>
+<PositionInterpolator DEF="I202" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.3834 7.022 0.8058, 9.1748 7.3024 1.5817, 9.0211 6.9446 2.1534, 8.9192 4.7036 2.5326, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I202" toField="set_fraction"/>
+<ROUTE fromNode="I202" fromField="value_changed" toNode="K6_6" toField="translation"/>
+<PositionInterpolator DEF="I203" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.1909 6.9607 -0.7878, 8.7969 7.182 -1.5463, 8.5066 6.7806 -2.1053, 8.3141 4.5108 -2.476, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I203" toField="set_fraction"/>
+<ROUTE fromNode="I203" fromField="value_changed" toNode="K6_7" toField="translation"/>
+<PositionInterpolator DEF="I204" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.461 6.8889 0.3144, 11.29 7.0411 0.6172, 11.9009 6.5888 0.8403, 12.306 4.2852 0.9882, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I204" toField="set_fraction"/>
+<ROUTE fromNode="I204" fromField="value_changed" toNode="K6_8" toField="translation"/>
+<PositionInterpolator DEF="I205" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.8482 6.7687 0.3103, 8.1243 6.8052 0.6092, 7.5908 6.2677 0.8294, 7.237 3.9075 0.9754, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I205" toField="set_fraction"/>
+<ROUTE fromNode="I205" fromField="value_changed" toNode="K6_9" toField="translation"/>
+<PositionInterpolator DEF="I206" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.9394 6.7 -0.7252, 10.2662 6.6703 -1.4235, 10.507 6.084 -1.9381, 10.6667 3.6914 -2.2794, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I206" toField="set_fraction"/>
+<ROUTE fromNode="I206" fromField="value_changed" toNode="K6_10" toField="translation"/>
+<PositionInterpolator DEF="I207" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.8447 6.6444 0.7802, 10.0804 6.5611 1.5315, 10.254 5.9354 2.0851, 10.3692 3.5167 2.4522, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I207" toField="set_fraction"/>
+<ROUTE fromNode="I207" fromField="value_changed" toNode="K6_11" toField="translation"/>
+<PositionInterpolator DEF="I208" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.8888 6.5871 -0.4121, 8.2041 6.4487 -0.809, 7.6994 5.7823 -1.1014, 7.3648 3.3367 -1.2953, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I208" toField="set_fraction"/>
+<ROUTE fromNode="I208" fromField="value_changed" toNode="K6_12" toField="translation"/>
+<PositionInterpolator DEF="I209" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.4119 6.5317 -0.1785, 11.1937 6.34 -0.3504, 11.7698 5.6343 -0.477, 12.1518 3.1626 -0.561, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I209" toField="set_fraction"/>
+<ROUTE fromNode="I209" fromField="value_changed" toNode="K6_13" toField="translation"/>
+<PositionInterpolator DEF="I210" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.0614 6.4794 0.7661, 8.5428 6.2373 1.5037, 8.1607 5.4945 2.0473, 7.9072 2.9982 2.4078, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I210" toField="set_fraction"/>
+<ROUTE fromNode="I210" fromField="value_changed" toNode="K6_14" toField="translation"/>
+<PositionInterpolator DEF="I211" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.4711 6.4147 -0.9949, 9.3469 6.1103 -1.9529, 9.2554 5.3216 -2.6589, 9.1948 2.7948 -3.127, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I211" toField="set_fraction"/>
+<ROUTE fromNode="I211" fromField="value_changed" toNode="K6_15" toField="translation"/>
+<PositionInterpolator DEF="I212" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.3527 6.3492 0.6344, 11.0774 5.9818 1.2452, 11.6115 5.1466 1.6953, 11.9657 2.5891 1.9938, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I212" toField="set_fraction"/>
+<ROUTE fromNode="I212" fromField="value_changed" toNode="K6_16" toField="translation"/>
+<PositionInterpolator DEF="I213" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.7114 6.2978 0.0368, 7.8557 5.8809 0.0721, 7.2252 5.0092 0.0982, 6.807 2.4275 0.1155, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I213" toField="set_fraction"/>
+<ROUTE fromNode="I213" fromField="value_changed" toNode="K6_17" toField="translation"/>
+<PositionInterpolator DEF="I214" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.2506 6.2279 -0.6475, 10.8771 5.7437 -1.2709, 11.3388 4.8224 -1.7304, 11.645 2.2077 -2.0351, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I214" toField="set_fraction"/>
+<ROUTE fromNode="I214" fromField="value_changed" toNode="K6_18" toField="translation"/>
+<PositionInterpolator DEF="I215" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.5568 6.1543 0.9333, 9.5153 5.5992 1.832, 9.4847 4.6257 2.4943, 9.4644 1.9765 2.9335, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I215" toField="set_fraction"/>
+<ROUTE fromNode="I215" fromField="value_changed" toNode="K6_19" toField="translation"/>
+<PositionInterpolator DEF="I216" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.1192 6.1524 -0.5761, 8.6563 5.5955 -1.1309, 8.3152 4.6207 -1.5397, 8.0889 1.9705 -1.8108, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I216" toField="set_fraction"/>
+<ROUTE fromNode="I216" fromField="value_changed" toNode="K6_20" toField="translation"/>
+<PositionInterpolator DEF="I217" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.4448 6.0383 0.1137, 11.2582 5.3715 0.2231, 11.8577 4.3157 0.3038, 12.2552 1.6118 0.3572, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I217" toField="set_fraction"/>
+<ROUTE fromNode="I217" fromField="value_changed" toNode="K6_21" toField="translation"/>
+<PositionInterpolator DEF="I218" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.8848 5.9451 0.4976, 8.1961 5.1886 0.9768, 7.6886 4.0666 1.3299, 7.3521 1.3189 1.5641, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I218" toField="set_fraction"/>
+<ROUTE fromNode="I218" fromField="value_changed" toNode="K6_22" toField="translation"/>
+<PositionInterpolator DEF="I219" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.7764 5.8955 -0.784, 9.9462 5.0912 -1.5388, 10.0713 3.9341 -2.0951, 10.1543 1.163 -2.464, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I219" toField="set_fraction"/>
+<ROUTE fromNode="I219" fromField="value_changed" toNode="K6_23" toField="translation"/>
+<PositionInterpolator DEF="I220" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.9722 5.8354 0.6496, 10.3307 4.9733 1.2751, 10.5948 3.7735 1.7361, 10.77 0.9742 2.0417, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I220" toField="set_fraction"/>
+<ROUTE fromNode="I220" fromField="value_changed" toNode="K6_24" toField="translation"/>
+<PositionInterpolator DEF="I221" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 8.9865 5.817 -0.1957, 8.3959 4.9371 -0.3841, 7.9606 3.7242 -0.523, 7.6719 0.9162 -0.6151, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I221" toField="set_fraction"/>
+<ROUTE fromNode="I221" fromField="value_changed" toNode="K6_25" toField="translation"/>
+<PositionInterpolator DEF="I222" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 10.0833 5.8124 -0.2233, 10.5487 4.9281 -0.4383, 10.8916 3.712 -0.5968, 11.119 0.9019 -0.7018, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I222" toField="set_fraction"/>
+<ROUTE fromNode="I222" fromField="value_changed" toNode="K6_26" toField="translation"/>
+<PositionInterpolator DEF="I223" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.3915 5.6341 0.4981, 9.1908 4.578 0.9778, 9.0429 3.2354 1.3313, 8.9448 0.3413 1.5657, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I223" toField="set_fraction"/>
+<ROUTE fromNode="I223" fromField="value_changed" toNode="K6_27" toField="translation"/>
+<PositionInterpolator DEF="I224" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.4722 5.6683 -0.3554, 9.3491 4.6453 -0.6976, 9.2584 3.327 -0.9498, 9.1982 0.449 -1.117, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I224" toField="set_fraction"/>
+<ROUTE fromNode="I224" fromField="value_changed" toNode="K6_28" toField="translation"/>
+<PositionInterpolator DEF="I225" key="0 0.53 0.531 0.566 0.62 0.695 0.83 0.84 1" keyValue="9.6 -2.6 0, 9.6 -2.6 0, 9.6 6.5 0, 9.822 5.5011 0.1167, 10.0359 4.317 0.2291, 10.1934 2.88 0.3119, 10.2979 -0.0767 0.3668, 9.6 -2.6 0, 9.6 -2.6 0"/>
+<ROUTE fromNode="Show" fromField="fraction_changed" toNode="I225" toField="set_fraction"/>
+<ROUTE fromNode="I225" fromField="value_changed" toNode="K6_29" toField="translation"/>
+</Scene></X3D>

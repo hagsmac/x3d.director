@@ -15,8 +15,9 @@ const bundle = createRequire(import.meta.url)(join(LOOM, 'x3d.threejs', 'bridge'
 const bg = rd(join(LOOM, 'x3d.export', 'src', 'behaviour-gltf.js'));
 const xiteCss = rd(join(LOOM, 'x3d.threejs', 'bridge', 'node_modules', 'x_ite', 'dist', 'x_ite.css')).replace(/url\([^)]*\)/g, 'none');   // its images are for the splash and menus, both off; the artifact blocks external images anyway
 
-const inputs = [bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'director.js'].map((f) => rd(join(SRC, f))),
+const inputs = [bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'repeat.js', 'director.js'].map((f) => rd(join(SRC, f))),
   rd(join(B, 'behaviour.json')), existsSync(join(B, 'behaviour-judge.json')) ? rd(join(B, 'behaviour-judge.json')) : '',
+  ...(existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')).sort().map((f) => rd(join(HERE, 'large', f))) : []),
   ...readdirSync(join(HERE, 'cases')).sort().map((f) => rd(join(HERE, 'cases', f))), ...readdirSync(join(B, 'gltf')).sort().map((f) => rd(join(B, 'gltf', f)))];
 const key = sha(inputs.map(sha).join());
 mkdirSync(join(HERE, 'dist'), { recursive: true }); mkdirSync(join(HERE, 'cache'), { recursive: true });
@@ -35,7 +36,11 @@ const scenes = Object.keys(run.scenes).sort().map((id) => {
     sha: sha(x3d), x3d, gltf: rd(join(B, 'gltf', id + '.gltf')), clocks: s.clocks, ledger: s.ledger, select: s.select, convergence: s.convergence,
     judge: { main: mainRun ? mainRun[1].scenes[id] || null : null, compat: compatRun ? compatRun[1].scenes[id] || null : null } };
 });
-const suite = { toolchain: run.toolchain, rig: mainRun ? mainRun[1].rig : null, scenes };
+// the large scenes carry X3D only: the page converts them when they are opened
+const count = (x, re) => (x.match(re) || []).length;
+const large = (existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')) : []).filter((f) => f.endsWith('.x3d')).sort().map((f) => { const x3d = rd(join(HERE, 'large', f));
+  return { id: f.replace(/\.x3d$/, ''), desc: meta(x3d, 'description'), sha: sha(x3d), x3d, shapes: count(x3d, /<Shape>/g), clocks: count(x3d, /<TimeSensor/g), routes: count(x3d, /<ROUTE/g) }; });
+const suite = { toolchain: run.toolchain, rig: mainRun ? mainRun[1].rig : null, scenes, large };
 
 // inline text must not close its own <script>; JSON escapes '<' so nothing in it can
 const noClose = (s) => s.replace(/<\/script/gi, '<\\/script');
@@ -48,6 +53,7 @@ fill('@@BRIDGE@@', noClose(bundle));
 fill('@@BG@@', noClose(bg));
 fill('/*@@CONVERT@@*/', noClose(rd(join(SRC, 'convert.js'))));
 fill('/*@@APP@@*/', noClose(rd(join(SRC, 'app.js'))));
+fill('/*@@REPEAT@@*/', noClose(rd(join(SRC, 'repeat.js'))));
 fill('/*@@DIRECTOR@@*/', noClose(rd(join(SRC, 'director.js'))));
 writeFileSync(out, html); writeFileSync(join(HERE, 'cache', 'build.sha'), key);
 const mb = (statSync(out).size / 1048576).toFixed(2);
