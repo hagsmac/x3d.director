@@ -22,7 +22,7 @@ Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with it
 
 | Mode | When | Whose usage |
 |---|---|---|
-| `claude` | inside a claude.ai artifact (`window.claude.complete`) | the viewer's own Claude account |
+| `claude` | inside a claude.ai artifact published with `capabilities: {sample: {}}` (`claude.use('sample')`, Haiku 5.5 or the quick tier) | the viewer's own Claude account |
 | `host` | a hosted copy that answers `POST api/director` (a proxy holding the owner's key and an email allowlist) | the owner's API key. **Not built yet.** |
 | `scripted` | neither | none: a fixed set of scenes, labelled as not an AI |
 
@@ -35,5 +35,5 @@ Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with it
 ## Not verified
 
 - **The real claude.ai artifact:** its sandbox, its Content-Security-Policy, and its `window.claude` and `window.storage` APIs. The local server models the documented policy; the API names come from third-party write-ups.
-- **Which model answers `window.claude.complete`:** claude.ai chooses it, and it can't be pinned to Haiku from the page.
+- **Which model answers:** the page names `claude-haiku-5-5`; where a viewer cannot use it, claude.ai answers with its quick tier.
 - **Real GPUs, Safari and Firefox:** not measured.

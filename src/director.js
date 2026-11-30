@@ -4,7 +4,8 @@
 // the next turn, so its claims are measured, not trusted. "Break the bridge" scores the disagreements it (or you) can find.
 //
 // Where the AI runs, picked at start:
-//   claude   - inside a claude.ai artifact: window.claude.complete, on the viewer's own Claude account
+//   claude   - inside a claude.ai artifact that declares the `sample` capability: claude.use('sample'), on the viewer's own
+//              Claude account (the viewer is asked to allow it on the first request)
 //   host     - a hosted copy of this page with a same-origin POST api/director (a proxy that holds the owner's key and
 //              checks an allowlist); this page never sees a key
 //   scripted - neither: a scripted Director (a fixed set of scenes, not an AI), so the page always works offline
@@ -16,20 +17,38 @@
 
   // ---------- AI backends ------------------------------------------------------------------------------------------
   async function detect() {
-    if (window.claude && typeof window.claude.complete === 'function') { AI.mode = 'claude'; AI.label = 'Claude · your account'; return; }
+    if (window.claude && typeof window.claude.use === 'function') {   // null when this view cannot run it
+      try { AI.sample = await window.claude.use('sample'); } catch (e) { AI.sample = null; }
+      if (AI.sample) { AI.mode = 'claude'; AI.label = 'Claude · your account'; }
+      return;   // an artifact cannot reach a host proxy
+    }
     try {
       const r = await fetch('api/director/health', { cache: 'no-store' });
       if (r.ok) { const j = await r.json(); AI.mode = 'host'; AI.label = 'Claude ' + (j.model || '') + ' · host key' + (j.user ? ' · ' + j.user : ''); return; }
     } catch (e) { /* no host proxy: offline */ }
   }
   async function complete(prompt) {
-    if (AI.mode === 'claude') { const r = await window.claude.complete(prompt); return typeof r === 'string' ? r : (r && (r.completion || r.text || r.content)) || String(r); }
+    if (AI.mode === 'claude') {
+      const r = await AI.sample(prompt, { cache: false, model: 'claude-haiku-5-5', modelTier: 'quick' });   // a repeat must give a new scene
+      if (r.truncated) throw new Error('the reply was cut short; ask for a smaller scene');
+      return r.text;
+    }
     if (AI.mode === 'host') {
       const r = await fetch('api/director', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) });
       if (!r.ok) throw new Error('host ' + r.status + ': ' + (await r.text()).slice(0, 200));
       return (await r.json()).text;
     }
     throw new Error('no AI');
+  }
+
+  // Claude is not available in this view for good (declined, disabled): go on with the scripted Director
+  const GONE = new Set(['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed']);
+  const SAY = { rate_limited: 'Claude is rate limited for this account right now. Try again later.', session_expired: 'Sign in to Claude again, then retry.',
+    refused: 'Claude declined this request. Try asking for something else.', empty_completion: 'Claude returned nothing. Try a simpler request.', upstream_error: 'Claude could not be reached. Try again.' };
+  function showAI() {
+    $('aiBadge').textContent = AI.mode === 'scripted' ? 'offline' : 'live';
+    $('aiBadge').className = 'badge ' + AI.mode;
+    $('aiNote').textContent = 'Director: ' + AI.label + '. Storage: ' + (Store.kind === 'artifact' ? 'claude.ai artifact storage (the gallery and leaderboard are shared with everyone who opens this artifact).' : 'this browser only.');
   }
 
   // ---------- the brief the Director gets every turn -------------------------------------------------------------
@@ -124,7 +143,13 @@ User (${intent}): ${userText}`;
       for (let attempt = 0; attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
         if (AI.mode === 'scripted') reply = scripted(text, intent);
         else {
-          const raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply with the JSON only.)' : ''), intent));
+          let raw;
+          try { raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply with the JSON only.)' : ''), intent)); }
+          catch (e) {
+            if (!e || !GONE.has(e.code)) throw e && SAY[e.code] ? new Error(SAY[e.code]) : e;
+            AI.mode = 'scripted'; AI.label = 'Scripted Director (Claude not allowed here, not an AI)'; showAI();
+            reply = scripted(text, intent); problem = check(reply.x3d); break;
+          }
           try { reply = parseReply(raw); } catch (e) { problem = e.message; reply = null; continue; }
         }
         problem = check(reply.x3d); if (!problem) break; reply = problem ? null : reply;
@@ -217,9 +242,7 @@ User (${intent}): ${userText}`;
   $('saveExp').addEventListener('click', saveExperiment);
   (async () => {
     await detect();
-    $('aiBadge').textContent = AI.mode === 'scripted' ? 'offline' : 'live';
-    $('aiBadge').className = 'badge ' + AI.mode;
-    $('aiNote').textContent = 'Director: ' + AI.label + '. Storage: ' + (Store.kind === 'artifact' ? 'claude.ai artifact storage (the gallery and leaderboard are shared with everyone who opens this artifact).' : 'this browser only.');
+    showAI();
     if (!(await Store.get('me'))) await Store.set('me', 'player-' + Math.random().toString(36).slice(2, 6));
     bubble('director', el('b', null, 'Director · ' + AI.label), el('div', null, AI.mode === 'scripted'
       ? 'No AI is connected here, so a scripted Director answers with a fixed set of scenes (try “pendulum”, “traffic light”, “orbit”, or Break the bridge). Inside claude.ai, Claude takes over.'
