@@ -13,7 +13,7 @@
   const { el, put, gradeTag, $, Store, worst } = window.Stage;
   const AI = { mode: 'scripted', label: 'Scripted Director (offline, not an AI)' };
   const history = [];          // [{role:'user'|'director'|'referee', text}]
-  let turn = 0, points = 0, finds = [], lastScene = null, lastResult = null, busy = false, breakStep = 0;
+  let turn = 0, points = 0, finds = [], lastScene = null, lastResult = null, busy = false, breakStep = 0, lastAsk = null, lastRec = null;
 
   // ---------- AI backends ------------------------------------------------------------------------------------------
   async function detect() {
@@ -134,13 +134,16 @@ User (${intent}): ${userText}`;
 
   // ---------- one turn: ask, check, convert, play, grade, score ------------------------------------------------------
   function bubble(role, ...kids) { const b = el('div', { class: 'msg ' + role }, ...kids); $('chat').append(b); $('chat').scrollTop = 1e9; return b; }
-  async function direct(text, intent) {
-    if (busy) return; busy = true; turn++;
+  async function direct(text, intent, opts = {}) {
+    if (busy) return; busy = true; turn++; lastAsk = { text, intent };
     history.push({ role: 'user', text }); bubble('user', text);
     const wait = bubble('director', el('i', null, AI.mode === 'scripted' ? 'picking a scripted scene…' : 'the Director is writing X3D…'));
     try {
-      let reply = null, problem = null;
-      for (let attempt = 0; attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
+      let reply = null, problem = null, rec = null;
+      // the same request again replays the saved scene and spends no Claude usage; "new take" and the two surprise buttons ask afresh
+      const hit = AI.mode !== 'scripted' && !opts.fresh ? await findSaved(text, intent) : null;
+      if (hit) { reply = { say: hit.say, title: hit.title, expect: hit.expect, x3d: hit.src }; rec = hit; }
+      for (let attempt = 0; !hit && attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
         if (AI.mode === 'scripted') reply = scripted(text, intent);
         else {
           let raw;
@@ -155,20 +158,28 @@ User (${intent}): ${userText}`;
         problem = check(reply.x3d); if (!problem) break; reply = problem ? null : reply;
       }
       if (!reply) throw new Error('the Director\'s scene was rejected: ' + problem);
+      const asked = AI.mode;
+      if (!rec) rec = { id: 'exp:' + Date.now().toString(36) + ':' + reply.title, title: reply.title, by: (await Store.get('me')) || 'anon', prompt: text, intent, say: reply.say, expect: reply.expect,
+        src: reply.x3d, x3d: reply.x3d, verdict: [], grade: 'WAIT', mode: asked, ai: AI.label, at: new Date().toISOString() };
+      if (!hit) await keep(rec);   // before the conversion, so a scene that breaks the bridge is kept too
       history.push({ role: 'director', text: reply.say + ' Expect: ' + reply.expect });
       put(wait, el('div', null, reply.say), el('div', { class: 'expect' }, 'expects: ' + reply.expect), el('div', { class: 'meta' }, 'converting to glTF in this page…'));
       await window.Converter.ready;
       let conv;
       try { conv = await window.Converter.convert(reply.x3d); }
-      catch (e) { score([], null, reply, { crash: String(e).slice(0, 200) }); throw new Error('the bridge could not build this scene: ' + String(e).slice(0, 160)); }
+      catch (e) { if (!hit) score([], null, reply, { crash: String(e).slice(0, 200) }); throw new Error('the bridge could not build this scene: ' + String(e).slice(0, 160)); }
       const sc = { id: reply.title, title: reply.title, desc: reply.expect, family: 'director', x3d: reply.x3d, gltf: conv.gltf, clocks: conv.clocks, ledger: conv.ledger, select: conv.select, convergence: conv.convergence, judge: null, lost: conv.lost };
       const unmapped = conv.ledger.filter((l) => !l.mapped).map((l) => (l.route || '') + ' (' + (l.why || '') + ')');
-      lastScene = Object.assign(sc, { unmapped, prompt: text, intent, say: reply.say, expect: reply.expect });
-      wait.lastChild.textContent = 'ROUTEs mapped ' + conv.ledger.filter((l) => l.mapped).length + ' of ' + conv.ledger.length + (conv.convergence.length ? ' · convergence FAILED: ' + conv.convergence.slice(0, 2).join('; ') : ' · convergence exact') + ' · playing both…';
+      lastScene = Object.assign(sc, { unmapped, prompt: text, intent, say: reply.say, expect: reply.expect }); lastResult = null; lastRec = rec;
+      const mapped = wait.lastChild; mapped.textContent = ''; wait.lastChild.textContent = 'ROUTEs mapped ' + conv.ledger.filter((l) => l.mapped).length + ' of ' + conv.ledger.length + (conv.convergence.length ? ' · convergence FAILED: ' + conv.convergence.slice(0, 2).join('; ') : ' · convergence exact') + ' · playing both…';
       await window.Stage.load(sc);
       const v = await window.Stage.exercise(sc);
       lastResult = v;
-      const pts = score(v, sc, reply, { unmapped, convergence: conv.convergence });
+      mapped.textContent = mapped.textContent.replace(' · playing both…', '');
+      Object.assign(rec, { x3d: experimentX3D(sc, v, rec.ai), gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence, verdict: v, grade: worst(v.map((x) => x.grade)) });
+      const kept = await keep(rec);
+      mapped.textContent += (hit ? ' · replayed from this browser, no Claude usage (“new take” asks again)' : '') + (kept ? ' · saved' : ' · NOT SAVED: this browser\'s storage is full or blocked');
+      const pts = hit ? 0 : score(v, sc, reply, { unmapped, convergence: conv.convergence });
       const line = v.length ? v.map((x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : '')).join('; ') : 'no channel to grade';
       history.push({ role: 'referee', text: line });
       bubble('referee', el('b', null, 'Referee: '), v.length ? v.map((x) => [gradeTag(x.grade), ' ', el('code', null, x.key), x.text ? ' ' + x.text : '', el('br')]) : 'no mapped channel to grade',
@@ -204,41 +215,61 @@ User (${intent}): ${userText}`;
 
   // ---------- experiments: saved as X3D with the prompt and the verdict in its head ---------------------------------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
-  function experimentX3D(sc, v) {
-    const meta = [['title', sc.title], ['description', sc.expect || ''], ['kansei:prompt', sc.prompt || ''], ['kansei:director', sc.say || ''], ['kansei:ai', AI.label],
+  function experimentX3D(sc, v, ai) {
+    const meta = [['title', sc.title], ['description', sc.expect || ''], ['kansei:prompt', sc.prompt || ''], ['kansei:director', sc.say || ''], ['kansei:ai', ai],
       ['kansei:verdict', v.map((x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : '')).join('; ')], ['kansei:unmapped', (sc.unmapped || []).join('; ')], ['kansei:saved', new Date().toISOString()]]
       .map(([n, c]) => `<meta name="${esc(n)}" content="${esc(c)}"/>`).join('');
     return /<head>/.test(sc.x3d) ? sc.x3d.replace('<head>', '<head>' + meta) : sc.x3d.replace(/(<X3D[^>]*>)/, '$1<head>' + meta + '</head>');
   }
+  // one record per Director turn, saved as it happens. When storage is full the glTF is left out: the page makes it again from the X3D
+  async function keep(rec) {
+    const ok = (await Store.set(rec.id, rec, false)) || (await Store.set(rec.id, Object.assign({}, rec, { gltf: null }), false));
+    renderGallery(); return ok;
+  }
+  async function saved() {
+    const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse();
+    const items = []; for (const k of keys) { const r = (await Store.get(k, false)) || (await Store.get(k, true)); if (r) items.push(r); }
+    return items;
+  }
+  async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && r.prompt === text && r.intent === intent) || null; }
+  async function open(r) {
+    let x = r;
+    if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(r.src || r.x3d); }
+    return window.Stage.load({ id: r.title, title: r.title, x3d: r.src || r.x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
+  }
+  async function copyAll(e) {
+    const b = e.target, text = JSON.stringify(await saved(), null, 1);
+    try { await navigator.clipboard.writeText(text); b.textContent = 'copied'; }
+    catch (err) { const t = el('textarea', { rows: 6, style: 'width:100%' }); t.value = text; b.after(t); t.focus(); t.select(); b.textContent = 'copy the selected text'; }
+  }
+  // every turn is saved already; this puts the score on the leaderboard (and the scene in the shared gallery where there is one)
   async function saveExperiment() {
-    if (!lastScene || !lastResult) { bubble('referee', 'Nothing to save yet: direct a scene first.'); return; }
-    const who = (await Store.get('me')) || 'anon', id = 'exp:' + Date.now().toString(36) + ':' + lastScene.title;
-    const rec = { id, title: lastScene.title, by: who, x3d: experimentX3D(lastScene, lastResult), gltf: lastScene.gltf, clocks: lastScene.clocks, ledger: lastScene.ledger, select: lastScene.select,
-      convergence: lastScene.convergence, verdict: lastResult, grade: worst(lastResult.map((x) => x.grade)), ai: AI.label, at: new Date().toISOString() };
-    const shared = await Store.set(id, rec, true), mine = await Store.set(id, rec, false);
+    if (!lastRec || !lastResult) { bubble('referee', 'Nothing to save yet: direct a scene first.'); return; }
+    const ok = await keep(lastRec), shared = Store.kind === 'artifact' && await Store.set(lastRec.id, lastRec, true), who = (await Store.get('me')) || 'anon';
     await Store.set('board:' + who, { who, points, finds: finds.filter((f) => f.points >= 30).length, at: new Date().toISOString() }, true);
-    bubble('referee', shared ? 'Saved to the shared gallery as ' : mine ? 'Saved (this browser only) as ' : 'Could not save ', el('code', null, lastScene.title), '.');
+    bubble('referee', shared ? 'Saved to the shared gallery as ' : ok ? 'Saved in this browser as ' : 'Could not save ', el('code', null, lastRec.title), '.');
     renderGallery();
   }
   async function renderGallery() {
-    const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse().slice(0, 60);
-    const items = []; for (const k of keys) { const r = (await Store.get(k, true)) || (await Store.get(k, false)); if (r) items.push(r); }
+    const items = await saved();
     $('galCount').textContent = items.length;
     const boards = []; for (const k of await Store.list('board:', true)) { const b = await Store.get(k, true); if (b) boards.push(b); }
     boards.sort((a, b) => b.points - a.points);
     put($('gallery'),
       el('div', { class: 'board' }, el('h3', null, 'Break the Bridge · leaderboard'), boards.length ? boards.slice(0, 10).map((b, i) => el('div', null, (i + 1) + '. ', el('b', null, b.who), ' ', b.points + ' points, ' + b.finds + ' finds')) : el('div', { class: 'rec' }, 'No scores saved yet.')),
-      items.length ? items.map((r) => el('button', { class: 'tile', onclick: () => window.Stage.load({ id: r.title, title: r.title, x3d: r.x3d, gltf: r.gltf, clocks: r.clocks, ledger: r.ledger, select: r.select, convergence: r.convergence || [], judge: null }) },
+      items.length ? el('div', { class: 'board' }, items.length + ' saved ' + (Store.kind === 'artifact' ? 'scenes' : 'in this browser only') + ' · ', el('button', { class: 'link', onclick: copyAll }, 'copy all (X3D, glTF, prompts, grades)')) : null,
+      items.length ? items.map((r) => el('button', { class: 'tile', title: r.prompt || '', onclick: () => open(r).catch((e) => bubble('referee', 'Could not open ' + r.title + ': ' + String(e.message || e).slice(0, 160))) },
         el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels'),
         el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(r.x3d); e.target.textContent = 'copied'; } }, 'copy X3D')))
-        : el('div', { class: 'rec' }, 'No experiments saved yet. Direct a scene, then "save this experiment".'));
+        : el('div', { class: 'rec' }, 'No experiments saved yet. Direct a scene: every one is saved here.'));
   }
 
   // ---------- start ----------------------------------------------------------------------------------------------------
   $('send').addEventListener('click', () => { const t = $('prompt').value.trim(); if (t) { $('prompt').value = ''; direct(t, 'build'); } });
   $('prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); } });
-  $('breakIt').addEventListener('click', () => direct($('prompt').value.trim() || 'Find a behaviour the two engines play differently.', 'break'));
-  $('surprise').addEventListener('click', () => direct('Surprise me with something beautiful that still converts cleanly.', 'build'));
+  $('breakIt').addEventListener('click', () => { const t = $('prompt').value.trim(); direct(t || 'Find a behaviour the two engines play differently.', 'break', { fresh: !t }); });
+  $('surprise').addEventListener('click', () => direct('Surprise me with something beautiful that still converts cleanly.', 'build', { fresh: true }));
+  $('newTake').addEventListener('click', () => { if (lastAsk) direct(lastAsk.text, lastAsk.intent, { fresh: true }); else bubble('referee', 'Direct a scene first; “new take” then asks for a different version.'); });
   $('saveExp').addEventListener('click', saveExperiment);
   (async () => {
     await detect();

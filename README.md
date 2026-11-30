@@ -30,7 +30,7 @@ Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with it
 
 1. In a claude.ai chat, attach `dist/director.html` and ask Claude to publish it as an artifact unchanged.
 2. Share it from the artifact's Share menu: invite friends by email (up to 50 outside your organization), or use "anyone with the link".
-3. Viewers sign in to use the Director with their own Claude usage. The gallery and leaderboard use the artifact's **shared** storage, so everyone who opens it sees them.
+3. Viewers sign in to use the Director with their own Claude usage. Every Director scene is saved as it happens in the viewer's own browser; the same prompt replays it without Claude usage ("new take" asks again). Nothing is shared between viewers: the artifact runtime has no `window.storage`.
 
 ## Not verified
 
