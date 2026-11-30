@@ -258,10 +258,13 @@ User (${intent}): ${userText}`;
     const ok = (await Store.set(rec.id, rec, false)) || (await Store.set(rec.id, Object.assign({}, rec, { gltf: null }), false));
     renderGallery(); return ok;
   }
+  const SEEDS = window.Stage.data.seeds || [];
   const fullX3D = (r) => r.x3d || window.Macro.expand(r.src);
   async function saved() {
     const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse();
     const items = []; for (const k of keys) { const r = (await Store.get(k, false)) || (await Store.get(k, true)); if (r) items.push(r); }
+    // scenes exported earlier and built into the page: every viewer has them, whatever their browser kept
+    const have = new Set(items.map((r) => r.id)); for (const r of SEEDS) if (!have.has(r.id)) items.push(Object.assign({ seed: true }, r));
     return items;
   }
   async function findSaved(text, intent) { return (await saved()).find((r) => r.mode && r.mode !== 'scripted' && r.src && r.prompt === text && r.intent === intent) || null; }
@@ -269,6 +272,25 @@ User (${intent}): ${userText}`;
     let x = r; const x3d = r.src ? window.Macro.expand(r.src) : r.x3d;
     if (!r.gltf || !r.clocks) { await window.Converter.ready; x = await window.Converter.convert(x3d); }
     return window.Stage.load({ id: r.title, title: r.title, x3d, gltf: x.gltf, clocks: x.clocks, ledger: x.ledger, select: x.select, convergence: x.convergence || [], judge: null });
+  }
+  // put an export ("copy all", from any browser or version) into this browser; what is already here is never overwritten
+  async function importText(text) {
+    let list; try { list = JSON.parse(text); } catch (e) { return 'That is not an export: paste everything that “copy all” gave you.'; }
+    let added = 0, had = 0, bad = 0;
+    for (const r of Array.isArray(list) ? list : [list]) {
+      if (!r || typeof r.id !== 'string' || !/^exp:[\w:.-]+$/.test(r.id) || typeof (r.src || r.x3d) !== 'string') { bad++; continue; }
+      if (await Store.get(r.id, false)) { had++; continue; }
+      let problem; try { problem = check(r.src ? window.Macro.expand(r.src) : r.x3d); } catch (e) { problem = String(e); }
+      const str = (v, n) => String(v ?? '').slice(0, n), c = { id: r.id, title: str(r.title, 60), by: str(r.by, 40), prompt: str(r.prompt, 4000), intent: str(r.intent, 20), say: str(r.say, 2000), expect: str(r.expect, 2000), src: r.src || null, x3d: r.src ? null : r.x3d,
+        verdict: Array.isArray(r.verdict) ? r.verdict : [], grade: ['AGREE', 'NEAR', 'FAR'].includes(r.grade) ? r.grade : 'WAIT', mode: str(r.mode, 20), ai: str(r.ai, 60), at: str(r.at, 30) };
+      if (problem || !(await Store.set(c.id, c, false))) bad++; else added++;
+    }
+    renderGallery(); return added + ' added, ' + had + ' already here' + (bad ? ', ' + bad + ' could not be added' : '') + '.';
+  }
+  function importBox(e) {
+    const t = el('textarea', { rows: 5, id: 'importText', style: 'width:100%', placeholder: 'Paste an export here, or choose its file' }), out = el('span', { class: 'rec' }), f = el('input', { type: 'file', id: 'importFile', accept: '.json,application/json' });
+    f.addEventListener('change', async () => { if (f.files[0]) t.value = await f.files[0].text(); });
+    e.target.after(el('div', null, t, f, el('button', { class: 'btn', id: 'importGo', onclick: async () => { out.textContent = 'adding…'; const m = await importText(t.value); bubble('referee', 'Import: ' + m); out.textContent = m; } }, 'Add to the gallery'), ' ', out)); e.target.disabled = true;
   }
   async function copyAll(e) {
     const b = e.target, text = JSON.stringify((await saved()).map((r) => Object.assign({}, r, { x3d: fullX3D(r) })), null, 1);
@@ -290,7 +312,7 @@ User (${intent}): ${userText}`;
     boards.sort((a, b) => b.points - a.points);
     put($('gallery'),
       el('div', { class: 'board' }, el('h3', null, 'Break the Bridge · leaderboard'), boards.length ? boards.slice(0, 10).map((b, i) => el('div', null, (i + 1) + '. ', el('b', null, b.who), ' ', b.points + ' points, ' + b.finds + ' finds')) : el('div', { class: 'rec' }, 'No scores saved yet.')),
-      items.length ? el('div', { class: 'board' }, items.length + ' saved ' + (Store.kind === 'artifact' ? 'scenes' : 'in this browser only') + ' · ', el('button', { class: 'link', onclick: copyAll }, 'copy all (X3D, glTF, prompts, grades)')) : null,
+      items.length ? el('div', { class: 'board' }, items.filter((r) => !r.seed).length + ' saved ' + (Store.kind === 'artifact' ? 'scenes' : 'in this browser only') + (items.some((r) => r.seed) ? ', ' + items.filter((r) => r.seed).length + ' built into the page' : '') + ' · ', el('button', { class: 'link', onclick: copyAll }, 'copy all (X3D, glTF, prompts, grades)'), ' · ', el('button', { class: 'link', onclick: importBox }, 'import')) : el('div', { class: 'board' }, el('button', { class: 'link', onclick: importBox }, 'import an export from another browser')),
       items.length ? items.map((r) => el('button', { class: 'tile', title: r.prompt || '', onclick: () => open(r).catch((e) => bubble('referee', 'Could not open ' + r.title + ': ' + String(e.message || e).slice(0, 160))) },
         el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels'),
         el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(fullX3D(r)); e.target.textContent = 'copied'; } }, 'copy X3D')))

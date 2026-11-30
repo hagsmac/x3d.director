@@ -10,3 +10,4 @@ edition is a separate artifact, built from the `webgpu` branch.
 | director-webgpu-v1.html | second artifact, https://claude.ai/artifact/4YYFAzgjxMTdxKZbbucwDX, version 1 (2026-11-30) | sha256 4615927d3eba56187ae9cfb7a3f29637d7a9463932dd74b2a2b632774fca4253 |
 | director-webgpu-v2.html | second artifact, version 2 (copy fix, showpieces first in Large) | sha256 73bee0692f2c9898fe26dc539ebaf15774c089aa0bd59179f3c9165328cde21e |
 | director-webgpu-v3.html | second artifact, version 3 (clicks reach sensors whose node has no DEF; suite: wgpu 69 of 72 AGREE, 3 not started) | sha256 5cae109d631eea0a66ebe225d9c44edc3a3fbdc7f6f5cca99349124d1a0ef28f |
+| director-webgpu-v4.html | second artifact, version 4 (gallery import, built-in saved scenes) | sha256 da95ef926b695272b900bee09ec24d59c76c79d72012dc5799f1f148b5e944a4 |

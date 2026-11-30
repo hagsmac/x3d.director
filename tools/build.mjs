@@ -17,7 +17,8 @@ const bg = rd(join(LOOM, 'x3d.export', 'src', 'behaviour-gltf.js'));
 const xiteCss = rd(join(LOOM, 'x3d.threejs', 'bridge', 'node_modules', 'x_ite', 'dist', 'x_ite.css')).replace(/url\([^)]*\)/g, 'none');   // its images are for the splash and menus, both off; the artifact blocks external images anyway
 
 const wasm = readFileSync(join(HERE, 'wgpu', 'x3d_web_bg.wasm')), glue = rd(join(HERE, 'wgpu', 'x3d_web.js'));   // x3d.wgpu, built by its web/build.sh recipe
-const inputs = [wasm, glue, bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'wgpu.js', 'repeat.js', 'bake.js', 'director.js'].map((f) => rd(join(SRC, f))),
+const SEED_FILES = existsSync(join(HERE, 'seeds')) ? readdirSync(join(HERE, 'seeds')).filter((f) => f.endsWith('.json')).sort() : [];
+const inputs = [...SEED_FILES.map((f) => rd(join(HERE, 'seeds', f))), wasm, glue, bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'wgpu.js', 'repeat.js', 'bake.js', 'director.js'].map((f) => rd(join(SRC, f))),
   rd(join(B, 'behaviour.json')), existsSync(join(B, 'behaviour-judge.json')) ? rd(join(B, 'behaviour-judge.json')) : '',
   ...(existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')).sort().map((f) => rd(join(HERE, 'large', f))) : []),
   ...readdirSync(join(HERE, 'cases')).sort().map((f) => rd(join(HERE, 'cases', f))), ...readdirSync(join(B, 'gltf')).sort().map((f) => rd(join(B, 'gltf', f)))];
@@ -44,7 +45,10 @@ const win = {}; for (const f of ['repeat.js', 'bake.js']) new Function('window',
 const count = (x, re) => (x.match(re) || []).length;
 const large = (existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')) : []).filter((f) => f.endsWith('.x3d')).sort().map((f) => { const x3d = rd(join(HERE, 'large', f));
   return { id: f.replace(/\.x3d$/, ''), desc: meta(x3d, 'description'), sha: sha(x3d), x3d, webgpu: /<(InstancedShapes|ParticleSystem)\b/.test(x3d), shapes: (/<InstancedShapes\b/.test(x3d) ? win.Macro.pieces(x3d) : win.Bake.expand(win.Repeat.expand(x3d)).pieces) || count(x3d, /<Shape>/g), clocks: count(win.Macro.expand(x3d), /<TimeSensor/g), routes: count(win.Macro.expand(x3d), /<ROUTE/g) }; });
-const suite = { toolchain: run.toolchain, rig: mainRun ? mainRun[1].rig : null, scenes, large };
+// saved Director scenes (the gallery's "copy all"), built in for every viewer: prompt, short X3D, verdict; the page makes the glTF again
+const seedIds = new Set(), seeds = SEED_FILES.flatMap((f) => JSON.parse(rd(join(HERE, 'seeds', f)))).filter((r) => /^exp:/.test(r.id) && !seedIds.has(r.id) && seedIds.add(r.id))
+  .map(({ id, title, by, prompt, intent, say, expect, src, x3d, verdict, grade, mode, ai, at }) => ({ id, title, by, prompt, intent, say, expect, src, x3d: src ? null : x3d, verdict, grade, mode, ai, at }));
+const suite = { seeds, toolchain: run.toolchain, rig: mainRun ? mainRun[1].rig : null, scenes, large };
 
 // inline text must not close its own <script>; JSON escapes '<' so nothing in it can
 const noClose = (s) => s.replace(/<\/script/gi, '<\\/script');
