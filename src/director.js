@@ -298,14 +298,14 @@ User (${intent}): ${userText}`;
   }
 
   // ---------- the large scenes: X3D in the page, converted to glTF when opened ----------------------------------------
-  const LARGE = [...(window.Stage.data.large || [])].sort((a, b) => b.shapes - a.shapes); let largeBusy = false, largeOn = null;
+  const LARGE = [...(window.Stage.data.large || [])].sort((a, b) => (b.webgpu - a.webgpu) || b.shapes - a.shapes); let largeBusy = false, largeOn = null;
   const largeKey = (L) => 'large:' + window.Stage.data.toolchain.slice(0, 12) + ':' + L.sha.slice(0, 16);
   async function renderLarge(note) {
     $('largeCount').textContent = LARGE.length;
     const got = []; for (const L of LARGE) got.push(await Store.get(largeKey(L)));
-    put($('largeNote'), note || 'Each opens by converting to glTF in this page (a few seconds), then plays and is graded.');
+    put($('largeNote'), note || 'Each opens by converting to glTF in this page (a few seconds), then plays and is graded. ✦ was made for this edition: GPU instancing and GPU particles.');
     put($('largeTiles'), LARGE.map((L, i) => el('button', { class: 'tile' + (largeOn === L.id ? ' on' : ''), title: L.desc, onclick: () => openLarge(L) },
-      el('div', { class: 'tt' }, L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes.toLocaleString('en') + ' pieces · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
+      el('div', { class: 'tt' }, (L.webgpu ? '✦ ' : '') + L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes.toLocaleString('en') + ' pieces · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
       el('div', { class: 'tg' }, el('span', { class: 'dot ' + (got[i] ? got[i].grade : 'WAIT') }), got[i] ? got[i].agree + ' of ' + got[i].n + ' AGREE' + (got[i].w != null ? ' · wgpu ' + got[i].w : '') : 'not graded here yet'))));
   }
   async function openLarge(L) {

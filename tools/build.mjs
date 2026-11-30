@@ -43,7 +43,7 @@ const win = {}; for (const f of ['repeat.js', 'bake.js']) new Function('window',
 // the large scenes carry X3D only: the page converts them when they are opened
 const count = (x, re) => (x.match(re) || []).length;
 const large = (existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')) : []).filter((f) => f.endsWith('.x3d')).sort().map((f) => { const x3d = rd(join(HERE, 'large', f));
-  return { id: f.replace(/\.x3d$/, ''), desc: meta(x3d, 'description'), sha: sha(x3d), x3d, shapes: win.Bake.expand(win.Repeat.expand(x3d)).pieces || count(x3d, /<Shape>/g), clocks: count(win.Macro.expand(x3d), /<TimeSensor/g), routes: count(win.Macro.expand(x3d), /<ROUTE/g) }; });
+  return { id: f.replace(/\.x3d$/, ''), desc: meta(x3d, 'description'), sha: sha(x3d), x3d, webgpu: /<(InstancedShapes|ParticleSystem)\b/.test(x3d), shapes: (/<InstancedShapes\b/.test(x3d) ? win.Macro.pieces(x3d) : win.Bake.expand(win.Repeat.expand(x3d)).pieces) || count(x3d, /<Shape>/g), clocks: count(win.Macro.expand(x3d), /<TimeSensor/g), routes: count(win.Macro.expand(x3d), /<ROUTE/g) }; });
 const suite = { toolchain: run.toolchain, rig: mainRun ? mainRun[1].rig : null, scenes, large };
 
 // inline text must not close its own <script>; JSON escapes '<' so nothing in it can
