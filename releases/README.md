@@ -13,3 +13,4 @@ edition is a separate artifact, built from the `webgpu` branch.
 | director-webgpu-v4.html | second artifact, version 4 (gallery import, built-in saved scenes) | sha256 da95ef926b695272b900bee09ec24d59c76c79d72012dc5799f1f148b5e944a4 |
 | director-webgpu-v8.html + gobbler/ | second artifact, version 8 (every Director prompt saved to the artifact database; Gobbler v7; only the viewed engines draw) | sha256 a5767b567109ea82fae13fbdf8f6de398cf0fa8aeff73549ed71c68c363bcd95 |
 | director-webgpu-v8.html + gobbler/ | second artifact, version 9 (page as v8; Gobbler lane evidence updated) | page unchanged |
+| director-webgpu-v10.html + gobbler/ | second artifact, version 10 (Last Orchard in Large; clocks frozen during conversion) | sha256 aee839a552148714a85fd20711afd9f0c3247d9a976599cfe44e6e863ddf40d3 |

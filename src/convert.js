@@ -7,7 +7,7 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 window.THREE = THREE; window.GLTFExporter = GLTFExporter;
 
 // the bridge's own drawing loop runs only while it is converting: its hidden canvas is not looked at
-let working = 1; window.__convDraws = () => working > 0;
+let working = 1, tick = null; window.__convDraws = () => working > 0;
 const inject = (id) => { const s = document.createElement('script'); s.textContent = document.getElementById(id).textContent.replace('const loop = () => { this.frame(); this._raf', 'const loop = () => { if (window.__convDraws()) this.frame(); this._raf'); document.body.appendChild(s); };
 let body = null;
 const ready = (async () => {
@@ -22,7 +22,11 @@ const ready = (async () => {
 const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><X3D profile="Interactive" version="4.0"><Scene><Viewpoint/></Scene></X3D>';
 // the hidden world is only for converting: empty it afterwards, or three.js goes on drawing the scene beside the two engines
 async function convert(xml) {
-  working++; try { return await build(xml); } finally { try { await X3DSAI.B.replaceWorld(await X3DSAI.B.createX3DFromString(EMPTY)); } catch (e) { console.warn('converter: could not empty its world', e); } working--; }
+  working++;
+  // the clocks stand still while a scene is converted: a running loop would be exported part-way through its cycle, and its value
+  // would move on again before the mapper compares it with the X3D (which then drops the ROUTE, or not, by chance)
+  await ready; tick ||= window.__R.tickTimeSensor; window.__R.tickTimeSensor = () => {};
+  try { return await build(xml); } finally { try { await X3DSAI.B.replaceWorld(await X3DSAI.B.createX3DFromString(EMPTY)); } catch (e) { console.warn('converter: could not empty its world', e); } if (!--working) window.__R.tickTimeSensor = tick; }
 }
 async function build(xml) {
   await ready;

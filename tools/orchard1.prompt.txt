@@ -1,0 +1,17 @@
+Build THE LAST ORCHARD OF A DYING STAR at full scale. Use these exact counts, with nested Repeats, and finish every item; do not simplify or shrink.
+
+SKY: one emissive star, radius 1.6, at 0 9 0, click it to fire everything in FINALE. Around it 5 tilted orrery rings, each an animated Transform holding 160 InstancedShapes boxes in its own hue, spinning at 7, 11, 13, 17 and 19 s. Two opposite polar jets, ParticleSystem 12000 particles each, white to blue to violet.
+
+GROUND: a 60 x 60 phyllotaxis-terraced island in Bake, 2400 pieces, height from layered sin waves, hue from teal valleys to gold peaks.
+
+ORCHARD: 36 trees on a double spiral. Each tree: baked trunk, a swaying crown (nested OrientationInterpolators, 5 to 9 s, phase by tree index), and 5 fruit that orbit the crown on their own pivot. That is 36 crowns and 180 animated fruit.
+
+CREATURES: a 64-segment serpent swimming a torus-knot path through the trees, one PositionInterpolator per segment with 33 keys, phase-shifted so it flows. A flock of 40 wing-flapping birds (body, two wings each) circling in three counter-rotating rings.
+
+WATER: 400 pillars in a travelling interference wave around the island, every pillar its own interpolator.
+
+EMBERS: 6 ParticleSystems, 2500 each, on moving Transforms, gold to crimson.
+
+FINALE on click, 6 s: the star pulses to 2x and back, all 5 rings tilt, 24 petals unfold from its base.
+
+Never rotate 180 degrees between keys, never jump hue more than 0.3 between colour keys, expect AGREE everywhere.
