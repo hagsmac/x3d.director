@@ -58,6 +58,7 @@
     for (const G of groups.values()) {
       const a = Object.assign({}, G.mt.a), color = !G.own && G.field !== 'emissiveColor'; if (color) a[G.field] = '1 1 1';
       const many = color || (!G.own && G.C.size > 1);
+      if (many) a[G.field] = '1 1 1';   // X3D's Color replaces the material colour; the bridge multiplies the two, so make that factor white
       out += `<Shape><Appearance><${G.mt.tag}${attrs(a)}/></Appearance><IndexedFaceSet solid="true"${many ? ` colorPerVertex="false" colorIndex="${G.CI.join(' ')}"` : ''} coordIndex="${G.F.join(' ')}"><Coordinate point="${G.P.join(' ')}"/>${many ? `<Color color="${[...G.C.keys()].join(' ')}"/>` : ''}</IndexedFaceSet></Shape>`;
     }
     return { x3d: out, pieces };

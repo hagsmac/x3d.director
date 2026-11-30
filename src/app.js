@@ -184,7 +184,9 @@ async function load(sc, opts = {}) {
       R = Math.max(1e-3, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]));
     }
     chans.push(Object.assign({}, ch, { ts: c.ts, loop: c.loop, cycle: c.cycleInterval, trigger: c.trigger, R, key: chanKey(c.ts, ch),
-      bins: new Array(BINS).fill(null), binsG: new Array(BINS).fill(null), errs: [], all: [] }));
+      // samples are matched by clock fraction. The suite keeps the judge's 480 slices; elsewhere a long loop gets more, so one slice
+      // is never wider than about 8 ms (480 slices of a 40 s loop are 83 ms: a fast turn moves 10 degrees inside one)
+      nb: sc.judge ? BINS : Math.min(6000, Math.max(BINS, Math.round(c.cycleInterval * 120))), bins: [], binsG: [], errs: [], all: [] }));
   }
   // X_ITE: the X3D from memory
   const xs = await XB.createX3DFromString(sc.x3d); await XB.replaceWorld(xs);
@@ -223,12 +225,17 @@ async function load(sc, opts = {}) {
       if (clickBabylon(target)) flash('gflash', 'click from X_ITE → pick on ' + target + ' → event/onSelect');
     });
   }
-  // X_ITE's clocks run while Babylon is still loading, which a large scene makes plain to see. Line Babylon's looping clocks up with
-  // X_ITE once, for looks: loops are compared on phase, so this changes no grade. The 55-scene suite is left exactly as it is.
-  if (!sc.judge) { await sleep(0.2); if (token !== loadToken) return false;
-    for (const c of sc.clocks) if (c.loop && c.trigger === 'load') {
-      const g = scene.animationGroups.find((x) => x.name === c.ts), f = fracXNow(c); if (g && g.isPlaying && f !== null) g.goToFrame(g.from + f * (g.to - g.from));
-    } }
+  // X_ITE's looping clocks run on wall time, Babylon's start when it has loaded, so a long loop can be seconds apart in the two
+  // views: too far for the referee to match samples. Restart X_ITE's clocks at Babylon's phase (Babylon's graph cannot be
+  // seeked). Loops are compared at the same clock fraction, so the grade rules are untouched; the 55-scene suite is left as it was.
+  if (!sc.judge) {
+    const loops = sc.clocks.filter((c) => c.loop && c.trigger === 'load'), phase = (c) => fracGNow({ ts: c.ts, loop: true, cycle: c.cycleInterval });
+    for (let tries = 0; tries < 20 && loops.some((c) => phase(c) === null); tries++) await sleep(0.15);   // a heavy scene starts late
+    if (token !== loadToken) return false;
+    for (const c of loops) XB.currentScene.getNamedNode(c.ts).enabled = false;
+    await sleep(0.2); if (token !== loadToken) return false;
+    for (const c of loops) { const t = XB.currentScene.getNamedNode(c.ts), f = phase(c); if (f !== null) t.startTime = Date.now() / 1000 - f * c.cycleInterval; t.enabled = true; }
+  }
   loadedAt = now();
   renderHood(sc, gltf);
   renderRows(compat);
@@ -272,7 +279,7 @@ function step(ch, i, t, settled) {
   if (fx !== null || fg !== null) ch.started = true;
   const click = ch.trigger.startsWith('select');
   let e = null;
-  const kx = fx !== null ? Math.min(BINS - 1, Math.floor(fx * BINS)) : -1, kg = fg !== null ? Math.min(BINS - 1, Math.floor(fg * BINS)) : -1;
+  const kx = fx !== null ? Math.min(ch.nb - 1, Math.floor(fx * ch.nb)) : -1, kg = fg !== null ? Math.min(ch.nb - 1, Math.floor(fg * ch.nb)) : -1;
   if (kx >= 0) ch.bins[kx] = a;
   if (kg >= 0 && settled) ch.binsG[kg] = b;
   const pairs = [];
