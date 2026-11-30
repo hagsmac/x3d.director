@@ -60,6 +60,40 @@ try { XB.setBrowserOption('Notifications', false); XB.setBrowserOption('Timings'
 const engine = new BABYLON.Engine($('bab'), true, { preserveDrawingBuffer: true, stencil: true });
 BABYLON.SceneLoader.OnPluginActivatedObservable.add((p) => { if (p.name === 'gltf') p.animationStartMode = BABYLON.GLTFLoaderAnimationStartMode.NONE; });
 addEventListener('resize', () => engine.resize());
+// x3d.wgpu: the third engine (src/wgpu.js)
+Wgpu.ready.then((ok) => { $('weng').textContent = ok ? 'x3d.wgpu · ' + Wgpu.backend : 'x3d.wgpu: not available';
+  if (!ok) warn('wwarn', 'x3d.wgpu could not start here: ' + Wgpu.error.slice(0, 160)); });
+Wgpu.onclick = (fx, fy) => {
+  if (!scene || !cur) return;
+  if (Wgpu.moved) return flash('wflash', 'Reload to put the camera back, then click');
+  const targets = new Set(cur.clocks.filter((c) => c.trigger.startsWith('select')).map((c) => c.trigger.split(':')[1]));
+  const h = scene.pick(fx * engine.getRenderWidth(), fy * engine.getRenderHeight()); let n = h && h.hit ? h.pickedMesh : null;
+  while (n && !targets.has(n.name)) n = n.parent;
+  if (n && clickBabylon(n.name)) flash('wflash', 'click on ' + n.name + ' → all three engines');
+};
+const extras = () => { const on = $('extras').checked; Wgpu.option('shadows', +on); Wgpu.option('bloom', on ? 0.25 : 0); Wgpu.option('tone_map', on ? 1 : 0); Wgpu.option('exposure', 1); };
+// X3D colours are display values and X3D has a headlight; glTF's are linear and it has none. The bridge writes the authored
+// numbers, so Babylon's sRGB encode brightens them. "Match" shows Babylon's output unencoded under X3D's own lights.
+function x3dColour(sc) {
+  if (!$('match').checked) { new BABYLON.HemisphericLight('h', new BABYLON.Vector3(0, 1, 0), scene); return; }
+  scene.imageProcessingConfiguration.applyByPostProcess = true;   // and no post process: the shader's values reach the screen as they are
+  const attr = (t, n) => (t.match(new RegExp('\\b' + n + '\\s*=\\s*["\']([^"\']*)')) || [])[1], nums = (v) => v.trim().split(/[\s,]+/).map(Number);
+  // the bridge's exporter loses a light's direction (three keeps it in a target, glTF in the node's rotation) and glTF has no
+  // constant attenuation: take both from the X3D. Lights are in the same order in the two files.
+  const tags = [...sc.x3d.matchAll(/<(Directional|Point|Spot)Light\b[^>]*>/g)];
+  for (const kind of ['Directional', 'Point', 'Spot']) {
+    const L = scene.lights.filter((l) => l.getClassName() === kind + 'Light'), T = tags.filter((t) => t[1] === kind);
+    if (L.length === T.length) L.forEach((l, i) => { const d = attr(T[i][0], 'direction'); if (l.direction && kind !== 'Point') l.direction = BABYLON.Vector3.FromArray(d ? nums(d) : [0, 0, -1]).normalize();
+      l.intensity = Number(attr(T[i][0], 'intensity') ?? 1) * Math.PI; l.specular = new BABYLON.Color3(0, 0, 0); if (kind !== 'Directional') { l.falloffType = BABYLON.Light.FALLOFF_STANDARD; l.range = 1e6; } });
+  }
+  if (!/<PhysicalMaterial\b/.test(sc.x3d)) for (const m of scene.materials) if (m.getClassName() === 'PBRMaterial') { m.metallicF0Factor = 0; m.usePhysicalLightFalloff = false; if (m.brdf && 'baseDiffuseModel' in m.brdf) m.brdf.baseDiffuseModel = 2; }   // Lambert, as X3D's Material without specularColor
+  if (!/<NavigationInfo\b[^>]*headlight\s*=\s*["']false/.test(sc.x3d)) {
+    const l = new BABYLON.DirectionalLight('x3d-headlight', new BABYLON.Vector3(0, 0, 1), scene);
+    l.intensity = Math.PI; l.specular = new BABYLON.Color3(0, 0, 0);
+    scene.onBeforeRenderObservable.add(() => { if (scene.activeCamera) l.direction.copyFrom(scene.activeCamera.getForwardRay(1).direction); });
+  }
+  for (const m of scene.materials) m.maxSimultaneousLights = Math.max(4, scene.lights.length);
+}
 let scene = null;
 engine.runRenderLoop(() => { if (scene && scene.activeCamera && !scene.isDisposed) scene.render(); });
 $('xeng').textContent = 'X_ITE ' + XB.version;
@@ -186,29 +220,34 @@ async function load(sc, opts = {}) {
     chans.push(Object.assign({}, ch, { ts: c.ts, loop: c.loop, cycle: c.cycleInterval, trigger: c.trigger, R, key: chanKey(c.ts, ch),
       // samples are matched by clock fraction. The suite keeps the judge's 480 slices; elsewhere a long loop gets more, so one slice
       // is never wider than about 8 ms (480 slices of a 40 s loop are 83 ms: a fast turn moves 10 degrees inside one)
-      nb: sc.judge ? BINS : Math.min(6000, Math.max(BINS, Math.round(c.cycleInterval * 120))), bins: [], binsG: [], errs: [], all: [] }));
+      nb: sc.judge ? BINS : Math.min(6000, Math.max(BINS, Math.round(c.cycleInterval * 120))), bins: [], binsG: [], errs: [], all: [], binsW: [], errsW: [], allW: [] }));
   }
   // X_ITE: the X3D from memory
   const xs = await XB.createX3DFromString(sc.x3d); await XB.replaceWorld(xs);
   if (token !== loadToken) return false;
   warn('xwarn', /<(Viewpoint|OrthoViewpoint)\b/.test(sc.x3d) ? null : 'No Viewpoint in this X3D: X_ITE shows its default view (0 0 10)');
+  // x3d.wgpu: the same X3D (with InstancedShapes still in it), its clock starting now
+  $('wfile').textContent = sc.id + '.x3d';
+  try { if (await Wgpu.load(Macro.native(sc.x3d), chans.map(Wgpu.line))) { extras(); warn('wwarn', Wgpu.losses.length ? 'not drawn by x3d.wgpu: ' + Wgpu.losses.join(', ') : null); } } catch (e) { warn('wwarn', 'x3d.wgpu: ' + String(e.message || e).slice(0, 160)); }
+  if (token !== loadToken) return false;
   // Babylon: the glTF from memory
   if (scene) scene.dispose();
   scene = new BABYLON.Scene(engine);
-  new BABYLON.HemisphericLight('h', new BABYLON.Vector3(0, 1, 0), scene);
   const sky = sc.x3d.match(/skyColor="([\d.\s]+)"/), v = sky ? sky[1].trim().split(/\s+/).map(Number) : [0, 0, 0];
   scene.clearColor = new BABYLON.Color4(v[0], v[1], v[2], 1);
   const gltf = compat ? JSON.stringify(compatVisMeshes(JSON.parse(sc.gltf))) : sc.gltf;
   await BABYLON.SceneLoader.AppendAsync('', 'data:' + gltf, scene, null, '.gltf');
   if (token !== loadToken) return false;
+  x3dColour(sc);
   let cam = scene.cameras.find((c) => c.name === 'x3d-camera') || scene.cameras[0];
-  if (cam) { scene.activeCamera = cam; warn('gwarn', null); }
+  if (cam) { scene.activeCamera = cam; warn('gwarn', /<ParticleSystem\b/.test(sc.x3d) ? 'glTF has no particles: the ParticleSystem plays in X_ITE and x3d.wgpu only' : null); }
   else {
     const { min, max } = scene.getWorldExtends(), mid = min.add(max).scale(0.5), r = Math.max(1, max.subtract(min).length());
     cam = new BABYLON.ArcRotateCamera('fallback-camera', -Math.PI / 2, Math.PI / 2.4, r * 2.2, mid, scene);
     cam.attachControl($('bab'), true); scene.activeCamera = cam;
     warn('gwarn', 'No camera in this glTF: showing a fallback orbit camera (drag to orbit)');
   }
+  const wgClicked = new Map();
   // click forwarding both ways (see the published demo): Babylon -> touchTime into X3D, X3D -> a pick on Babylon's node
   for (const g of scene.animationGroups) g.onAnimationGroupPlayObservable.add(() => {
     const c = sc.clocks.find((x) => x.ts === g.name); if (!c || !c.trigger.startsWith('select')) return;
@@ -219,6 +258,7 @@ async function load(sc, opts = {}) {
   for (const c of sc.clocks) if (c.trigger.startsWith('select')) {
     const target = c.trigger.split(':')[1];
     XB.currentScene.getNamedNode(c.ts).addFieldCallback('director', 'isActive', (val) => {
+      if (val && now() - (wgClicked.get(target) ?? -9) > 0.4) { wgClicked.set(target, now()); Wgpu.click(target); }   // every sensor of that target, once
       if (!val || now() - lastForward.x < 0.5) return;
       const g = scene.animationGroups.find((x) => x.name === c.ts); if (g && g.isPlaying) return;
       lastForward.g = now();
@@ -235,12 +275,13 @@ async function load(sc, opts = {}) {
     for (const c of loops) XB.currentScene.getNamedNode(c.ts).enabled = false;
     await sleep(0.2); if (token !== loadToken) return false;
     for (const c of loops) { const t = XB.currentScene.getNamedNode(c.ts), f = phase(c); if (f !== null) t.startTime = Date.now() / 1000 - f * c.cycleInterval; t.enabled = true; }
+    if (loops.length) Wgpu.t0 = XB.currentScene.getNamedNode(loops[0].ts).startTime;   // x3d.wgpu's loops all start at its time 0
   }
   loadedAt = now();
   renderHood(sc, gltf);
   renderRows(compat);
   const clicks = [...new Set(sc.clocks.filter((c) => c.trigger.startsWith('select')).map((c) => c.trigger.split(':')[1]))];
-  if (clicks.length) put($('hint'), el('b', null, 'Click '), clicks.slice(0, 4).map((n, i) => [i ? ' or ' : '', el('code', null, n)]), clicks.length > 4 ? ' or any of ' + (clicks.length - 4) + ' more' : '', ' in either view: the click goes to both engines.');
+  if (clicks.length) put($('hint'), el('b', null, 'Click '), clicks.slice(0, 4).map((n, i) => [i ? ' or ' : '', el('code', null, n)]), clicks.length > 4 ? ' or any of ' + (clicks.length - 4) + ' more' : '', ' in any view: the click goes to all the engines.');
   else put($('hint'), 'Runs by itself from load.', hasVis(sc) && !compat ? [' ', el('b', null, 'Watch the right view: '), 'Babylon 9.32 animates visibility only on a node\'s own meshes (FM 626); tick the workaround.'] : null);
   if (!opts.quiet) document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('on', t.dataset.id === sc.id));
   return true;
@@ -260,12 +301,14 @@ function renderRows(compat) {
       el('td', null, el('code', null, ch.key)),
       el('td', null, el('div', { style: 'display:flex;align-items:center;gap:10px' }, meter, el('span', { id: 'v' + i, class: 'rec' }, '…'))),
       el('td', null, el('span', { class: 'grade WAIT', id: 'g' + i }, 'WAIT')),
+      el('td', { class: 'rec' }, el('span', { class: 'grade WAIT', id: 'wg' + i }, 'WAIT'), ' ', el('span', { id: 'wv' + i }, '')),
       el('td', { class: 'rec' }, rec ? [gradeTag(rec.grade), ' p95 ', rec.p95, ' ', rec.unit === 'deg' ? '°' : rec.unit] : cur.judge ? '(not recorded)' : 'live only'));
   });
-  put($('rows'), rows.length ? rows : el('tr', null, el('td', { colspan: 4, class: 'rec' }, 'No mapped channel to grade in this scene.')));
+  put($('rows'), rows.length ? rows : el('tr', null, el('td', { colspan: 5, class: 'rec' }, 'No mapped channel to grade in this scene.')));
 }
 function tick() {
   requestAnimationFrame(tick);
+  Wgpu.frame();
   if (!scene || !chans.length || !XB.currentScene) return;
   frame++;
   const t = now(), settled = t - loadedAt > SETTLE;
@@ -278,6 +321,7 @@ function step(ch, i, t, settled) {
   const fx = fracX(ch), fg = fracG(ch);
   if (fx !== null || fg !== null) ch.started = true;
   const click = ch.trigger.startsWith('select');
+  stepW(ch, i, t, settled, a, fx, click);
   let e = null;
   const kx = fx !== null ? Math.min(ch.nb - 1, Math.floor(fx * ch.nb)) : -1, kg = fg !== null ? Math.min(ch.nb - 1, Math.floor(fg * ch.nb)) : -1;
   if (kx >= 0) ch.bins[kx] = a;
@@ -304,6 +348,30 @@ function step(ch, i, t, settled) {
   const ge = $('g' + i);
   ge.className = 'grade ' + (holding && g === 'AGREE' ? 'HOLD' : g);
   ge.textContent = holding && g === 'AGREE' ? 'HOLD ✓' : g;
+}
+// x3d.wgpu against X_ITE, by the same rule: samples at the same clock fraction; before a click, nothing may move
+function stepW(ch, i, t, settled, a, fx, click) {
+  const b = Wgpu.read(ch, i); if (!b) return;
+  const fw = Wgpu.fraction(i); let e = null;
+  const kx = fx !== null ? Math.min(ch.nb - 1, Math.floor(fx * ch.nb)) : -1, kw = fw !== null ? Math.min(ch.nb - 1, Math.floor(fw * ch.nb)) : -1;
+  if (kw >= 0 && settled) ch.binsW[kw] = b;
+  const pairs = [];
+  if (kx >= 0 && ch.binsW[kx]) pairs.push(err(ch, a, ch.binsW[kx]));
+  if (kw >= 0 && settled && ch.bins[kw]) pairs.push(err(ch, ch.bins[kw], b));
+  if (pairs.length) e = Math.max(...pairs);
+  else if (fx === null && fw === null && (click || settled)) e = err(ch, a, b);
+  if (e === null) return;
+  ch.errsW.push([t, e]); ch.allW.push(e);
+  while (ch.errsW.length && ch.errsW[0][0] < t - WINDOW) ch.errsW.shift();
+  if (t - (ch.shownW || 0) < 0.4) return;
+  ch.shownW = t;
+  const v = pOf(ch, ch.errsW.map((x) => x[1])), g = gradeOf(ch, v), ge = $('wg' + i); if (!ge) return;
+  const holding = fx === null && fw === null && click && !ch.started && g === 'AGREE';
+  ge.className = 'grade ' + (holding ? 'HOLD' : g); ge.textContent = holding ? 'HOLD ✓' : g; $('wv' + i).textContent = fmtV(ch, v);
+}
+const pOf = (ch, xs) => { if (ch.kind === 'vis') return xs.reduce((m, x) => m + x, 0) / xs.length; const s = [...xs].sort((p, q) => p - q); return s[Math.min(s.length - 1, Math.floor(0.95 * (s.length - 1)))]; };
+function wgpuVerdicts() {
+  return chans.map((ch) => { if (!ch.allW.length || (ch.trigger.startsWith('select') && !ch.started)) return { key: ch.key, grade: 'WAIT' }; const v = pOf(ch, ch.allW); return { key: ch.key, grade: gradeOf(ch, v), text: fmtV(ch, v), kind: ch.kind, field: ch.field }; });
 }
 // the run's verdict for each channel: p95 over every compared sample since load (vis: the share of mismatched samples)
 function verdicts() {
@@ -407,11 +475,13 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'panel-' + t.dataset.tab));
 }));
 $('compat').addEventListener('change', () => cur && load(cur));
+$('match').addEventListener('change', () => cur && load(cur));
+$('extras').addEventListener('change', extras);
 $('reload').addEventListener('click', () => cur && load(cur));
 $('runAll').addEventListener('click', (e) => { runAll.force = e.shiftKey; runAll(); });
 $('suiteCount').textContent = SUITE.length;
 $('runAll').textContent = 'Run all ' + SUITE.length + ' live';
-window.Stage = { load, exercise, verdicts, current: () => cur, el, put, gradeTag, $, Store, data: DATA, worst };
+window.Stage = { load, exercise, verdicts, wgpuVerdicts, current: () => cur, el, put, gradeTag, $, Store, data: DATA, worst };
 (async () => {
   for (const sc of SUITE) { const c = await Store.get(liveKey(sc)); if (c) live[sc.id] = Object.assign(c, { cached: true }); }
   renderTiles(); renderFacts();

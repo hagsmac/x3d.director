@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..'), port = Number(process.argv[2] || 8891);
 const CDN = 'https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com https://code.jquery.com';
-const CSP = [`default-src 'none'`, `script-src 'unsafe-inline' ${CDN}`, `style-src 'unsafe-inline' https://fonts.googleapis.com`,
+const CSP = [`default-src 'none'`, `script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: ${CDN}`, `style-src 'unsafe-inline' https://fonts.googleapis.com`,
   `font-src https://fonts.gstatic.com data:`, `img-src data: blob:`, `media-src data: blob:`, `connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com`,
   `worker-src blob:`].join('; ');
 http.createServer((q, r) => {

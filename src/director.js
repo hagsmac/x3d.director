@@ -71,7 +71,7 @@
   function brief(userText, intent) {
     const last = lastResult ? `\nThe referee's verdict on your last scene "${lastScene.title}": ${terse(lastResult) || 'nothing graded'}${lastScene.unmapped.length ? '; ROUTEs the bridge did not map: ' + lastScene.unmapped.join('; ') : ''}.` : '';
     const convo = history.slice(-8).map((h) => (h.role === 'user' ? 'User: ' : h.role === 'referee' ? 'Referee: ' : 'Director: ') + h.text).join('\n');
-    return `You are the Director inside a live demo for an X3D expert. The page takes the X3D 4.0 scene you write, converts it to glTF 2.0 + KHR_interactivity with x3d.export (in the browser), plays the X3D in X_ITE 16.6 and the glTF in Babylon.js 9.32 side by side, and a referee grades every animated channel: AGREE (within 2 % of the motion, 2 degrees, 0.02 colour), NEAR (within 8 %), FAR. Your claims are measured, so be precise and honest about what you expect.
+    return `You are the Director inside a live demo for an X3D expert. The page takes the X3D 4.0 scene you write, converts it to glTF 2.0 + KHR_interactivity with x3d.export (in the browser), plays the X3D in X_ITE 16.6, the glTF in Babylon.js 9.32 and the X3D again in x3d.wgpu (Rust on WebGPU) side by side, and a referee grades every animated channel: AGREE (within 2 % of the motion, 2 degrees, 0.02 colour), NEAR (within 8 %), FAR. Your claims are measured, so be precise and honest about what you expect.
 
 Reply with exactly two things and nothing else: first one JSON object on one line, then the X3D in one code fence:
 {"say": "one or two sentences to the user", "title": "short-kebab-name", "expect": "what should move, and for a break attempt your hypothesis of where the engines will disagree"}
@@ -86,7 +86,7 @@ Use <Bake>...</Bake> for anything that does not move by itself: the page merges 
 
 Rules for x3d (the page rejects anything else):
 - One Scene with one Viewpoint that frames the whole scene (position, orientation, fieldOfView), <DirectionalLight direction="-0.3 -0.6 -1"/>, and a Background skyColor if you like. Prefer emissive and diffuse colours: there is no environment map, so metals look black.
-- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, Extrusion, IndexedFaceSet, ElevationGrid, Coordinate, Background, PointLight, SpotLight, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE, Repeat, Bake. Boxes are cheapest; spheres are the heaviest, so keep them under 150.
+- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, Extrusion, IndexedFaceSet, ElevationGrid, Coordinate, Background, PointLight, SpotLight, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE, Repeat, Bake, InstancedShapes, and ParticleSystem with ConeEmitter, PointEmitter, ExplosionEmitter, ForcePhysicsModel, WindPhysicsModel, BoundedPhysicsModel, Color (with colorKey on the ParticleSystem). InstancedShapes (an extension; x3d.wgpu draws it with GPU instancing) takes translation, rotation, scale, color lists, one entry per copy, and holds primitive Shapes: use it for hundreds of equal static pieces. ParticleSystem stands where a Shape does (never inside a Shape) and holds its own Appearance with an UnlitMaterial, its emitter, physics models and Color: use it when asked for fire, sparks, fountains or smoke (maxParticles up to 60000, particleSize about 0.05); glTF cannot carry it, so it is not graded. Boxes are cheapest; spheres are the heaviest, so keep them under 150.
 - What the bridge maps: TimeSensor.fraction_changed -> interpolator set_fraction; PositionInterpolator -> Transform translation or scale; OrientationInterpolator -> Transform rotation; ColorInterpolator -> Material diffuseColor/emissiveColor, PhysicalMaterial baseColor, UnlitMaterial emissiveColor; ScalarInterpolator -> transparency; IntegerSequencer -> Switch whichChoice; BooleanSequencer -> Transform visible; TouchSensor.touchTime -> TimeSensor startTime. A TouchSensor sits inside a DEF'd Transform. A looping clock: loop="true"; a clicked looping clock also needs startTime="1e30".
 - Every TimeSensor, interpolator, ROUTE end and animated node has a DEF. Keys run from 0 to 1 and increase. Rotation keys are less than 180 degrees apart: a full turn needs at least 4 steps. To rotate about a pivot, nest Transforms; do not use center. One clock per animated field.
 - You may USE a Material or a geometry, but never USE a Transform that is animated. No Text, ImageTexture, Script, Inline, Sound, PROTO, or any url.
@@ -106,7 +106,8 @@ User (${intent}): ${userText}`;
     return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), src: x3d, x3d: window.Macro.expand(x3d) };
   }
   const ALLOWED = new Set(['X3D', 'head', 'meta', 'component', 'Scene', 'Viewpoint', 'DirectionalLight', 'NavigationInfo', 'Background', 'WorldInfo', 'Transform', 'Group', 'Switch', 'Shape', 'Appearance', 'Material', 'PhysicalMaterial', 'UnlitMaterial',
-    'Box', 'Sphere', 'Cone', 'Cylinder', 'Extrusion', 'IndexedFaceSet', 'ElevationGrid', 'Coordinate', 'Color', 'PointLight', 'SpotLight', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
+    'Box', 'Sphere', 'Cone', 'Cylinder', 'Extrusion', 'IndexedFaceSet', 'ElevationGrid', 'Coordinate', 'Color', 'PointLight', 'SpotLight', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE',
+    'ParticleSystem', 'ConeEmitter', 'PointEmitter', 'ExplosionEmitter', 'ForcePhysicsModel', 'WindPhysicsModel', 'BoundedPhysicsModel']);
   function check(x3d) {
     if (x3d.length > 24000000) return 'longer than 24,000,000 characters after <Repeat> and <Bake>';
     const shapes = (x3d.match(/<Shape\b/g) || []).length; if (shapes > 3000) return shapes + ' shapes; 3000 is the most this page plays';
@@ -196,11 +197,11 @@ User (${intent}): ${userText}`;
       const sc = { id: reply.title, title: reply.title, desc: reply.expect, family: 'director', x3d: reply.x3d, gltf: conv.gltf, clocks: conv.clocks, ledger: conv.ledger, select: conv.select, convergence: conv.convergence, judge: null, lost: conv.lost };
       const unmapped = conv.ledger.filter((l) => !l.mapped).map((l) => (l.route || '') + ' (' + (l.why || '') + ')');
       lastScene = Object.assign(sc, { unmapped, prompt: text, intent, say: reply.say, expect: reply.expect }); lastResult = null; lastRec = rec;
-      const mapped = wait.lastChild; mapped.textContent = ''; wait.lastChild.textContent = 'ROUTEs mapped ' + conv.ledger.filter((l) => l.mapped).length + ' of ' + conv.ledger.length + (conv.convergence.length ? ' · convergence FAILED: ' + conv.convergence.slice(0, 2).join('; ') : ' · convergence exact') + ' · playing both…';
+      const mapped = wait.lastChild; mapped.textContent = ''; wait.lastChild.textContent = 'ROUTEs mapped ' + conv.ledger.filter((l) => l.mapped).length + ' of ' + conv.ledger.length + (conv.convergence.length ? ' · convergence FAILED: ' + conv.convergence.slice(0, 2).join('; ') : ' · convergence exact') + ' · playing all three…';
       await window.Stage.load(sc);
       const v = await window.Stage.exercise(sc);
       lastResult = v;
-      mapped.textContent = mapped.textContent.replace(' · playing both…', '');
+      mapped.textContent = mapped.textContent.replace(' · playing all three…', '');
       const full = experimentX3D(sc, v, rec.ai), small = full.length < 60000 && sc.gltf.length < 40000;   // a big scene keeps its short source; the page makes the rest again
       Object.assign(rec, small ? { x3d: full, gltf: sc.gltf, clocks: sc.clocks, ledger: sc.ledger, select: sc.select, convergence: sc.convergence } : { x3d: null, gltf: null, clocks: null }, { verdict: v, grade: worst(v.map((x) => x.grade)) });
       const kept = await keep(rec);
@@ -305,7 +306,7 @@ User (${intent}): ${userText}`;
     put($('largeNote'), note || 'Each opens by converting to glTF in this page (a few seconds), then plays and is graded.');
     put($('largeTiles'), LARGE.map((L, i) => el('button', { class: 'tile' + (largeOn === L.id ? ' on' : ''), title: L.desc, onclick: () => openLarge(L) },
       el('div', { class: 'tt' }, L.id.replace(/-/g, ' ')), el('div', { class: 'tf' }, L.shapes.toLocaleString('en') + ' pieces · ' + L.clocks + ' clocks · ' + L.routes + ' ROUTEs'),
-      el('div', { class: 'tg' }, el('span', { class: 'dot ' + (got[i] ? got[i].grade : 'WAIT') }), got[i] ? got[i].agree + ' of ' + got[i].n + ' channels AGREE' : 'not graded here yet'))));
+      el('div', { class: 'tg' }, el('span', { class: 'dot ' + (got[i] ? got[i].grade : 'WAIT') }), got[i] ? got[i].agree + ' of ' + got[i].n + ' AGREE' + (got[i].w != null ? ' · wgpu ' + got[i].w : '') : 'not graded here yet'))));
   }
   async function openLarge(L) {
     if (largeBusy || busy) return; largeBusy = true; largeOn = L.id;
@@ -314,8 +315,9 @@ User (${intent}): ${userText}`;
       const x3d = window.Macro.expand(L.x3d), c = await window.Converter.convert(x3d), sc = Object.assign({ id: L.id, title: L.id, desc: L.desc, family: 'large', x3d, judge: null }, c);
       renderLarge('Playing ' + L.id + '; grading…'); await window.Stage.load(sc);
       const v = await window.Stage.exercise(sc), agree = v.filter((x) => x.grade === 'AGREE').length, mapped = c.ledger.filter((l) => l.mapped).length;
-      await Store.set(largeKey(L), { grade: worst(v.map((x) => x.grade)), agree, n: v.length });
-      renderLarge(L.id + ': ROUTEs mapped ' + mapped + ' of ' + c.ledger.length + ', convergence ' + (c.convergence.length ? 'FAILED' : 'exact') + ', ' + agree + ' of ' + v.length + ' channels AGREE.');
+      const wv = window.Wgpu.v ? window.Stage.wgpuVerdicts() : [], wn = wv.length, wa = wv.filter((x) => x.grade === 'AGREE').length;
+      await Store.set(largeKey(L), { w: wn ? wa : null, grade: worst(v.map((x) => x.grade)), agree, n: v.length });
+      renderLarge(L.id + ': ROUTEs mapped ' + mapped + ' of ' + c.ledger.length + ', convergence ' + (c.convergence.length ? 'FAILED' : 'exact') + ', ' + agree + ' of ' + v.length + ' channels AGREE.' + (wn ? ' x3d.wgpu (' + window.Wgpu.backend + '): ' + wa + ' of ' + wn + ' AGREE.' : ''));
     } catch (e) { renderLarge('Could not play ' + L.id + ': ' + String(e.message || e).slice(0, 160)); } finally { largeBusy = false; }
   }
 

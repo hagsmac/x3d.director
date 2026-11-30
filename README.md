@@ -41,3 +41,11 @@ Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with it
 - **The real claude.ai artifact:** its sandbox, its Content-Security-Policy, and its `window.claude` and `window.storage` APIs. The local server models the documented policy; the API names come from third-party write-ups.
 - **Which model answers:** the page names `claude-haiku-5-5`; where a viewer cannot use it, claude.ai answers with its quick tier.
 - **Real GPUs, Safari and Firefox:** not measured.
+
+## WebGPU edition (branch `webgpu`)
+A separate page and a separate artifact; the first edition stays as `releases/director-v7.html` on `main` (tag `artifact-1-v7`).
+- Third engine: `wgpu/` holds x3d.wgpu built for the browser (branch `director-webgpu` of x3d.wgpu, commit eea00d5): with `RUSTFLAGS="--remap-path-prefix=$HOME/.cargo=/cargo"` (keeps local paths out of the page), `cargo build -p x3d-web --target wasm32-unknown-unknown --profile web`, then `wasm-bindgen --target web --no-typescript --out-dir wgpu …/x3d_web.wasm` (0.2.130). `tools/build.mjs` inlines it (gzip, base64).
+- `src/wgpu.js`: loads it, forwards clicks, reads its channels; the referee grades it against X_ITE by the same rules. `?wgpu=gl` tries the WebGL2 fallback.
+- Colour: "Match X3D colour" shows Babylon's output unencoded under X3D's lights. Why it is needed: the bridge writes X3D's display-value colours into glTF's linear fields, and loses light directions (three keeps them in a target, GLTFExporter writes the node's rotation).
+- `tools/webgpu3.py`: three showpieces (InstancedShapes, ParticleSystem).
+- `node tools/serve.mjs 8892`.

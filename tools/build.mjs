@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { gzipSync } from 'node:zlib';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..'), LOOM = resolve(HERE, '..', 'loomx');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -15,7 +16,8 @@ const bundle = createRequire(import.meta.url)(join(LOOM, 'x3d.threejs', 'bridge'
 const bg = rd(join(LOOM, 'x3d.export', 'src', 'behaviour-gltf.js'));
 const xiteCss = rd(join(LOOM, 'x3d.threejs', 'bridge', 'node_modules', 'x_ite', 'dist', 'x_ite.css')).replace(/url\([^)]*\)/g, 'none');   // its images are for the splash and menus, both off; the artifact blocks external images anyway
 
-const inputs = [bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'repeat.js', 'bake.js', 'director.js'].map((f) => rd(join(SRC, f))),
+const wasm = readFileSync(join(HERE, 'wgpu', 'x3d_web_bg.wasm')), glue = rd(join(HERE, 'wgpu', 'x3d_web.js'));   // x3d.wgpu, built by its web/build.sh recipe
+const inputs = [wasm, glue, bundle, bg, xiteCss, ...['page.html', 'style.css', 'app.js', 'convert.js', 'wgpu.js', 'repeat.js', 'bake.js', 'director.js'].map((f) => rd(join(SRC, f))),
   rd(join(B, 'behaviour.json')), existsSync(join(B, 'behaviour-judge.json')) ? rd(join(B, 'behaviour-judge.json')) : '',
   ...(existsSync(join(HERE, 'large')) ? readdirSync(join(HERE, 'large')).sort().map((f) => rd(join(HERE, 'large', f))) : []),
   ...readdirSync(join(HERE, 'cases')).sort().map((f) => rd(join(HERE, 'cases', f))), ...readdirSync(join(B, 'gltf')).sort().map((f) => rd(join(B, 'gltf', f)))];
@@ -54,6 +56,9 @@ fill('@@SUITE@@', JSON.stringify(suite).replace(/</g, '\\u003c'));
 fill('@@BRIDGE@@', noClose(bundle));
 fill('@@BG@@', noClose(bg));
 fill('/*@@CONVERT@@*/', noClose(rd(join(SRC, 'convert.js'))));
+fill('@@WASM@@', gzipSync(wasm, { level: 9 }).toString('base64'));
+fill('@@WGPUJS@@', noClose(glue));
+fill('/*@@WGPU@@*/', noClose(rd(join(SRC, 'wgpu.js'))));
 fill('/*@@APP@@*/', noClose(rd(join(SRC, 'app.js'))));
 fill('/*@@REPEAT@@*/', noClose(rd(join(SRC, 'repeat.js'))));
 fill('/*@@BAKE@@*/', noClose(rd(join(SRC, 'bake.js'))));

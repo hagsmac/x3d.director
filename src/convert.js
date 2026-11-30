@@ -24,6 +24,7 @@ async function convert(xml) {
 }
 async function build(xml) {
   await ready;
+  xml = xml.replace(/<ParticleSystem\b[\s\S]*?<\/ParticleSystem>/g, '');   // glTF cannot carry particles
   const sc = await X3DSAI.B.createX3DFromString(xml); await X3DSAI.B.replaceWorld(sc);
   for (let i = 0; i < 3; i++) await X3DSAI.B.nextFrame();
   const b = body, w = b.world, B = X3DBehaviourGltf, names = new Map(), used = new Set();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One behaviour, two standards · the Director edition</title>
+<title>One behaviour, three engines · WebGPU edition</title>
 <link rel="icon" href="data:,">
 <style id="xite-css">/*@@XITE_CSS@@*/</style>
 <style>/*@@STYLE@@*/</style>
@@ -14,9 +14,9 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow"><b>X3D 4.0</b> · ISO/IEC 19775 &nbsp;⇄&nbsp; <i>glTF 2.0</i> · ISO/IEC 12113 · KHR_interactivity &nbsp;·&nbsp; <u>the Director edition</u></div>
-  <h1>One behaviour, two standards: <span class="a">X_ITE</span> and <span class="b">Babylon.js</span>, refereed live, with an AI in the loop</h1>
-  <p class="lede">Every scene is an <b>X3D 4.0 file with ROUTEs</b>. x3d.export carries its event graph into <b>glTF 2.0 animations and a KHR_interactivity graph</b>; X_ITE plays the X3D, Babylon.js plays the glTF, and a <b>referee grades every moving channel</b> under the behaviour judge's pre-registered rules. The <b>suite</b> runs 55 scenes. The <b>Director</b> is an AI that writes new X3D on request, which this page converts to glTF <i>live, in your browser</i>, so the referee can grade what the AI made. Ask it for an idea, or ask it to <b>break the bridge</b>.</p>
+  <div class="eyebrow"><b>X3D 4.0</b> · ISO/IEC 19775 &nbsp;⇄&nbsp; <i>glTF 2.0</i> · ISO/IEC 12113 · KHR_interactivity &nbsp;·&nbsp; <u>the WebGPU edition</u></div>
+  <h1>One behaviour, three engines: <span class="a">X_ITE</span>, <span class="b">Babylon.js</span> and <span class="w">x3d.wgpu</span>, refereed live</h1>
+  <p class="lede">Every scene is an <b>X3D 4.0 file with ROUTEs</b>. x3d.export carries its event graph into <b>glTF 2.0 animations and a KHR_interactivity graph</b>; X_ITE plays the X3D, Babylon.js plays the glTF, and and <b>x3d.wgpu</b>, a Rust renderer compiled to WebAssembly, plays the same X3D on <b>WebGPU</b>. A <b>referee grades every moving channel</b> of the other two against X_ITE under the behaviour judge's pre-registered rules. The <b>suite</b> runs 55 scenes. The <b>Director</b> is an AI that writes new X3D on request, which this page converts to glTF <i>live, in your browser</i>, so the referee can grade what the AI made. Ask it for an idea, or ask it to <b>break the bridge</b>. The first edition (two engines) is <a href="https://claude.ai/artifact/DKSzqwmiqNHzV1nowjtZG3" target="_blank" rel="noopener">still here</a>.</p>
 
   <div class="tabs" id="tabs">
     <button class="tab on" data-tab="suite">Suite · <span id="suiteCount">55</span> scenes</button>
@@ -62,21 +62,27 @@
       <header><span class="std">glTF 2.0 + KHR_interactivity</span><span class="file" id="gfile"></span><span class="eng" id="geng">Babylon.js</span></header>
       <div class="view"><canvas id="bab"></canvas><div class="flash" id="gflash"></div><div class="warn" id="gwarn"></div></div>
     </section>
+    <section class="pane w">
+      <header><span class="std">X3D 4.0 on the GPU</span><span class="file" id="wfile"></span><span class="eng" id="weng">x3d.wgpu</span></header>
+      <div class="view"><canvas id="wg"></canvas><div class="flash" id="wflash"></div><div class="warn" id="wwarn"></div><div class="stats" id="wstats"></div></div>
+    </section>
   </div>
 
   <div class="bar">
     <span class="hint" id="hint"></span>
     <label class="toggle" id="compatToggle"><input type="checkbox" id="compat"> Babylon workaround: put the visibility on the meshes (the judge's <code>COMPAT=vis-meshes</code>)</label>
-    <button class="btn" id="reload">Reload both</button>
+    <label class="toggle on"><input type="checkbox" id="match" checked> Match X3D colour in Babylon</label>
+    <label class="toggle on"><input type="checkbox" id="extras"> WebGPU extras: shadows, bloom, filmic tone</label>
+    <button class="btn" id="reload">Reload all</button>
   </div>
 
   <div class="ref">
     <h2>Live referee · the rules of x3d.export's behaviour judge</h2>
     <div class="reftable"><table>
-      <thead><tr><th>Channel</th><th>Live p95, last 3 s, same clock fraction</th><th>Live</th><th>Recorded by the judge (headless)</th></tr></thead>
+      <thead><tr><th>Channel</th><th>Babylon against X_ITE: live p95, last 3 s, same clock fraction</th><th>Babylon</th><th>x3d.wgpu against X_ITE</th><th>Recorded by the judge (headless)</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
-    <div class="rec note">AGREE ≤ 2 % of the motion's extent, 2°, 0.02 colour units, or 2 % of samples mismatched; NEAR ≤ 8 %. Loops are compared on phase. Before a click, HOLD: nothing may move. The first 0.5 s after load is left out while Babylon compiles shaders.</div>
+    <div class="rec note">AGREE ≤ 2 % of the motion's extent, 2°, 0.02 colour units, or 2 % of samples mismatched; NEAR ≤ 8 %. Loops are compared on phase. x3d.wgpu reports its own engine state, read after each frame. Before a click, HOLD: nothing may move. The first 0.5 s after load is left out while Babylon compiles shaders.</div>
   </div>
 
   <div class="hood">
@@ -87,7 +93,7 @@
   <div class="facts" id="facts"></div>
 
   <footer>
-    <b>How this was made.</b> The 55 scenes: x3d.loom's x3d.export behaviour cases (16) and 39 more in the same style (<code>director/tools/cases55.py</code>). Each was converted by x3d.export's <code>behaviour_roundtrip.js</code> (three.js 0.187.0 GLTFExporter, the x3d.threejs bridge) and recorded and graded by its behaviour judge, one fresh headless Chromium per scene; those are the <i>recorded</i> grades. The Director's scenes are converted by the same code, running in this page. Libraries load from jsDelivr: X_ITE 16.6.0 (© Holger Seelig, GPL-3.0), Babylon.js and babylonjs-loaders 9.32.0 (Apache-2.0), three.js 0.187.0 (MIT). <span id="aiNote"></span>
+    <b>How this was made.</b> The 55 scenes: x3d.loom's x3d.export behaviour cases (16) and 39 more in the same style (<code>director/tools/cases55.py</code>). Each was converted by x3d.export's <code>behaviour_roundtrip.js</code> (three.js 0.187.0 GLTFExporter, the x3d.threejs bridge) and recorded and graded by its behaviour judge, one fresh headless Chromium per scene; those are the <i>recorded</i> grades. The Director's scenes are converted by the same code, running in this page. Libraries load from jsDelivr: X_ITE 16.6.0 (© Holger Seelig, GPL-3.0), Babylon.js and babylonjs-loaders 9.32.0 (Apache-2.0), three.js 0.187.0 (MIT). x3d.wgpu is the project's Rust renderer (wgpu 30), inlined here as WebAssembly; its automatic instancing, GPU-compute <code>ParticleSystem</code>, <code>Extrusion</code> and the <code>InstancedShapes</code> node were added for this edition. <code>InstancedShapes</code> is a <b>project extension, not X3D 4.0</b>: X_ITE and Babylon get a standard X3D expansion of it. glTF has no particles, so a <code>ParticleSystem</code> plays in X_ITE and x3d.wgpu only, and particles are not graded (x3d.wgpu's box walls are floor and ceiling only; wind drag is this project's constant). <b>Match X3D colour</b> changes how Babylon shows the glTF (no sRGB encode, a headlight as X3D has, no ambient light); the file is the same. <span id="aiNote"></span>
   </footer>
 </div>
 <canvas id="conv" width="256" height="256" style="position:absolute;left:-9999px;top:0;width:256px;height:256px"></canvas>
@@ -95,6 +101,9 @@
 <script type="text/x-bridge" id="bridge-src">@@BRIDGE@@</script>
 <script type="text/x-bridge" id="bg-src">@@BG@@</script>
 <script type="module">/*@@CONVERT@@*/</script>
+<script type="text/plain" id="wgpu-wasm">@@WASM@@</script>
+<script type="text/plain" id="wgpu-js">@@WGPUJS@@</script>
+<script>/*@@WGPU@@*/</script>
 <script>/*@@APP@@*/</script>
 <script>/*@@REPEAT@@*/</script>
 <script>/*@@BAKE@@*/</script>

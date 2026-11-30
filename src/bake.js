@@ -69,5 +69,26 @@
     if (/<\/?Bake\b/.test(x3d)) throw new Error('a <Bake> is not closed'); return { x3d, pieces };
   }
   window.Bake = { expand };
-  window.Macro = { expand: (t) => expand(window.Repeat.expand(t)).x3d, pieces: (t) => { const r = expand(window.Repeat.expand(t)); return r.pieces + (r.x3d.match(/<Shape\b/g) || []).length; } };
+  // <InstancedShapes translation="..." rotation="..." scale="..." color="..."> Shapes </InstancedShapes>: a project extension (not
+  // X3D 4.0) that x3d.wgpu draws with GPU instancing. The other engines get a <Bake> of Transforms, which is plain X3D.
+  const NATIVE = new Map();
+  function instances(text) {
+    return text.replace(/<InstancedShapes\b([^>]*)>([\s\S]*?)<\/InstancedShapes>/g, (_, at, kids) => {
+      const list = (n, w) => { const m = at.match(new RegExp('\\b' + n + '\\s*=\\s*["\']([^"\']*)["\']')), v = m ? m[1].trim().split(/[\s,]+/) : []; return (i) => (v.length >= (i + 1) * w && v[0] !== '' ? v.slice(i * w, (i + 1) * w).join(' ') : null); };
+      const T = list('translation', 3), R = list('rotation', 4), S = list('scale', 3), C = list('color', 3); let out = '';
+      for (let i = 0; T(i); i++) {
+        const c = C(i), k = c ? kids.replace(/<(Material|UnlitMaterial|PhysicalMaterial)\b([^>]*?)(\/?)>/g, (_m, tag, a, end) => { const f = tag === 'Material' ? 'diffuseColor' : tag === 'UnlitMaterial' ? 'emissiveColor' : 'baseColor'; return '<' + tag + a.replace(new RegExp('\\s' + f + '\\s*=\\s*["\'][^"\']*["\']'), '') + ' ' + f + '="' + c + '"' + end + '>'; }) : kids;
+        out += '<Transform translation="' + T(i) + '"' + (R(i) ? ' rotation="' + R(i) + '"' : '') + (S(i) ? ' scale="' + S(i) + '"' : '') + '>' + k + '</Transform>';
+      }
+      return '<Bake>' + out + '</Bake>';
+    });
+  }
+  // X_ITE reads a ParticleSystem only when the file declares its component
+  const declare = (t) => (!/<ParticleSystem\b/.test(t) || /name=["']ParticleSystems["']/.test(t) ? t : /<head\b[^>]*>/.test(t) ? t.replace(/<head\b[^>]*>/, '$&<component name="ParticleSystems" level="3"/>') : t.replace(/<Scene\b/, '<head><component name="ParticleSystems" level="3"/></head><Scene'));
+  function macro(t) {
+    const r = declare(window.Repeat.expand(t)); if (!/<InstancedShapes\b/.test(r)) return expand(r);
+    const out = expand(instances(r)); NATIVE.set(out.x3d, expand(r).x3d); if (NATIVE.size > 4) NATIVE.delete(NATIVE.keys().next().value); return out;
+  }
+  // native(x): the X3D x3d.wgpu plays for an expanded scene (the same text, unless it had InstancedShapes)
+  window.Macro = { expand: (t) => macro(t).x3d, native: (x) => NATIVE.get(x) || x, pieces: (t) => { const r = macro(t); return r.pieces + (r.x3d.match(/<Shape\b/g) || []).length; } };
 })();
