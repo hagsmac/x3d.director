@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="two-loops-two-periods"/><meta name="description" content="two independent loops, 2 s and 3.3 s, drift in and out of phase"/><meta name="family" content="clocks"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="L" translation="-2 0 0"><Shape><Appearance><Material diffuseColor="0.9 0.5 0.1"/></Appearance><Sphere radius="0.7"/></Shape></Transform><Transform DEF="Rr" translation="2 0 0"><Shape><Appearance><Material diffuseColor="0.1 0.5 0.9"/></Appearance><Sphere radius="0.7"/></Shape></Transform>
+<TimeSensor DEF="T1" cycleInterval="2" loop="true"/><TimeSensor DEF="T2" cycleInterval="3.3" loop="true"/><PositionInterpolator DEF="P1" key="0 0.7 1" keyValue="-2 -1.5 0 -2 1.5 0 -2 -1.5 0"/><PositionInterpolator DEF="P2" key="0 0.3 1" keyValue="2 -1.5 0 2 1.5 0 2 -1.5 0"/>
+<ROUTE fromNode="T1" fromField="fraction_changed" toNode="P1" toField="set_fraction"/><ROUTE fromNode="T2" fromField="fraction_changed" toNode="P2" toField="set_fraction"/><ROUTE fromNode="P1" fromField="value_changed" toNode="L" toField="translation"/><ROUTE fromNode="P2" fromField="value_changed" toNode="Rr" toField="translation"/>
+</Scene></X3D>

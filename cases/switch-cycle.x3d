@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="switch-cycle"/><meta name="description" content="a loop steps a Switch through its three children on uneven keys"/><meta name="family" content="visibility"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Switch DEF="Sw" whichChoice="0"><Shape><Appearance><Material diffuseColor="1 0.2 0.2"/></Appearance><Box size="1.5 1.5 1.5"/></Shape><Shape><Appearance><Material diffuseColor="0.2 1 0.2"/></Appearance><Sphere radius="1"/></Shape><Shape><Appearance><Material diffuseColor="0.2 0.2 1"/></Appearance><Cone bottomRadius="1" height="2"/></Shape></Switch>
+<TimeSensor DEF="T" cycleInterval="3" loop="true"/><IntegerSequencer DEF="Q" key="0 0.2 0.7" keyValue="0 1 2"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="Q" toField="set_fraction"/><ROUTE fromNode="Q" fromField="value_changed" toNode="Sw" toField="set_whichChoice"/>
+</Scene></X3D>

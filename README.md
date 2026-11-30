@@ -1,0 +1,39 @@
+# One behaviour, two standards: the Director edition
+
+A single HTML page, ready to publish as a claude.ai artifact, that:
+
+- plays **55 X3D behaviour scenes** in X_ITE 16.6.0 next to the glTF 2.0 + KHR_interactivity that x3d.export makes from them, in Babylon.js 9.32.0;
+- grades every animated channel live with the behaviour judge's rules, next to the grade the headless judge recorded;
+- lets an AI **Director** write new X3D on request. The page converts it to glTF itself (x3d.export + the x3d.threejs bridge + three.js GLTFExporter, in the browser), plays both, and grades them. **Break the Bridge** scores the disagreements found.
+
+## Build (every step is cached by content hash: unchanged inputs are never redone)
+
+```
+python3 tools/cases55.py        # cases/: x3d.export's 16 behaviour cases + 39 more (7 families)
+node tools/roundtrip55.mjs      # build/gltf, build/behaviour.json   (cache/roundtrip)
+node tools/judge55.mjs          # build/behaviour-judge.json          (cache/judge, one fresh browser per scene)
+node tools/build.mjs            # dist/director.html                  (cache/build.sha)
+node tools/serve.mjs            # http://localhost:8891 under a CSP modelled on claude.ai artifacts
+```
+
+Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with its node_modules) and Playwright's Chromium 1217.
+
+## Where the AI runs (picked by the page)
+
+| Mode | When | Whose usage |
+|---|---|---|
+| `claude` | inside a claude.ai artifact (`window.claude.complete`) | the viewer's own Claude account |
+| `host` | a hosted copy that answers `POST api/director` (a proxy holding the owner's key and an email allowlist) | the owner's API key. **Not built yet.** |
+| `scripted` | neither | none: a fixed set of scenes, labelled as not an AI |
+
+## Publish (you do this; nothing here publishes)
+
+1. In a claude.ai chat, attach `dist/director.html` and ask Claude to publish it as an artifact unchanged.
+2. Share it from the artifact's Share menu: invite friends by email (up to 50 outside your organization), or use "anyone with the link".
+3. Viewers sign in to use the Director with their own Claude usage. The gallery and leaderboard use the artifact's **shared** storage, so everyone who opens it sees them.
+
+## Not verified
+
+- **The real claude.ai artifact:** its sandbox, its Content-Security-Policy, and its `window.claude` and `window.storage` APIs. The local server models the documented policy; the API names come from third-party write-ups.
+- **Which model answers `window.claude.complete`:** claude.ai chooses it, and it can't be pinned to Haiku from the page.
+- **Real GPUs, Safari and Firefox:** not measured.

@@ -1,0 +1,229 @@
+'use strict';
+// The Director: an AI that writes X3D behaviour on request. What it writes is checked, converted to glTF + KHR_interactivity in
+// this page (window.Converter), played in X_ITE and Babylon, and graded by the referee; the grades go back to the Director on
+// the next turn, so its claims are measured, not trusted. "Break the bridge" scores the disagreements it (or you) can find.
+//
+// Where the AI runs, picked at start:
+//   claude   - inside a claude.ai artifact: window.claude.complete, on the viewer's own Claude account
+//   host     - a hosted copy of this page with a same-origin POST api/director (a proxy that holds the owner's key and
+//              checks an allowlist); this page never sees a key
+//   scripted - neither: a scripted Director (a fixed set of scenes, not an AI), so the page always works offline
+(() => {
+  const { el, put, gradeTag, $, Store, worst } = window.Stage;
+  const AI = { mode: 'scripted', label: 'Scripted Director (offline, not an AI)' };
+  const history = [];          // [{role:'user'|'director'|'referee', text}]
+  let turn = 0, points = 0, finds = [], lastScene = null, lastResult = null, busy = false, breakStep = 0;
+
+  // ---------- AI backends ------------------------------------------------------------------------------------------
+  async function detect() {
+    if (window.claude && typeof window.claude.complete === 'function') { AI.mode = 'claude'; AI.label = 'Claude · your account'; return; }
+    try {
+      const r = await fetch('api/director/health', { cache: 'no-store' });
+      if (r.ok) { const j = await r.json(); AI.mode = 'host'; AI.label = 'Claude ' + (j.model || '') + ' · host key' + (j.user ? ' · ' + j.user : ''); return; }
+    } catch (e) { /* no host proxy: offline */ }
+  }
+  async function complete(prompt) {
+    if (AI.mode === 'claude') { const r = await window.claude.complete(prompt); return typeof r === 'string' ? r : (r && (r.completion || r.text || r.content)) || String(r); }
+    if (AI.mode === 'host') {
+      const r = await fetch('api/director', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) });
+      if (!r.ok) throw new Error('host ' + r.status + ': ' + (await r.text()).slice(0, 200));
+      return (await r.json()).text;
+    }
+    throw new Error('no AI');
+  }
+
+  // ---------- the brief the Director gets every turn -------------------------------------------------------------
+  const KNOWN = () => [
+    'Babylon 9.32 animates KHR_node_visibility only on a node\'s own meshes, so a Switch or a Transform.visible over child shapes does not change in Babylon (x3d.export FM 626; the page has a workaround toggle). Already known: worth little.',
+    ...finds.slice(-8).map((f) => 'Already found this session: ' + f.sig + ' in "' + f.title + '".'),
+  ].join('\n- ');
+  function brief(userText, intent) {
+    const last = lastResult ? `\nThe referee's verdict on your last scene "${lastScene.title}": ${lastResult.map((v) => v.key + ' ' + v.grade + (v.text ? ' (' + v.text + ')' : '')).join('; ') || 'nothing graded'}${lastScene.unmapped.length ? '; ROUTEs the bridge did not map: ' + lastScene.unmapped.join('; ') : ''}.` : '';
+    const convo = history.slice(-8).map((h) => (h.role === 'user' ? 'User: ' : h.role === 'referee' ? 'Referee: ' : 'Director: ') + h.text).join('\n');
+    return `You are the Director inside a live demo for an X3D expert. The page takes the X3D 4.0 scene you write, converts it to glTF 2.0 + KHR_interactivity with x3d.export (in the browser), plays the X3D in X_ITE 16.6 and the glTF in Babylon.js 9.32 side by side, and a referee grades every animated channel: AGREE (within 2 % of the motion, 2 degrees, 0.02 colour), NEAR (within 8 %), FAR. Your claims are measured, so be precise and honest about what you expect.
+
+Reply with ONLY one JSON object, no prose around it:
+{"say": "one or two sentences to the user", "title": "short-kebab-name", "expect": "what should move, and for a break attempt your hypothesis of where the engines will disagree", "x3d": "<?xml version=\\"1.0\\" encoding=\\"UTF-8\\"?><X3D profile=\\"Interactive\\" version=\\"4.0\\"><Scene>...</Scene></X3D>"}
+
+Rules for x3d (the page rejects anything else):
+- One Scene with <Viewpoint position="0 0 10"/> (or further back if needed) and <DirectionalLight direction="-0.3 -0.6 -1"/>.
+- Nodes allowed: Transform, Group, Switch, Shape, Appearance, Material, PhysicalMaterial, UnlitMaterial, Box, Sphere, Cone, Cylinder, TouchSensor, TimeSensor, PositionInterpolator, OrientationInterpolator, ColorInterpolator, ScalarInterpolator, IntegerSequencer, BooleanSequencer, ROUTE.
+- What the bridge maps: TimeSensor.fraction_changed -> interpolator set_fraction; PositionInterpolator -> Transform translation or scale; OrientationInterpolator -> Transform rotation; ColorInterpolator -> Material diffuseColor/emissiveColor, PhysicalMaterial baseColor, UnlitMaterial emissiveColor; ScalarInterpolator -> transparency; IntegerSequencer -> Switch whichChoice; BooleanSequencer -> Transform visible; TouchSensor.touchTime -> TimeSensor startTime. A looping clock: loop="true"; a clicked looping clock also needs startTime="1e30".
+- Every TimeSensor, interpolator, ROUTE end and animated node has a DEF. Use asymmetric keys. At most 6 shapes and 3 clocks, under 3500 characters. No Text, ImageTexture, Script, Inline, Sound, or any url.
+- When asked to build, aim for AGREE and make it look good. When asked to break the bridge, stay inside these rules and find a behaviour the engines will play differently; novel finds score, known ones barely do.
+Known so far:
+- ${KNOWN()}
+${last}
+Conversation so far:
+${convo || '(none)'}
+User (${intent}): ${userText}`;
+  }
+  function parseReply(text) {
+    const a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('no JSON object in the reply');
+    const j = JSON.parse(text.slice(a, b + 1));
+    if (typeof j.x3d !== 'string' || !/<X3D[\s>]/.test(j.x3d) || !/<Scene[\s>]/.test(j.x3d)) throw new Error('the reply has no X3D scene');
+    return { say: String(j.say || ''), title: String(j.title || 'untitled').replace(/[^a-z0-9-]/gi, '-').slice(0, 48).toLowerCase(), expect: String(j.expect || ''), x3d: j.x3d };
+  }
+  const ALLOWED = new Set(['X3D', 'head', 'meta', 'component', 'Scene', 'Viewpoint', 'DirectionalLight', 'NavigationInfo', 'Background', 'WorldInfo', 'Transform', 'Group', 'Switch', 'Shape', 'Appearance', 'Material', 'PhysicalMaterial', 'UnlitMaterial',
+    'Box', 'Sphere', 'Cone', 'Cylinder', 'TouchSensor', 'TimeSensor', 'PositionInterpolator', 'OrientationInterpolator', 'ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer', 'ROUTE']);
+  function check(x3d) {
+    if (x3d.length > 12000) return 'longer than 12,000 characters';
+    if (/\burl\s*=|<script|javascript:|ecmascript:/i.test(x3d)) return 'it contains a url or a script';
+    const bad = [...new Set([...x3d.matchAll(/<([A-Za-z][\w:]*)/g)].map((m) => m[1]).filter((n) => !ALLOWED.has(n)))];
+    if (bad.length) return 'nodes outside the allowed set: ' + bad.join(', ');
+    const doc = new DOMParser().parseFromString(x3d, 'application/xml'); if (doc.querySelector('parsererror')) return 'not well-formed XML';
+    return null;
+  }
+
+  // ---------- the scripted Director: a fixed set, honest about not being an AI -------------------------------------
+  const H = (vpz = 10) => `<?xml version="1.0" encoding="UTF-8"?><X3D profile="Interactive" version="4.0"><Scene><Viewpoint position="0 0 ${vpz}"/><DirectionalLight direction="-0.3 -0.6 -1"/>`;
+  const R = (a, b, c, d) => `<ROUTE fromNode="${a}" fromField="${b}" toNode="${c}" toField="${d}"/>`;
+  const SCRIPTED = {
+    pendulum: { say: 'A pendulum: the click starts three swings that die away, and the bob glows on each pass through the bottom.', title: 'glowing-pendulum', expect: 'Pivot.rotation swings about Z with shrinking amplitude; Bob emissive pulses three times. Both should AGREE.',
+      x3d: H(9) + '<Transform DEF="Pivot" translation="0 2.5 0"><TouchSensor DEF="Press"/><Transform translation="0 -2.4 0"><Shape><Appearance><Material DEF="Bob" diffuseColor="0.9 0.6 0.1" emissiveColor="0 0 0"/></Appearance><Sphere radius="0.45"/></Shape></Transform><Transform translation="0 -1.2 0"><Shape><Appearance><Material diffuseColor="0.6 0.6 0.6"/></Appearance><Cylinder radius="0.03" height="2.4"/></Shape></Transform></Transform>'
+        + '<TimeSensor DEF="T" cycleInterval="4.5"/><OrientationInterpolator DEF="O" key="0 0.17 0.33 0.5 0.67 0.83 1" keyValue="0 0 1 0, 0 0 1 0.9, 0 0 1 -0.7, 0 0 1 0.5, 0 0 1 -0.3, 0 0 1 0.12, 0 0 1 0"/>'
+        + '<ColorInterpolator DEF="G" key="0 0.08 0.17 0.25 0.33 0.42 0.5 0.58 0.67 1" keyValue="0 0 0, 1 0.6 0.1, 0 0 0, 0.8 0.5 0.1, 0 0 0, 0.6 0.4 0.1, 0 0 0, 0.4 0.3 0.1, 0 0 0, 0 0 0"/>'
+        + R('Press', 'touchTime', 'T', 'startTime') + R('T', 'fraction_changed', 'O', 'set_fraction') + R('T', 'fraction_changed', 'G', 'set_fraction') + R('O', 'value_changed', 'Pivot', 'rotation') + R('G', 'value_changed', 'Bob', 'set_emissiveColor') + '</Scene></X3D>' },
+    traffic: { say: 'A traffic light: one loop steps a Switch red, red-amber, green, amber, on real-world-ish timings.', title: 'traffic-light', expect: 'Sw.whichChoice steps 0,1,2,3. Expect FAR without the workaround (the known FM 626), AGREE with it.',
+      x3d: H(8) + '<Switch DEF="Sw" whichChoice="0">' + ['1 0.1 0.1', '1 0.5 0.1', '0.1 0.9 0.2', '1 0.7 0.1'].map((c, i) => `<Shape><Appearance><Material diffuseColor="${c}" emissiveColor="${c}"/></Appearance><Sphere radius="${0.8 + 0.1 * i}"/></Shape>`).join('') + '</Switch>'
+        + '<TimeSensor DEF="T" cycleInterval="6" loop="true"/><IntegerSequencer DEF="Q" key="0 0.4 0.5 0.9" keyValue="0 1 2 3"/>' + R('T', 'fraction_changed', 'Q', 'set_fraction') + R('Q', 'value_changed', 'Sw', 'set_whichChoice') + '</Scene></X3D>' },
+    orbit: { say: 'A small solar system: a planet orbits on one clock while its moon spins on another, nested two deep.', title: 'planet-and-moon', expect: 'Orbit.rotation and Moon.rotation, nested; both should AGREE.',
+      x3d: H(12) + '<Shape><Appearance><Material diffuseColor="1 0.8 0.2" emissiveColor="0.8 0.5 0.1"/></Appearance><Sphere radius="0.9"/></Shape><Transform DEF="Orbit"><Transform translation="3.5 0 0"><Shape><Appearance><Material diffuseColor="0.2 0.5 1"/></Appearance><Sphere radius="0.45"/></Shape><Transform DEF="Moon"><Transform translation="0.9 0 0"><Shape><Appearance><Material diffuseColor="0.8 0.8 0.8"/></Appearance><Sphere radius="0.15"/></Shape></Transform></Transform></Transform></Transform>'
+        + '<TimeSensor DEF="TO" cycleInterval="8" loop="true"/><TimeSensor DEF="TM" cycleInterval="1.3" loop="true"/><OrientationInterpolator DEF="OO" key="0 0.5 1" keyValue="0 0 1 0, 0 0 1 3.14, 0 0 1 6.28"/><OrientationInterpolator DEF="OM" key="0 0.5 1" keyValue="0 0 1 0, 0 0 1 3.14, 0 0 1 6.28"/>'
+        + R('TO', 'fraction_changed', 'OO', 'set_fraction') + R('TM', 'fraction_changed', 'OM', 'set_fraction') + R('OO', 'value_changed', 'Orbit', 'rotation') + R('OM', 'value_changed', 'Moon', 'rotation') + '</Scene></X3D>' },
+  };
+  const BREAKS = [
+    { say: 'Break attempt: a full turn written as two keys, 0 and 2π. Both engines take the shortest path between equal orientations, so nothing should move; if either converter unwraps the angle, it will spin.', title: 'break-full-turn', expect: 'Hypothesis: AGREE at rest (both see no motion). A FAR means one side spun.',
+      x3d: H() + '<Transform DEF="Full"><Shape><Appearance><Material diffuseColor="0.9 0.3 0.9"/></Appearance><Box size="2.5 0.6 0.6"/></Shape></Transform><TimeSensor DEF="T" cycleInterval="2" loop="true"/><OrientationInterpolator DEF="O" key="0 1" keyValue="0 0 1 0, 0 0 1 6.2831853"/>' + R('T', 'fraction_changed', 'O', 'set_fraction') + R('O', 'value_changed', 'Full', 'rotation') + '</Scene></X3D>' },
+    { say: 'Break attempt: keys outside 0..1. X3D clamps the fraction to the first and last key; glTF samplers clamp time too, but the converter must scale the key times by the cycle. A key at 1.5 means the last value is never reached.', title: 'break-keys-past-one', expect: 'Hypothesis: NEAR or FAR on Slide.translation if the converter handles keys > 1 differently from X_ITE.',
+      x3d: H() + '<Transform DEF="Slide"><Shape><Appearance><Material diffuseColor="0.2 0.8 0.9"/></Appearance><Box/></Shape></Transform><TimeSensor DEF="T" cycleInterval="3" loop="true"/><PositionInterpolator DEF="P" key="0 0.5 1.5" keyValue="-3 0 0 0 1 0 3 0 0"/>' + R('T', 'fraction_changed', 'P', 'set_fraction') + R('P', 'value_changed', 'Slide', 'translation') + '</Scene></X3D>' },
+    { say: 'Break attempt: one clock drives two interpolators into the same field. In X3D the later event in a timestamp wins; glTF has two channels on one target, and Babylon may apply either.', title: 'break-two-writers', expect: 'Hypothesis: FAR on Fight.translation, because the two engines pick different winners.',
+      x3d: H() + '<Transform DEF="Fight"><Shape><Appearance><Material diffuseColor="1 0.4 0.2"/></Appearance><Sphere radius="0.7"/></Shape></Transform><TimeSensor DEF="T" cycleInterval="2.5" loop="true"/><PositionInterpolator DEF="Up" key="0 1" keyValue="0 -2 0 0 2 0"/><PositionInterpolator DEF="Side" key="0 1" keyValue="-3 0 0 3 0 0"/>' + R('T', 'fraction_changed', 'Up', 'set_fraction') + R('T', 'fraction_changed', 'Side', 'set_fraction') + R('Up', 'value_changed', 'Fight', 'translation') + R('Side', 'value_changed', 'Fight', 'translation') + '</Scene></X3D>' },
+    { say: 'Break attempt: a ColorInterpolator through grey. X3D interpolates colour in HSV; at zero saturation the hue is undefined, so the path out of grey depends on how each side picks a hue.', title: 'break-through-grey', expect: 'Hypothesis: NEAR on Paint.baseColorFactor around the grey key.',
+      x3d: H() + '<Shape><Appearance><Material DEF="Paint" diffuseColor="1 0 0"/></Appearance><Sphere radius="1.2"/></Shape><TimeSensor DEF="T" cycleInterval="3" loop="true"/><ColorInterpolator DEF="C" key="0 0.5 1" keyValue="1 0 0, 0.5 0.5 0.5, 0 0 1"/>' + R('T', 'fraction_changed', 'C', 'set_fraction') + R('C', 'value_changed', 'Paint', 'set_diffuseColor') + '</Scene></X3D>' },
+    { say: 'Break attempt: a negative scale. Mirroring flips the winding of every triangle; the motion itself should still agree, but the decomposition into TRS is not unique.', title: 'break-mirror', expect: 'Hypothesis: FAR on Mirror.scale if glTF\'s TRS decomposition picks a different sign.',
+      x3d: H() + '<Transform DEF="Mirror"><Shape><Appearance><Material diffuseColor="0.5 0.9 0.3"/></Appearance><Cone bottomRadius="0.8" height="1.8"/></Shape></Transform><TimeSensor DEF="T" cycleInterval="2" loop="true"/><PositionInterpolator DEF="S" key="0 0.5 1" keyValue="1 1 1 -1 1 1 1 1 1"/>' + R('T', 'fraction_changed', 'S', 'set_fraction') + R('S', 'value_changed', 'Mirror', 'scale') + '</Scene></X3D>' },
+  ];
+  function scripted(text, intent) {
+    if (intent === 'break') return BREAKS[breakStep++ % BREAKS.length];
+    const t = text.toLowerCase();
+    if (/pendul|swing|glow/.test(t)) return SCRIPTED.pendulum;
+    if (/traffic|light|switch|step/.test(t)) return SCRIPTED.traffic;
+    if (/orbit|planet|moon|sun|solar/.test(t)) return SCRIPTED.orbit;
+    const all = Object.values(SCRIPTED); return all[turn % all.length];
+  }
+
+  // ---------- one turn: ask, check, convert, play, grade, score ------------------------------------------------------
+  function bubble(role, ...kids) { const b = el('div', { class: 'msg ' + role }, ...kids); $('chat').append(b); $('chat').scrollTop = 1e9; return b; }
+  async function direct(text, intent) {
+    if (busy) return; busy = true; turn++;
+    history.push({ role: 'user', text }); bubble('user', text);
+    const wait = bubble('director', el('i', null, AI.mode === 'scripted' ? 'picking a scripted scene…' : 'the Director is writing X3D…'));
+    try {
+      let reply = null, problem = null;
+      for (let attempt = 0; attempt < (AI.mode === 'scripted' ? 1 : 2); attempt++) {
+        if (AI.mode === 'scripted') reply = scripted(text, intent);
+        else {
+          const raw = await complete(brief(text + (problem ? '\n(Your previous reply was rejected: ' + problem + '. Fix it and reply with the JSON only.)' : ''), intent));
+          try { reply = parseReply(raw); } catch (e) { problem = e.message; reply = null; continue; }
+        }
+        problem = check(reply.x3d); if (!problem) break; reply = problem ? null : reply;
+      }
+      if (!reply) throw new Error('the Director\'s scene was rejected: ' + problem);
+      history.push({ role: 'director', text: reply.say + ' Expect: ' + reply.expect });
+      put(wait, el('div', null, reply.say), el('div', { class: 'expect' }, 'expects: ' + reply.expect), el('div', { class: 'meta' }, 'converting to glTF in this page…'));
+      await window.Converter.ready;
+      let conv;
+      try { conv = await window.Converter.convert(reply.x3d); }
+      catch (e) { score([], null, reply, { crash: String(e).slice(0, 200) }); throw new Error('the bridge could not build this scene: ' + String(e).slice(0, 160)); }
+      const sc = { id: reply.title, title: reply.title, desc: reply.expect, family: 'director', x3d: reply.x3d, gltf: conv.gltf, clocks: conv.clocks, ledger: conv.ledger, select: conv.select, convergence: conv.convergence, judge: null, lost: conv.lost };
+      const unmapped = conv.ledger.filter((l) => !l.mapped).map((l) => (l.route || '') + ' (' + (l.why || '') + ')');
+      lastScene = Object.assign(sc, { unmapped, prompt: text, intent, say: reply.say, expect: reply.expect });
+      wait.lastChild.textContent = 'ROUTEs mapped ' + conv.ledger.filter((l) => l.mapped).length + ' of ' + conv.ledger.length + (conv.convergence.length ? ' · convergence FAILED: ' + conv.convergence.slice(0, 2).join('; ') : ' · convergence exact') + ' · playing both…';
+      await window.Stage.load(sc);
+      const v = await window.Stage.exercise(sc);
+      lastResult = v;
+      const pts = score(v, sc, reply, { unmapped, convergence: conv.convergence });
+      const line = v.length ? v.map((x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : '')).join('; ') : 'no channel to grade';
+      history.push({ role: 'referee', text: line });
+      bubble('referee', el('b', null, 'Referee: '), v.length ? v.map((x) => [gradeTag(x.grade), ' ', el('code', null, x.key), x.text ? ' ' + x.text : '', el('br')]) : 'no mapped channel to grade',
+        unmapped.length ? el('div', { class: 'meta' }, 'not mapped by the bridge: ' + unmapped.join('; ')) : null,
+        pts ? el('div', { class: 'pts' }, '+' + pts + ' points') : null);
+    } catch (e) {
+      put(wait, el('span', { class: 'errtxt' }, String(e.message || e)));
+      history.push({ role: 'referee', text: 'error: ' + String(e.message || e) });
+    } finally { busy = false; renderScore(); }
+  }
+  // points: a new disagreement is worth more than a known one; a scene that breaks the converter is the biggest find
+  function score(v, sc, reply, extra) {
+    let pts = 0; const add = (sig, p, detail) => {
+      const seen = finds.some((f) => f.sig === sig), known = /vis:(whichChoice|visible):FAR/.test(sig) && !$('compat').checked;
+      const got = seen ? Math.round(p * 0.1) : known ? Math.round(p * 0.2) : p;
+      finds.push({ sig, title: (sc && sc.title) || reply.title, detail, points: got, at: new Date().toISOString() }); pts += got;
+    };
+    if (extra.crash) add('converter-crash', 300, extra.crash);
+    for (const x of v) {
+      const sig = (x.kind || 'tr') + ':' + x.field + ':' + x.grade;
+      if (x.grade === 'FAR') add(sig, 100, x.key + ' ' + x.text); else if (x.grade === 'NEAR') add(sig, 30, x.key + ' ' + x.text);
+    }
+    if (extra.convergence && extra.convergence.length) add('convergence', 150, extra.convergence.slice(0, 2).join('; '));
+    for (const u of extra.unmapped || []) add('unmapped:' + u.replace(/\(.*$/, '').replace(/\w+\./g, ''), 15, u);
+    if (v.length && v.every((x) => x.grade === 'AGREE')) pts += 20;   // a clean build is worth something too
+    points += pts; return pts;
+  }
+  function renderScore() {
+    $('points').textContent = points;
+    const real = finds.filter((f) => f.points >= 30);
+    $('finds').textContent = real.length ? real.length + ' find' + (real.length > 1 ? 's' : '') + ': ' + [...new Set(real.map((f) => f.sig))].slice(-3).join(', ') : 'no finds yet';
+  }
+
+  // ---------- experiments: saved as X3D with the prompt and the verdict in its head ---------------------------------
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+  function experimentX3D(sc, v) {
+    const meta = [['title', sc.title], ['description', sc.expect || ''], ['kansei:prompt', sc.prompt || ''], ['kansei:director', sc.say || ''], ['kansei:ai', AI.label],
+      ['kansei:verdict', v.map((x) => x.key + ' ' + x.grade + (x.text ? ' ' + x.text : '')).join('; ')], ['kansei:unmapped', (sc.unmapped || []).join('; ')], ['kansei:saved', new Date().toISOString()]]
+      .map(([n, c]) => `<meta name="${esc(n)}" content="${esc(c)}"/>`).join('');
+    return /<head>/.test(sc.x3d) ? sc.x3d.replace('<head>', '<head>' + meta) : sc.x3d.replace(/(<X3D[^>]*>)/, '$1<head>' + meta + '</head>');
+  }
+  async function saveExperiment() {
+    if (!lastScene || !lastResult) { bubble('referee', 'Nothing to save yet: direct a scene first.'); return; }
+    const who = (await Store.get('me')) || 'anon', id = 'exp:' + Date.now().toString(36) + ':' + lastScene.title;
+    const rec = { id, title: lastScene.title, by: who, x3d: experimentX3D(lastScene, lastResult), gltf: lastScene.gltf, clocks: lastScene.clocks, ledger: lastScene.ledger, select: lastScene.select,
+      convergence: lastScene.convergence, verdict: lastResult, grade: worst(lastResult.map((x) => x.grade)), ai: AI.label, at: new Date().toISOString() };
+    const shared = await Store.set(id, rec, true), mine = await Store.set(id, rec, false);
+    await Store.set('board:' + who, { who, points, finds: finds.filter((f) => f.points >= 30).length, at: new Date().toISOString() }, true);
+    bubble('referee', shared ? 'Saved to the shared gallery as ' : mine ? 'Saved (this browser only) as ' : 'Could not save ', el('code', null, lastScene.title), '.');
+    renderGallery();
+  }
+  async function renderGallery() {
+    const keys = [...new Set([...(await Store.list('exp:', true)), ...(await Store.list('exp:', false))])].sort().reverse().slice(0, 60);
+    const items = []; for (const k of keys) { const r = (await Store.get(k, true)) || (await Store.get(k, false)); if (r) items.push(r); }
+    $('galCount').textContent = items.length;
+    const boards = []; for (const k of await Store.list('board:', true)) { const b = await Store.get(k, true); if (b) boards.push(b); }
+    boards.sort((a, b) => b.points - a.points);
+    put($('gallery'),
+      el('div', { class: 'board' }, el('h3', null, 'Break the Bridge · leaderboard'), boards.length ? boards.slice(0, 10).map((b, i) => el('div', null, (i + 1) + '. ', el('b', null, b.who), ' ', b.points + ' points, ' + b.finds + ' finds')) : el('div', { class: 'rec' }, 'No scores saved yet.')),
+      items.length ? items.map((r) => el('button', { class: 'tile', onclick: () => window.Stage.load({ id: r.title, title: r.title, x3d: r.x3d, gltf: r.gltf, clocks: r.clocks, ledger: r.ledger, select: r.select, convergence: r.convergence || [], judge: null }) },
+        el('div', { class: 'tt' }, r.title), el('div', { class: 'tf' }, 'by ' + r.by + ' · ' + (r.at || '').slice(0, 10)), el('div', { class: 'tg' }, gradeTag(r.grade), ' ', (r.verdict || []).length + ' channels'),
+        el('button', { class: 'link', onclick: (e) => { e.stopPropagation(); navigator.clipboard && navigator.clipboard.writeText(r.x3d); e.target.textContent = 'copied'; } }, 'copy X3D')))
+        : el('div', { class: 'rec' }, 'No experiments saved yet. Direct a scene, then "save this experiment".'));
+  }
+
+  // ---------- start ----------------------------------------------------------------------------------------------------
+  $('send').addEventListener('click', () => { const t = $('prompt').value.trim(); if (t) { $('prompt').value = ''; direct(t, 'build'); } });
+  $('prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); } });
+  $('breakIt').addEventListener('click', () => direct($('prompt').value.trim() || 'Find a behaviour the two engines play differently.', 'break'));
+  $('surprise').addEventListener('click', () => direct('Surprise me with something beautiful that still converts cleanly.', 'build'));
+  $('saveExp').addEventListener('click', saveExperiment);
+  (async () => {
+    await detect();
+    $('aiBadge').textContent = AI.mode === 'scripted' ? 'offline' : 'live';
+    $('aiBadge').className = 'badge ' + AI.mode;
+    $('aiNote').textContent = 'Director: ' + AI.label + '. Storage: ' + (Store.kind === 'artifact' ? 'claude.ai artifact storage (the gallery and leaderboard are shared with everyone who opens this artifact).' : 'this browser only.');
+    if (!(await Store.get('me'))) await Store.set('me', 'player-' + Math.random().toString(36).slice(2, 6));
+    bubble('director', el('b', null, 'Director · ' + AI.label), el('div', null, AI.mode === 'scripted'
+      ? 'No AI is connected here, so a scripted Director answers with a fixed set of scenes (try “pendulum”, “traffic light”, “orbit”, or Break the bridge). Inside claude.ai, Claude takes over.'
+      : 'Describe a behaviour and I will write it in X3D; the page converts it to glTF live and the referee grades both engines. Or ask me to break the bridge.'));
+    renderScore(); renderGallery();
+  })();
+})();

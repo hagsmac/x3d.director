@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="fade-and-tint"/><meta name="description" content="one loop tints a material and fades it out on different keys: one glTF baseColorFactor channel"/><meta name="family" content="material"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Shape><Appearance><Material DEF="M" diffuseColor="0.2 0.4 1"/></Appearance><Cylinder radius="1" height="2"/></Shape>
+<TimeSensor DEF="T" cycleInterval="4" loop="true"/><ColorInterpolator DEF="C" key="0 0.5 1" keyValue="0.2 0.4 1, 0.2 1 0.4, 0.2 0.4 1"/><ScalarInterpolator DEF="F" key="0.1 0.6 0.9" keyValue="0 0.8 0.3"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="C" toField="set_fraction"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="F" toField="set_fraction"/><ROUTE fromNode="C" fromField="value_changed" toNode="M" toField="set_diffuseColor"/><ROUTE fromNode="F" fromField="value_changed" toNode="M" toField="set_transparency"/>
+</Scene></X3D>

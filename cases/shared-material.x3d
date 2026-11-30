@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="shared-material"/><meta name="description" content="two Shapes USE one Material; one clock recolours both"/><meta name="family" content="material"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform translation="-1.5 0 0"><Shape><Appearance><Material DEF="Same" diffuseColor="0.1 0.8 0.8"/></Appearance><Box size="1.2 1.2 1.2"/></Shape></Transform><Transform translation="1.5 0 0"><Shape><Appearance><Material USE="Same"/></Appearance><Sphere radius="0.8"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="2" loop="true"/><ColorInterpolator DEF="C" key="0 0.25 1" keyValue="0.1 0.8 0.8, 0.9 0.1 0.5, 0.1 0.8 0.8"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="C" toField="set_fraction"/><ROUTE fromNode="C" fromField="value_changed" toNode="Same" toField="set_diffuseColor"/>
+</Scene></X3D>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="two-materials-one-clock"/><meta name="description" content="one clock: one material changes colour, another glows"/><meta name="family" content="material"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform translation="-2 0 0"><Shape><Appearance><Material DEF="Ma" diffuseColor="1 0.2 0.2"/></Appearance><Sphere radius="0.7"/></Shape></Transform><Transform translation="2 0 0"><Shape><Appearance><Material DEF="Mb" diffuseColor="0.2 0.2 0.2" emissiveColor="0 0 0"/></Appearance><Sphere radius="0.7"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="2.2" loop="true"/><ColorInterpolator DEF="Ca" key="0 0.5 1" keyValue="1 0.2 0.2, 0.2 1 0.2, 1 0.2 0.2"/><ColorInterpolator DEF="Cb" key="0 0.25 1" keyValue="0 0 0, 0.2 0.6 1, 0 0 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="Ca" toField="set_fraction"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="Cb" toField="set_fraction"/><ROUTE fromNode="Ca" fromField="value_changed" toNode="Ma" toField="set_diffuseColor"/><ROUTE fromNode="Cb" fromField="value_changed" toNode="Mb" toField="set_emissiveColor"/>
+</Scene></X3D>

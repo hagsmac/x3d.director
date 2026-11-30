@@ -1,0 +1,5 @@
+# generated, rebuilt (and cached) by tools/*.mjs
+cache/
+build/
+dist/
+.DS_Store

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="scale-pulse-loop"/><meta name="description" content="a heartbeat: two quick swells and a long rest"/><meta name="family" content="motion"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Heart"><Shape><Appearance><Material diffuseColor="0.9 0.1 0.2"/></Appearance><Sphere radius="0.7"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="1.8" loop="true"/><PositionInterpolator DEF="S" key="0 0.08 0.16 0.24 0.32 1" keyValue="1 1 1 1.5 1.5 1.5 1.1 1.1 1.1 1.35 1.35 1.35 1 1 1 1 1 1"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="S" toField="set_fraction"/><ROUTE fromNode="S" fromField="value_changed" toNode="Heart" toField="scale"/>
+</Scene></X3D>

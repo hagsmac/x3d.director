@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="scale-squash-click"/><meta name="description" content="a click squashes the box flat and wide, then springs it tall"/><meta name="family" content="motion"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Sq"><TouchSensor DEF="Press"/><Shape><Appearance><Material diffuseColor="0.2 0.9 0.5"/></Appearance><Box size="1 1 1"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="1.6"/><PositionInterpolator DEF="S" key="0 0.3 0.7 1" keyValue="1 1 1 2 0.3 2 0.7 2.2 0.7 1 1 1"/>
+<ROUTE fromNode="Press" fromField="touchTime" toNode="T" toField="startTime"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="S" toField="set_fraction"/><ROUTE fromNode="S" fromField="value_changed" toNode="Sq" toField="scale"/>
+</Scene></X3D>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="two-buttons"/><meta name="description" content="two boxes, each starts its own clock on its own target"/><meta name="family" content="clocks"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="A" translation="-2 0 0"><TouchSensor DEF="PA"/><Shape><Appearance><Material diffuseColor="0.9 0.8 0.1"/></Appearance><Box size="1 1 1"/></Shape></Transform><Transform DEF="Bx" translation="2 0 0"><TouchSensor DEF="PB"/><Shape><Appearance><Material diffuseColor="0.8 0.2 0.8"/></Appearance><Box size="1 1 1"/></Shape></Transform>
+<TimeSensor DEF="TA" cycleInterval="1.5"/><PositionInterpolator DEF="IA" key="0 1" keyValue="-2 0 0 -2 2.5 0"/>
+<TimeSensor DEF="TB" cycleInterval="2"/><OrientationInterpolator DEF="IB" key="0 1" keyValue="1 0 0 0, 1 0 0 2.5"/>
+<ROUTE fromNode="PA" fromField="touchTime" toNode="TA" toField="startTime"/><ROUTE fromNode="TA" fromField="fraction_changed" toNode="IA" toField="set_fraction"/><ROUTE fromNode="IA" fromField="value_changed" toNode="A" toField="translation"/>
+<ROUTE fromNode="PB" fromField="touchTime" toNode="TB" toField="startTime"/><ROUTE fromNode="TB" fromField="fraction_changed" toNode="IB" toField="set_fraction"/><ROUTE fromNode="IB" fromField="value_changed" toNode="Bx" toField="rotation"/>
+</Scene></X3D>

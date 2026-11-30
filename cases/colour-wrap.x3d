@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="colour-wrap"/><meta name="description" content="a loop takes the diffuse colour from red to violet across hue 0 (the shorter HSV arc), then to yellow"/><meta name="family" content="material"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform translation="0 0 0"><Shape><Appearance><Material DEF="Paint" diffuseColor="1 0 0"/></Appearance><Sphere radius="1.2"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="3" loop="true"/><ColorInterpolator DEF="C" key="0 0.4 1" keyValue="1 0 0, 0.6 0 1, 1 0.9 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="C" toField="set_fraction"/><ROUTE fromNode="C" fromField="value_changed" toNode="Paint" toField="set_diffuseColor"/>
+</Scene></X3D>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="long-cycle-slow"/><meta name="description" content="an 8 s loop: a slow climb and a quick drop"/><meta name="family" content="motion"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Slow"><Shape><Appearance><Material diffuseColor="0.4 0.8 0.9"/></Appearance><Cylinder radius="0.6" height="1.6"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="8" loop="true"/><PositionInterpolator DEF="P" key="0 0.85 1" keyValue="0 -2.5 0 0.5 2.5 0 0 -2.5 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="P" fromField="value_changed" toNode="Slow" toField="translation"/>
+</Scene></X3D>

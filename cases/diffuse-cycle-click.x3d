@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="diffuse-cycle-click"/><meta name="description" content="a click walks the colour through four stops, once"/><meta name="family" content="material"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform><TouchSensor DEF="Press"/><Shape><Appearance><Material DEF="M" diffuseColor="0.9 0.9 0.9"/></Appearance><Box size="2 2 2"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="2.5"/><ColorInterpolator DEF="C" key="0 0.2 0.5 1" keyValue="0.9 0.9 0.9, 1 0.2 0.1, 0.1 0.4 1, 0.1 0.9 0.3"/>
+<ROUTE fromNode="Press" fromField="touchTime" toNode="T" toField="startTime"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="C" toField="set_fraction"/><ROUTE fromNode="C" fromField="value_changed" toNode="M" toField="set_diffuseColor"/>
+</Scene></X3D>

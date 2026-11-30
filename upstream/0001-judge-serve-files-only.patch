@@ -1,0 +1,11 @@
+--- a/x3d.export/tools/behaviour_judge.js	2026-11-29 19:58:58
++++ b/x3d.export/tools/behaviour_judge.js	2026-11-30 01:04:14
+@@ -59,7 +59,7 @@
+   if (u === '/babylon.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(fs.readFileSync(BJ)); }
+   if (u === '/loaders.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(fs.readFileSync(LJ)); }
+   if (u.startsWith('/x_ite/')) { const f = path.join(XITE, u.slice(7)); if (fs.existsSync(f)) { r.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css' : 'text/javascript' }); return r.end(fs.readFileSync(f)); } }
+-  const f = path.join(out, 'A', path.basename(u)); if (fs.existsSync(f)) { r.writeHead(200); return r.end(fs.readFileSync(f)); }
++  const f = path.join(out, 'A', path.basename(u)); if (fs.existsSync(f) && fs.statSync(f).isFile()) {   /* director: a request for a folder (e.g. "/") got the A/ directory read as a file */ r.writeHead(200); return r.end(fs.readFileSync(f)); }
+   r.writeHead(404); r.end(); }).listen(0, '127.0.0.1');
+ const tmo = (p, ms, w) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout: ' + w)), ms))]);
+ function control(g, kind) {   // planted faults in the glTF, each one a real way a converter goes wrong

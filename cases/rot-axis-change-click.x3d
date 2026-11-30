@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="rot-axis-change-click"/><meta name="description" content="a click flips the box over X, then twists it about Z, once"/><meta name="family" content="rotation"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Flip"><TouchSensor DEF="Press"/><Shape><Appearance><Material diffuseColor="0.8 0.3 0.9"/></Appearance><Box size="2 1 0.4"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="2.5"/><OrientationInterpolator DEF="O" key="0 0.4 1" keyValue="1 0 0 0, 1 0 0 1.5, 0 0 1 1.0"/>
+<ROUTE fromNode="Press" fromField="touchTime" toNode="T" toField="startTime"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="O" toField="set_fraction"/><ROUTE fromNode="O" fromField="value_changed" toNode="Flip" toField="rotation"/>
+</Scene></X3D>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="probe-unlit-fade"/><meta name="description" content="an UnlitMaterial fading out: transparency on the unlit path"/><meta name="family" content="probe"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Shape><Appearance><UnlitMaterial DEF="UF" emissiveColor="0.9 0.5 0.1"/></Appearance><Box size="2 2 2"/></Shape>
+<TimeSensor DEF="T" cycleInterval="2.5" loop="true"/><ScalarInterpolator DEF="F" key="0 0.6 1" keyValue="0 0.8 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="F" toField="set_fraction"/><ROUTE fromNode="F" fromField="value_changed" toNode="UF" toField="set_transparency"/>
+</Scene></X3D>

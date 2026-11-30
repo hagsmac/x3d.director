@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="loop-figure-eight"/><meta name="description" content="a loop traces a lopsided figure eight in nine keys"/><meta name="family" content="motion"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Eight"><Shape><Appearance><Material diffuseColor="1 0.3 0.6"/></Appearance><Sphere radius="0.7"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="5" loop="true"/><PositionInterpolator DEF="P" key="0 0.1 0.25 0.4 0.5 0.62 0.75 0.88 1" keyValue="0 0 0 1.5 1.2 0 3 0 0 1.5 -1.2 0 0 0 0 -1.2 1 0 -2.6 0 0 -1.2 -1 0 0 0 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="P" fromField="value_changed" toNode="Eight" toField="translation"/>
+</Scene></X3D>

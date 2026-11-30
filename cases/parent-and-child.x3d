@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="parent-and-child"/><meta name="description" content="a parent spins on one clock while its child slides on another"/><meta name="family" content="nesting"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Par"><Transform DEF="Kid" translation="1.5 0 0"><Shape><Appearance><Material diffuseColor="0.9 0.8 0.2"/></Appearance><Box size="1 1 1"/></Shape></Transform><Shape><Appearance><Material diffuseColor="0.3 0.3 0.3"/></Appearance><Sphere radius="0.3"/></Shape></Transform>
+<TimeSensor DEF="TP" cycleInterval="4" loop="true"/><TimeSensor DEF="TK" cycleInterval="1.7" loop="true"/><OrientationInterpolator DEF="O" key="0 0.5 1" keyValue="0 0 1 0, 0 0 1 3.1, 0 0 1 6.28"/><PositionInterpolator DEF="P" key="0 0.6 1" keyValue="1.5 0 0 2.8 0 0 1.5 0 0"/>
+<ROUTE fromNode="TP" fromField="fraction_changed" toNode="O" toField="set_fraction"/><ROUTE fromNode="TK" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="O" fromField="value_changed" toNode="Par" toField="rotation"/><ROUTE fromNode="P" fromField="value_changed" toNode="Kid" toField="translation"/>
+</Scene></X3D>

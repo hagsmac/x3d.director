@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="visible-blink-loop"/><meta name="description" content="a loop blinks a Transform out twice per cycle (X3D 4.0 visible)"/><meta name="family" content="visibility"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Lamp"><Shape><Appearance><Material diffuseColor="0.95 0.9 0.3"/></Appearance><Sphere radius="0.7"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="2" loop="true"/><BooleanSequencer DEF="B" key="0 0.2 0.3 0.55 0.65" keyValue="true false true false true"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="B" toField="set_fraction"/><ROUTE fromNode="B" fromField="value_changed" toNode="Lamp" toField="set_visible"/>
+</Scene></X3D>

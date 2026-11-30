@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="switch-two-click"/><meta name="description" content="a click swaps a Switch from a box to a sphere and back, once"/><meta name="family" content="visibility"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Btn" translation="-2.5 0 0"><TouchSensor DEF="Press"/><Shape><Appearance><Material diffuseColor="0.6 0.6 0.6"/></Appearance><Box size="1 1 1"/></Shape></Transform><Switch DEF="Sw" whichChoice="0"><Shape><Appearance><Material diffuseColor="1 0.5 0.1"/></Appearance><Box size="1.6 1.6 1.6"/></Shape><Shape><Appearance><Material diffuseColor="0.1 0.6 1"/></Appearance><Sphere radius="1"/></Shape></Switch>
+<TimeSensor DEF="T" cycleInterval="2.4"/><IntegerSequencer DEF="Q" key="0 0.3 0.8" keyValue="0 1 0"/>
+<ROUTE fromNode="Press" fromField="touchTime" toNode="T" toField="startTime"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="Q" toField="set_fraction"/><ROUTE fromNode="Q" fromField="value_changed" toNode="Sw" toField="set_whichChoice"/>
+</Scene></X3D>

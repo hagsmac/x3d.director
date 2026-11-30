@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="loop-orbit-square"/><meta name="description" content="a loop carries the box round a square, lingering on the first side"/><meta name="family" content="motion"/><meta name="origin" content="director/tools/cases55.py"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Sq"><Shape><Appearance><Material diffuseColor="0.3 0.7 1"/></Appearance><Box size="1 1 1"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="4" loop="true"/><PositionInterpolator DEF="P" key="0 0.4 0.55 0.75 1" keyValue="-2 -2 0 2 -2 0 2 2 0 -2 2 0 -2 -2 0"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="P" fromField="value_changed" toNode="Sq" toField="translation"/>
+</Scene></X3D>

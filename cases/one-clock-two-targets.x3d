@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="one-clock-two-targets"/><meta name="description" content="one clock drives a position on one node and an orientation on another"/><meta name="family" content="clocks"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Mv" translation="-3 1 0"><Shape><Appearance><Material diffuseColor="0.2 0.9 0.6"/></Appearance><Box size="1 1 1"/></Shape></Transform><Transform DEF="Rt" translation="2 -1 0"><Shape><Appearance><Material diffuseColor="0.9 0.9 0.2"/></Appearance><Box size="2 0.4 0.4"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="3" loop="true"/><PositionInterpolator DEF="P" key="0 1" keyValue="-3 1 0 0 2 0"/><OrientationInterpolator DEF="O" key="0 1" keyValue="0 0 1 0, 0 0 1 3"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="O" toField="set_fraction"/><ROUTE fromNode="P" fromField="value_changed" toNode="Mv" toField="translation"/><ROUTE fromNode="O" fromField="value_changed" toNode="Rt" toField="rotation"/>
+</Scene></X3D>

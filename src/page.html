@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One behaviour, two standards · the Director edition</title>
+<link rel="icon" href="data:,">
+<style id="xite-css">/*@@XITE_CSS@@*/</style>
+<style>/*@@STYLE@@*/</style>
+<script src="https://cdn.jsdelivr.net/npm/x_ite@16.6.0/dist/x_ite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@9.32.0/babylon.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.32.0/babylonjs.loaders.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><b>X3D 4.0</b> · ISO/IEC 19775 &nbsp;⇄&nbsp; <i>glTF 2.0</i> · ISO/IEC 12113 · KHR_interactivity &nbsp;·&nbsp; <u>the Director edition</u></div>
+  <h1>One behaviour, two standards: <span class="a">X_ITE</span> and <span class="b">Babylon.js</span>, refereed live, with an AI in the loop</h1>
+  <p class="lede">Every scene is an <b>X3D 4.0 file with ROUTEs</b>. x3d.export carries its event graph into <b>glTF 2.0 animations and a KHR_interactivity graph</b>; X_ITE plays the X3D, Babylon.js plays the glTF, and a <b>referee grades every moving channel</b> under the behaviour judge's pre-registered rules. The <b>suite</b> runs 55 scenes. The <b>Director</b> is an AI that writes new X3D on request, which this page converts to glTF <i>live, in your browser</i>, so the referee can grade what the AI made. Ask it for an idea, or ask it to <b>break the bridge</b>.</p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="suite">Suite · <span id="suiteCount">55</span> scenes</button>
+    <button class="tab" data-tab="director">Director <span class="badge" id="aiBadge">…</span></button>
+    <button class="tab" data-tab="gallery">Gallery · <span id="galCount">0</span></button>
+  </div>
+
+  <div class="panel on" id="panel-suite">
+    <div class="suitebar">
+      <div class="fams" id="fams"></div>
+      <div class="score" id="suiteScore"></div>
+      <button class="btn" id="runAll">Run all 55 live</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <div class="panel" id="panel-director">
+    <div class="director">
+      <div class="chat" id="chat"></div>
+      <div class="ask">
+        <textarea id="prompt" rows="2" placeholder="Describe a behaviour: “a pendulum that glows when clicked, then stops after three swings”, or “try to break the bridge with rotations”"></textarea>
+        <div class="askbtns">
+          <button class="btn primary" id="send">Direct it</button>
+          <button class="btn" id="breakIt">Break the bridge</button>
+          <button class="btn" id="surprise">Surprise me</button>
+        </div>
+      </div>
+      <div class="dscore"><span id="points">0</span> points · <span id="finds">no finds yet</span> · <button class="link" id="saveExp">save this experiment</button></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-gallery"><div class="gallery" id="gallery"></div></div>
+
+  <div class="stage">
+    <section class="pane x">
+      <header><span class="std">X3D 4.0</span><span class="file" id="xfile"></span><span class="eng" id="xeng">X_ITE</span></header>
+      <div class="view"><x3d-canvas id="xite" splashScreen="false" contextMenu="false" notifications="false" timings="false"></x3d-canvas><div class="flash" id="xflash"></div><div class="warn" id="xwarn"></div></div>
+    </section>
+    <section class="pane g">
+      <header><span class="std">glTF 2.0 + KHR_interactivity</span><span class="file" id="gfile"></span><span class="eng" id="geng">Babylon.js</span></header>
+      <div class="view"><canvas id="bab"></canvas><div class="flash" id="gflash"></div><div class="warn" id="gwarn"></div></div>
+    </section>
+  </div>
+
+  <div class="bar">
+    <span class="hint" id="hint"></span>
+    <label class="toggle" id="compatToggle"><input type="checkbox" id="compat"> Babylon workaround: put the visibility on the meshes (the judge's <code>COMPAT=vis-meshes</code>)</label>
+    <button class="btn" id="reload">Reload both</button>
+  </div>
+
+  <div class="ref">
+    <h2>Live referee · the rules of x3d.export's behaviour judge</h2>
+    <table>
+      <thead><tr><th>Channel</th><th>Live p95, last 3 s, same clock fraction</th><th>Live</th><th>Recorded by the judge (headless)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="rec note">AGREE ≤ 2 % of the motion's extent, 2°, 0.02 colour units, or 2 % of samples mismatched; NEAR ≤ 8 %. Loops are compared on phase. Before a click, HOLD: nothing may move. The first 0.5 s after load is left out while Babylon compiles shaders.</div>
+  </div>
+
+  <div class="hood">
+    <div class="box"><h2>The X3D event graph</h2><pre id="x3dsrc"></pre></div>
+    <div class="box"><h2>What it became in glTF</h2><pre id="gltfsrc"></pre></div>
+  </div>
+
+  <div class="facts" id="facts"></div>
+
+  <footer>
+    <b>How this was made.</b> The 55 scenes: x3d.loom's x3d.export behaviour cases (16) and 39 more in the same style (<code>director/tools/cases55.py</code>). Each was converted by x3d.export's <code>behaviour_roundtrip.js</code> (three.js 0.187.0 GLTFExporter, the x3d.threejs bridge) and recorded and graded by its behaviour judge, one fresh headless Chromium per scene; those are the <i>recorded</i> grades. The Director's scenes are converted by the same code, running in this page. Libraries load from jsDelivr: X_ITE 16.6.0 (© Holger Seelig, GPL-3.0), Babylon.js and babylonjs-loaders 9.32.0 (Apache-2.0), three.js 0.187.0 (MIT). <span id="aiNote"></span>
+  </footer>
+</div>
+<canvas id="conv" width="256" height="256" style="position:absolute;left:-9999px;top:0;width:256px;height:256px"></canvas>
+<script type="application/json" id="suite">@@SUITE@@</script>
+<script type="text/x-bridge" id="bridge-src">@@BRIDGE@@</script>
+<script type="text/x-bridge" id="bg-src">@@BG@@</script>
+<script type="module">/*@@CONVERT@@*/</script>
+<script>/*@@APP@@*/</script>
+<script>/*@@DIRECTOR@@*/</script>
+</body>
+</html>

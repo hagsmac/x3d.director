@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="keys-inside"/><meta name="description" content="keys start at 0.2 and end at 0.7 of the cycle: the value holds before and after"/><meta name="family" content="motion"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Hold" translation="0 -2 0"><TouchSensor DEF="Press"/><Shape><Appearance><Material diffuseColor="0.9 0.5 0.1"/></Appearance><Box size="1 1 1"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="3"/><PositionInterpolator DEF="P" key="0.2 0.7" keyValue="0 -2 0 1 2 0"/>
+<ROUTE fromNode="Press" fromField="touchTime" toNode="T" toField="startTime"/><ROUTE fromNode="T" fromField="fraction_changed" toNode="P" toField="set_fraction"/><ROUTE fromNode="P" fromField="value_changed" toNode="Hold" toField="translation"/>
+</Scene></X3D>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interactive" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd"><head><meta name="title" content="axes-tumble"/><meta name="description" content="a loop turns about changing axes, never the same way back"/><meta name="family" content="rotation"/><meta name="origin" content="x3d.export cases/behaviour"/></head><Scene>
+<Viewpoint position="0 0 10"/><DirectionalLight direction="-0.3 -0.6 -1"/>
+<Transform DEF="Tumble"><Shape><Appearance><Material diffuseColor="0.6 0.6 0.9"/></Appearance><Cone bottomRadius="0.8" height="2"/></Shape></Transform>
+<TimeSensor DEF="T" cycleInterval="4" loop="true"/><OrientationInterpolator DEF="O" key="0 0.3 0.6 1" keyValue="1 0 0 0, 1 0 0 1.2, 0 1 1 1.0, 0 0 1 2.4"/>
+<ROUTE fromNode="T" fromField="fraction_changed" toNode="O" toField="set_fraction"/><ROUTE fromNode="O" fromField="value_changed" toNode="Tumble" toField="rotation"/>
+</Scene></X3D>
