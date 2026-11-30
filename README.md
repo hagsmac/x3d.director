@@ -44,7 +44,7 @@ Needs the scratch checkout in `../loomx` (x3d.export, x3d.threejs bridge with it
 
 ## WebGPU edition (branch `webgpu`)
 A separate page and a separate artifact; the first edition stays as `releases/director-v7.html` on `main` (tag `artifact-1-v7`).
-- Third engine: `wgpu/` holds x3d.wgpu built for the browser (branch `director-webgpu` of x3d.wgpu, commit eea00d5): with `RUSTFLAGS="--remap-path-prefix=$HOME/.cargo=/cargo"` (keeps local paths out of the page), `cargo build -p x3d-web --target wasm32-unknown-unknown --profile web`, then `wasm-bindgen --target web --no-typescript --out-dir wgpu …/x3d_web.wasm` (0.2.130). `tools/build.mjs` inlines it (gzip, base64).
+- Third engine: `wgpu/` holds x3d.wgpu built for the browser (branch `director-webgpu` of github.com/hagsmac/x3d.wgpu, commit 624d7ca): with `RUSTFLAGS="--remap-path-prefix=$HOME/.cargo=/cargo"` (keeps local paths out of the page), `cargo build -p x3d-web --target wasm32-unknown-unknown --profile web`, then `wasm-bindgen --target web --no-typescript --out-dir wgpu …/x3d_web.wasm` (0.2.130). `tools/build.mjs` inlines it (gzip, base64).
 - `src/wgpu.js`: loads it, forwards clicks, reads its channels; the referee grades it against X_ITE by the same rules. `?wgpu=gl` tries the WebGL2 fallback.
 - Colour: "Match X3D colour" shows Babylon's output unencoded under X3D's lights. Why it is needed: the bridge writes X3D's display-value colours into glTF's linear fields, and loses light directions (three keeps them in a target, GLTFExporter writes the node's rotation).
 - `tools/webgpu3.py`: three showpieces (InstancedShapes, ParticleSystem).

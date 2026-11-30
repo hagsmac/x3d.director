@@ -75,9 +75,9 @@ lanes['glTF'].update(fact='X3D ROUTEs carried into glTF 2.0 + KHR_interactivity 
 lanes['RENDER'].update(fact='three engines graded live on this page (X_ITE, Babylon, x3d.wgpu); Vulkan validation layers in x3d.wgpu receipts. Profiling: not yet')
 lanes['HAIKU'].update(fact='simulated in the Gobbler record; on this page the Director is a live Haiku on the viewer\'s own account')
 add = lambda **k: D['lanes'].append(dict(board=None, board_status=None, rank=None, **k))
-add(k='WGPU', name='x3d.wgpu in the browser', grade='touched', group='eyes', s=0.764, fact='the Rust renderer as WebAssembly on WebGPU, refereed here; its browser API and GPU particles are on a local branch, not pushed', evidence=['x3d.wgpu:web/index.html'])
+add(k='WGPU', name='x3d.wgpu in the browser', grade='touched', group='eyes', s=0.764, fact='the Rust renderer as WebAssembly on WebGPU, refereed here; its browser API, instancing and GPU particles are on a public fork branch, not merged', evidence=['x3d.wgpu:web/index.html', 'hagsmac/x3d.wgpu@624d7ca:crates/x3d-render/src/particles.rs'])
 add(k='ROUTES', name='Behaviour in Blender (ROUTE editor)', grade='built', group='structure', s=0.418, fact='X3D event graphs edited in Blender and judged across engines', evidence=['x3d.loom:x3d.export/BEHAVIOUR.md'])
-add(k='DIRECT', name='The Director (this page)', grade='touched', group='hands', s=0.962, fact='an AI writes X3D, three engines play it, a referee grades every moving channel; the repository is private', evidence=[])
+add(k='DIRECT', name='The Director (this page)', grade='touched', group='hands', s=0.962, fact='an AI writes X3D, three engines play it, a referee grades every moving channel; its source is public', evidence=['hagsmac/x3d.director@ec47dac:src/director.js'])
 days = {}
 for row in """x3d.loom 18:44 19:10 20:8 22:14 23:27 24:20 25:6 26:30 27:3 28:46 30:1
 x3d.docs 18:33 19:9 20:6 22:11 23:15 24:9 25:6 26:29 27:3 28:18

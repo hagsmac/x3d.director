@@ -12,3 +12,4 @@ edition is a separate artifact, built from the `webgpu` branch.
 | director-webgpu-v3.html | second artifact, version 3 (clicks reach sensors whose node has no DEF; suite: wgpu 69 of 72 AGREE, 3 not started) | sha256 5cae109d631eea0a66ebe225d9c44edc3a3fbdc7f6f5cca99349124d1a0ef28f |
 | director-webgpu-v4.html | second artifact, version 4 (gallery import, built-in saved scenes) | sha256 da95ef926b695272b900bee09ec24d59c76c79d72012dc5799f1f148b5e944a4 |
 | director-webgpu-v8.html + gobbler/ | second artifact, version 8 (every Director prompt saved to the artifact database; Gobbler v7; only the viewed engines draw) | sha256 a5767b567109ea82fae13fbdf8f6de398cf0fa8aeff73549ed71c68c363bcd95 |
+| director-webgpu-v8.html + gobbler/ | second artifact, version 9 (page as v8; Gobbler lane evidence updated) | page unchanged |
